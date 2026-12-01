@@ -15,8 +15,8 @@
 * [X] Kap. 12 – *Avrunda och slumpa* (minikapitel) *(`Math.round`/`floor`/`random`, slumpade heltal)*
 * [X] Kap. 13 – Loopar *(while med spårtabell, oändliga loopar, for, bygga upp ett resultat, while när antalet varv inte är känt, break, continue, nedräkningen som löst exempel; do...while och nästlade loopar tas inte upp i Del I)*
 * [X] Kap. 14 – Arrayer *(push/pop, for och for...of, hitta det största med spårtabell, includes/indexOf, split/join med tomma delar och trim, anmälan som löst exempel, arrayer av objekt; unshift/shift/splice bara som Bra att veta-ruta)*
-* [X] Kap. 15 – *Tangentbordet* (minikapitel) *(`keydown`/`keyup`, `e.key` och tangentnamnen, `shiftKey`/`ctrlKey`/`altKey`, lyssna på `document` eller ett fält)*
-* [X] Kap. 16 – *Musen* (minikapitel, utkast) *(`mouseenter`/`mouseleave`, `mousemove`, `clientX`/`clientY`, flytta ett element dit pekaren är, översikt över mushändelserna)*
+* [X] Kap. 15 – *Tangentbordet* (minikapitel) *(`keydown`/`keyup`, `e.key` och tangentnamnen, `e.key` i en `if`-sats, `shiftKey`/`ctrlKey`/`altKey`, lyssna på `document` eller ett fält)*
+* [X] Kap. 16 – *Musen* (minikapitel) *(`mouseenter`/`mouseleave`, `mousemove`, `clientX`/`clientY`, flytta ett element dit pekaren är, översikt över mushändelserna)*
 * [X] Kap. 17 – Händelser och många element *(`querySelectorAll`, lyssnare i en loop, bubbling, `e.target` och `e.currentTarget`, delegering, quizknapparna som löst exempel)*
 * [X] Kap. 18 – Timers *(`setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, en enkel animation med `setInterval`, nedräkningen som löst exempel; utbrutet ur *Tid och animationer* i december 2026, se nedan)*
 
@@ -265,9 +265,9 @@ Totalt cirka 70 timmar med kärnövningar, plus cirka 30 timmar extraövningar s
 **Beslutat:**
 
 1. **Event-objektet i kap. 9**, med `e.type` och `e.target`. Kap. 9 handlar bara om klick, och det lösta exemplet *Lagvalet* läser vilken knapp som klickades. Exemplen med `e.target` använder knappar som bara innehåller text, så att skillnaden mot `e.currentTarget` inte syns förrän i kap. 17.
-2. **Två nya minikapitel:** *Tangentbordet* (kap. 15) och *Musen* (kap. 16), direkt före *Händelser och många element*. Tangentbordet låg först som *Tangenter och textfält* direkt efter *Händelser*, men flyttades för att jämna ut arbetsbördan mellan vecka 4 och 6. `.value` introduceras i stället kort i *Sant och falskt*, där det först används, eftersom studenterna känner till `value`-attributet från Webbteknik 1. *Musen* förklarar varför `mouseover` bubblar men inte `mouseenter`.
+2. **Två nya minikapitel:** *Tangentbordet* (kap. 15) och *Musen* (kap. 16), direkt före *Händelser och många element*. Tangentbordet låg först som *Tangenter och textfält* direkt efter *Händelser*, men flyttades för att jämna ut arbetsbördan mellan vecka 4 och 6. `.value` introduceras i stället kort i *Sant och falskt*, där det först används, eftersom studenterna känner till `value`-attributet från Webbteknik 1. *Musen* visar skillnaden mellan `mouseover` och `mouseenter` i en tabell, och kap. 17 förklarar den med bubbling.
 3. **Formulären flyttas till Webbteknik 3**, till kapitlet *Formulär och validering*: `input`, `change`, `<select>`, kryssrutor och `checked`. I Del I läses textfält bara vid klick.
 4. **Kap. 17 handlar om många element:** `querySelectorAll`, lyssnare i en loop, bubbling, `e.target` och `e.currentTarget`, och delegering.
 5. **Kap. 10 och 11 får nya exempel** i stället för formulärhändelserna, med klick och event-objektet. Kap. 10 och 11 är klara.
 
-**Status.** Kap. 9 och 10 är omskrivna och slutgranskade, och kap. 15 är granskat mot formatet för minikapitel. Kap. 16 är utkast, och kap. 17 har fått de ändringar som flytten krävde. De görs färdiga i slutgranskningen. Resten står i ATT-GORA.md under respektive kapitel.
+**Status.** Kap. 9, 10, 15 och 16 är omskrivna och slutgranskade. Kap. 17 har fått de ändringar som flytten krävde. De görs färdiga i slutgranskningen. Resten står i ATT-GORA.md under respektive kapitel.

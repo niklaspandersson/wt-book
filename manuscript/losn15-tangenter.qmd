@@ -20,20 +20,50 @@ Lösningar till övningarna i kapitel [-@sec-tangenter].
 
     Skift ger en egen `keydown`, och medan den hålls ned är `e.shiftKey` `true` och `e.key` den stora bokstaven.
 3. `ned Enter false` och sedan `upp Enter`.
-4. `ned`, mellanslaget och `false`, alltså `ned   false` med tre mellanslag, och sedan `upp` med två mellanslag efter. `e.key` för mellanslag är `" "`.
+4. `ned`, mellanslaget och `false`: `ned   false`, med tre mellanslag, och sedan `upp` med två mellanslag efter. `e.key` för mellanslag är `" "`.
 5. Först `ned a false`, efter en kort paus samma rad många gånger, och sist en enda `upp a`. `keydown` upprepas när tangenten hålls ned, men `keyup` kommer bara när den släpps.
 
-## Övning – Vad säger felet?
+## Övning – Tangenten som inte svarar
 
-1. B ger `ReferenceError: key is not defined`, men först när en tangent trycks: felet uppstår när callbacken körs. Tangentens namn är en egenskap i event-objektet och skrivs `e.key`. Det finns ingen variabel som heter `key`.
-2. A: ingenting händer. Händelsen heter `"keydown"` med litet d, och webbläsaren väntar på en händelse som aldrig kommer. C: konsolen visar `Du tryckte på undefined`. Egenskapen heter `key` med litet k, och en egenskap som inte finns ger `undefined`.
-3. Alla tre blir likadana:
+1. Ingenting skrivs ut i någon av snuttarna. Villkoret blir aldrig sant.
+2. A: raden blir `A: Enter`, med stort E. B: raden blir `B: ` följt av ett mellanslag, `" "`, och ser tom ut efter kolonet. C: först kommer `C: Shift`, och sedan `C: A`. Medan Skift hålls ned är `e.key` den stora bokstaven.
+3. En jämförelse med fel sträng är inget fel i JavaScript. Den ger bara `false`, och webbläsaren vet inte vilken tangent du menade.
+4. Rättade:
 
     ```javascript
-    document.addEventListener("keydown", (e) => {
-        console.log(`Du tryckte på ${e.key}`);
-    });
+    // A
+    if (e.key === "Enter") {
     ```
+
+    ```javascript
+    // B
+    if (e.key === " ") {
+    ```
+
+    ```javascript
+    // C
+    if (e.shiftKey && e.key === "A") {
+    ```
+
+    I C räcker det också med `e.key === "A"`, eftersom ett stort A bara kommer med Skift nedtryckt (eller med Caps Lock).
+
+## Övning – Escape tömmer stycket
+
+```javascript
+const tangent = document.querySelector("#tangent");
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        tangent.textContent = "";
+    } else {
+        tangent.textContent = `Du tryckte på ${e.key}`;
+    }
+});
+```
+
+1. Raderna som inte används:
+   - `document.addEventListener("keydown", () => {` – callbacken saknar parametern `e`. Vid första tangenttrycket hade det blivit `ReferenceError: e is not defined`.
+   - `if (e.key === "escape") {` – tangenten heter `"Escape"` med stort E. Villkoret hade aldrig blivit sant, och stycket hade aldrig tömts.
+2. `Du tryckte på Shift`. Skift är en egen tangent med en egen `keydown`-händelse.
 
 ## Övning – Rutan flyttar sig
 
@@ -55,7 +85,7 @@ Lösningar till övningarna i kapitel [-@sec-tangenter].
 
     ```javascript
     document.querySelector("#styrfält").addEventListener("keydown", () => {
-        vänsterifrån += 10;
-        ruta.style.left = `${vänsterifrån}px`;
+        uppifrån += 10;
+        ruta.style.top = `${uppifrån}px`;
     });
     ```

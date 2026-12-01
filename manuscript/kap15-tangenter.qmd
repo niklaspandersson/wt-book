@@ -4,7 +4,7 @@ I det här kapitlet lyssnar programmet på tangentbordet. Många sidor reagerar 
 
 En **tangenthändelse** inträffar när en tangent trycks ned eller släpps. Event-objektet (kapitel [-@sec-handelser]) talar om vilken tangent det var.
 
-Prova exemplen i konsolen. Klicka på sidan innan du trycker på tangenterna, annars går tangenttrycken till konsolen och inte till sidan. Ladda om sidan innan du provar nästa exempel, så att de tidigare lyssnarna försvinner.
+Gör en tom sida med ett `<script>`-element sist i `<body>`, och spara den som `index.html` i en ny mapp, `kap15`. Skriv exemplen efter varandra i `<script>`-elementet. Lyssnarna från tidigare exempel fortsätter att lyssna, så ett tangenttryck kan ge flera rader i konsolen. Varje rad börjar därför med vilken lyssnare den kommer från. Klicka på sidan innan du trycker på tangenterna, annars går tangenttrycken till konsolen och inte till sidan.
 
 ## `keydown` och `keyup`
 
@@ -12,11 +12,11 @@ Prova exemplen i konsolen. Klicka på sidan innan du trycker på tangenterna, an
 
 ```javascript
 document.addEventListener("keydown", () => {
-    console.log("Ned");
+    console.log("keydown: en tangent trycktes ned");
 });
 
 document.addEventListener("keyup", () => {
-    console.log("Upp");
+    console.log("keyup: en tangent släpptes");
 });
 ```
 
@@ -28,7 +28,7 @@ Egenskapen `key` i event-objektet är tangentens namn, som en sträng:
 
 ```javascript
 document.addEventListener("keydown", (e) => {
-    console.log(`Du tryckte på ${e.key}`);
+    console.log(`Tangentens namn: ${e.key}`);
 });
 ```
 
@@ -44,7 +44,17 @@ För bokstäver och siffror är namnet tecknet själv: `"a"`, och `"A"` om Skift
 | Backsteg      | `"Backspace"`  |
 | Skift         | `"Shift"`      |
 
-Namnen skiljer på stora och små bokstäver: tangenten heter `"Enter"`, aldrig `"enter"`.
+Oftast jämförs `e.key` med ett tangentnamn i en `if`-sats (kapitel [-@sec-villkor]):
+
+```javascript
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        console.log("Escape: stäng rutan");
+    }
+});
+```
+
+Namnet måste stämma exakt, också stora och små bokstäver: `e.key === "escape"` blir aldrig sant.
 
 ## `shiftKey`, `ctrlKey` och `altKey`
 
@@ -52,11 +62,11 @@ Egenskaperna `shiftKey`, `ctrlKey` och `altKey` är sanningsvärden (kapitel [-@
 
 ```javascript
 document.addEventListener("keydown", (e) => {
-    console.log(e.key, e.shiftKey);
+    console.log(`shiftKey: ${e.key} ${e.shiftKey}`);
 });
 ```
 
-Håll ned Skift och tryck på `s`. Det skrivs ut två rader: `Shift true` och `S true`. Skift är en egen tangent och ger en egen `keydown`.
+Håll ned Skift och tryck på `s`. Lyssnaren skriver ut två rader: `shiftKey: Shift true` och `shiftKey: S true`. Skift är en egen tangent och ger en egen `keydown`.
 
 ## På MDN
 
@@ -70,7 +80,7 @@ Håll ned Skift och tryck på `s`. Det skrivs ut två rader: `Shift true` och `S
 
 ## Övningar
 
-Förutsäg först, och kontrollera sedan. Prova koden i konsolen, om inte övningen visar en sida.
+Förutsäg först, och kontrollera sedan. Skriv koden i `<script>`-elementet på sidan från kapitlets början, om inte övningen säger något annat.
 
 ::: {.callout-note}
 ## Övning – Vad skrivs ut?
@@ -85,7 +95,7 @@ document.addEventListener("keyup", (e) => {
 });
 ```
 
-Förutsäg vad som skrivs ut i konsolen när användaren
+Lyssnarna från kapitlets exempel skriver också ut rader. Förutsäg bara de rader som börjar med `ned` eller `upp`, när användaren
 
 1. trycker på `b` och släpper den;
 2. håller ned Skift, trycker på `b`, släpper `b` och sist släpper Skift;
@@ -97,34 +107,69 @@ Prova sedan på sidan.
 :::
 
 ::: {.callout-note}
-## Övning – Vad säger felet?
+## Övning – Tangenten som inte svarar
 
-Alla tre snuttarna ska skriva ut namnet på tangenten som trycktes. Prova dem en i taget, och ladda om sidan mellan dem.
-
-```javascript
-// A
-document.addEventListener("keyDown", (e) => {
-    console.log(`Du tryckte på ${e.key}`);
-});
-```
+Ingen av snuttarna ger ett felmeddelande, men ingen gör det som kommentaren säger. Lägg till dem en i taget, och rätta varje snutt innan du lägger till nästa.
 
 ```javascript
-// B
+// A – skriv ut "Skickat!" när användaren trycker på Enter
 document.addEventListener("keydown", (e) => {
-    console.log(`Du tryckte på ${key}`);
+    if (e.key === "enter") {
+        console.log("Skickat!");
+    }
 });
 ```
 
 ```javascript
-// C
+// B – skriv ut "Hopp!" när användaren trycker på mellanslag
 document.addEventListener("keydown", (e) => {
-    console.log(`Du tryckte på ${e.Key}`);
+    if (e.key === "Space") {
+        console.log("Hopp!");
+    }
 });
 ```
 
-1. Vilken snutt ger ett felmeddelande, och när kommer det?
-2. Vad händer med de två andra snuttarna?
-3. Rätta alla tre.
+```javascript
+// C – skriv ut "Attack!" när användaren håller ned Skift och trycker på a
+document.addEventListener("keydown", (e) => {
+    if (e.shiftKey && e.key === "a") {
+        console.log("Attack!");
+    }
+});
+```
+
+1. Förutsäg vad som skrivs ut när användaren trycker på den tangent som kommentaren nämner.
+2. Lägg till en rad först i varje callback som skriver ut `e.key`, till exempel ``console.log(`A: ${e.key}`);`` i A, och prova igen. Vad är `e.key` när villkoret borde ha varit sant?
+3. Varför blir det inget felmeddelande?
+4. Rätta alla tre.
+:::
+
+::: {.callout-note}
+## Övning – Escape tömmer stycket
+
+Lägg till ett stycke på sidan, ovanför `<script>`-elementet:
+
+```html
+<p id="tangent"></p>
+```
+
+Stycket ska visa vilken tangent som trycktes, till exempel `Du tryckte på a`. Trycker användaren på Escape ska stycket i stället tömmas. Välj ut och ordna raderna. Två rader ska inte användas.
+
+```javascript
+    }
+document.addEventListener("keydown", (e) => {
+        tangent.textContent = "";
+});
+    if (e.key === "escape") {
+const tangent = document.querySelector("#tangent");
+    } else {
+        tangent.textContent = `Du tryckte på ${e.key}`;
+document.addEventListener("keydown", () => {
+    if (e.key === "Escape") {
+```
+
+1. Vilka två rader använde du inte? Vad hade hänt om du använt dem?
+2. Vad visas när användaren trycker på Skift?
 :::
 
 ::: {.callout-note}

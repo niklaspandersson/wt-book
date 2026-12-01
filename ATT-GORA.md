@@ -25,7 +25,7 @@
 
 ## Enhetlighet i Del I
 
-Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 13 och 14 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
+Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 13, 14, 15 och 16 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
 
 - **Scenarier.** Quizkvällen är inte ett genomgående exempel. Temat kan användas som vardagsexempel där det passar, vid sidan av andra scenarier som betyg, biljetter och moms, men varje kapitel eller övning som använder det ska förklara sammanhanget själv. Studenten ska inte behöva minnas quizet från ett tidigare kapitel. Det som återstår att rätta står under *Lösa hänvisningar till quizkvällen*.
 - **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller kap. 17 och objektkapitlet, och hänvisningarna till rubrikerna i kapitlens övningar och i lösningsfilen `losn17`. Kap. 13 och 14 är gjorda. Uppdatera samtidigt rubrikerna i ATT-GORA.md och INAKTUELLA-HANVISNINGAR.md som nämner de gamla namnen.
@@ -34,8 +34,6 @@ Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 1
 - **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6, 7 och 17. Kap. 10, 11, 13 och 14 är gjorda.
 - **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller kap. 17 och objektkapitlet. Gör det när kapitlet granskas. Kap. 14 är gjort.
 - **Felövningarna** (*Vad säger felet?*) ska bara visa fel som hör till kapitlets ämne (se *Find-the-error exercises* i CLAUDE.md). Kap. 1–12 är gjorda. Kvar, när kapitlen granskas:
-  - Kap. 15: alla tre snuttarna upprepar fel från kap. 6 och 9 (händelsenamnet, `e` som saknas, fel skiftläge i en egenskap). Stryk övningen, eller ersätt den med fel som hör till tangenterna, till exempel `e.key === "a"` när Skift är nedtryckt eller `"Space"` i stället för `" "`.
-  - Kap. 16: snutt B (`mouseMove`) upprepar kap. 9. Stryk den; A och C hör till kapitlet.
   - Kap. 17: snutt C, se kap. 17 nedan.
   - Objektkapitlet: snutt B (`pong`) är ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt.
 - **`console.log` i stället för ett ensamt uttryck.** Kod som studenten skriver i `<script>` ska skriva ut med `console.log`, inte förlita sig på att konsolen visar värdet av en rad som `lag;` eller `"Anna Berg".split(" ");`. Det fungerar bara när raden skrivs direkt i konsolen, och studenten får inget veta om var raden ska skrivas. Kap. 14 är gjort. Se över de andra kapitlen när de granskas; uttryck som bara ska läsas, som i spår- och tabellövningar, kan stå i löptexten i stället för i ett kodblock.
@@ -67,27 +65,14 @@ Medan brödtexten kortas noteras här var ett kapitel kunde ändras eller byggas
 
 - **Truthy och falsy blir ett eget avsnitt** i stället för *Bra att veta*-rutan. Studenterna möter `if (namn)` och `if (!namn)` ofta i andras kod, så de ska kunna läsa det, även om boken själv fortsätter att skriva ut frågan (`namn === ""`) så länge värdet är en sträng från `.value`. Avsnittet tar upp vilka värden som är falsy, fällan att `0` är falsy (`if (!poäng)` underkänner 0 poäng) och att `" "` och `"0"` är truthy (så `trim()` behövs ändå). Det bör också få en *Stanna upp*-fråga och en läsövning med lösning. Senare, där `null` och `undefined` dyker upp i Del II (`getAttribute`, `localStorage`, `querySelector` som inte hittar något), kan kortformen användas och `??` introduceras.
 
-### Kap. 11 Villkorssatser
-
-- **Ingen övning i brödtexten visar `.style` med ett värde som ändras hela tiden, vilket kap. 6 nämner som skälet att välja `.style`.** Övningen *Tangentbordsrörelser*, som gör det, ligger i kap. 17 och kan flytta till kap. 15 (se kap. 17 nedan).
-
 ### Kap. 13 Loopar
 
 - **`do...while` och nästlade loopar** nämns inte längre alls. Studenterna möter dem i andras kod och på MDN.
 
-### Kap. 15 *Tangentbordet*
-
-- **Tangentövningarna från kap. 17** (se nedan) kan flyttas hit, nu när kapitlet kommer efter villkorssatserna och kan använda `if` med `e.key`. Minikapitlet har plats för 3–4 övningar, så välj bland dem.
-
-### Kap. 16 *Musen* (utkast)
-
-- **Övningssidan.** Kapitlet skickar studenten till övningssidan från kap. 9, men minikapitel ska använda konsolen eller en egen liten sida, som kap. 15. Lyssnarna från tidigare exempel ligger dessutom kvar på sidan och kan skymma det som exemplet visar.
-- **Granska utkastet** mot formatet för minikapitel. Övningen *Vänster eller höger* använder `classList.toggle` med villkor från kap. 10, kontrollera att det står så där.
-
 ### Kap. 17 Händelser och många element
 
 - **Följdändringarna efter flytten är gjorda**: event-objektet och tangenterna är borta ur brödtexten, öppningen motiverar loop och delegering, `e.currentTarget` har ett eget avsnitt, och *Live-sökning* är struken. Kvar att göra i granskningen:
-  - Övningarna om tangenter (*Ordna raderna*, *Tangentbordsrörelser*, *Svara med Enter*, delar av *Vad skrivs ut?* och snutt B i *Vad säger felet?*) handlar inte om kapitlets ämne. Flytta dem till kap. 15 och ersätt dem med övningar om bubbling, delegering och `e.currentTarget`. *Ordna raderna* bör handla om delegering. Då kan stycket `#tangent` tas bort från övningssidan.
+  - Övningarna om tangenter (*Ordna raderna*, *Tangentbordsrörelser*, *Svara med Enter*, delar av *Vad skrivs ut?* och snutt B i *Vad säger felet?*) handlar inte om kapitlets ämne. Stryk dem och ersätt dem med övningar om bubbling, delegering och `e.currentTarget`. Kap. 15 är slutgranskat och har redan motsvarigheterna: *Ordna raderna* finns där som *Escape tömmer stycket*, *Tangentbordsrörelser* motsvaras av *Rutan flyttar sig*, och `"enter"` med litet e finns i *Tangenten som inte svarar*. Den nya *Ordna raderna* bör handla om delegering. Då kan stycket `#tangent` tas bort från övningssidan.
   - `e.currentTarget` har ingen övning.
   - Snutt C i *Vad säger felet?* (`e` utan parameter) finns nu också i kap. 9. Byt till ett fel som hör till kapitlet, till exempel `e.target` som blir ett element inuti knappen.
 
