@@ -1,0 +1,644 @@
+# Timers {#sec-timers}
+
+I det här kapitlet lär du dig att låta kod vänta. Mycket på en webbsida styrs av tiden och inte av ett klick: en bekräftelse som försvinner efter några sekunder, ett bildspel som byter bild av sig självt eller en klocka som räknar ned till att ett prov är slut.
+
+## Nedräkningen som inte väntar
+
+Nedräkningen i kapitel [-@sec-loopar] visade alla tal på en gång: *10 9 8 7 6 5 4 3 2 1 Kör!* En riktig nedräkning visar ett tal i sekunden. Men en loop går inte att bromsa. Den kör sina varv så fort datorn hinner, och JavaScript har ingen rad som betyder "vänta en sekund här".
+
+I stället tar man hjälp av webbläsaren. En **timer** ber webbläsaren att köra en funktion senare: en gång, när en viss tid har gått, eller om och om igen med jämna mellanrum. Funktionen är en callback, precis som till `addEventListener`. Skillnaden är att det är tiden och inte ett klick som avgör när den körs.
+
+---
+
+## En sida att öva på
+
+Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i en ny mapp, `kap18`:
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Timers</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 40rem;
+            margin: 2rem auto;
+        }
+        #bana {
+            position: relative;
+            width: 340px;
+            height: 40px;
+            border: 1px solid #ccc;
+        }
+        #boll {
+            position: absolute;
+            left: 0px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: tomato;
+        }
+        #nedräkning {
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Timers</h1>
+
+    <h2>Notis</h2>
+    <button id="spara">Spara</button>
+    <p id="notis" hidden>Sparat!</p>
+
+    <h2>Tid på sidan</h2>
+    <p id="tid-på-sidan">0 s</p>
+
+    <h2>Bollen</h2>
+    <div id="bana">
+        <div id="boll"></div>
+    </div>
+    <button id="rulla">Rulla</button>
+
+    <h2>Nedräkning</h2>
+    <p id="nedräkning">10</p>
+    <button id="starta">Starta</button>
+    <button id="stoppa">Stoppa</button>
+
+    <script>
+        console.log("Skriptet körs!");
+    </script>
+</body>
+</html>
+```
+
+::: {.callout-note}
+## Så provar du koden i det här kapitlet
+
+- Skriv exemplen efter varandra i `<script>`-elementet, så har du kvar allt du har provat.
+- Alla element som exemplen använder finns redan på övningssidan. Behöver en övning fler element visar den dem. Lägg in dem ovanför `<script>`-elementet.
+- Ha konsolen öppen. De första exemplen skriver ut med `console.log`, och det tar några sekunder innan allt har skrivits ut. Ladda om sidan när du vill se ett exempel från början.
+- Om en ny snutt ger ett felmeddelande när sidan laddas kan resten av skriptet sluta fungera. Rätta felet innan du går vidare.
+:::
+
+---
+
+## `setTimeout`
+
+[`setTimeout`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout) kör en funktion en gång, när en viss tid har gått:
+
+```javascript
+setTimeout(funktion, millisekunder);
+```
+
+Tiden anges i **millisekunder**, tusendels sekunder. En sekund är `1000` och en halv sekund `500`. Skriver du `3` när du menar tre sekunder körs funktionen nästan direkt.
+
+```javascript
+console.log("Före");
+
+setTimeout(() => {
+    console.log("Två sekunder senare");
+}, 2000);
+
+console.log("Efter");
+```
+
+Utskriften blir:
+
+```
+Före
+Efter
+Två sekunder senare
+```
+
+`"Efter"` skrivs ut före `"Två sekunder senare"`, trots att raden står sist. `setTimeout` väntar inte. Den lämnar över funktionen och tiden till webbläsaren, och programmet går direkt vidare till nästa rad. Webbläsaren håller reda på tiden och anropar funktionen när den har gått. En tidslinje visar ordningen:
+
+| Tid | Vad händer |
+|---|---|
+| 0 ms | `"Före"` skrivs ut |
+| 0 ms | `setTimeout` lämnar över funktionen till webbläsaren |
+| 0 ms | `"Efter"` skrivs ut, och skriptet är slut |
+| 2000 ms | Webbläsaren anropar funktionen, och `"Två sekunder senare"` skrivs ut |
+
+Funktionen körs inte där den står i koden, utan när webbläsaren anropar den.
+
+Med `setTimeout` kan en bekräftelse försvinna av sig själv. Den här koden visar notisen när någon klickar på *Spara*, och döljer den tre sekunder senare:
+
+```javascript
+const sparaKnapp = document.querySelector("#spara");
+const notis = document.querySelector("#notis");
+
+function göm() {
+    notis.hidden = true;
+}
+
+sparaKnapp.addEventListener("click", () => {
+    notis.hidden = false;
+    setTimeout(göm, 3000);
+});
+```
+
+`göm` skickas utan parenteser, som en callback till `addEventListener`. Med `göm()` hade funktionen körts direkt, och notisen hade aldrig syntes.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Vad skrivs ut, och i vilken ordning? Hur lång tid tar det innan allt är utskrivet?
+
+    ```javascript
+    setTimeout(() => {
+        console.log("A");
+    }, 1000);
+    setTimeout(() => {
+        console.log("B");
+    }, 500);
+    console.log("C");
+    ```
+
+2. Klicka på *Spara*, vänta två sekunder och klicka igen. Hur länge syns notisen efter det andra klicket? Förutsäg först och prova sedan.
+:::
+
+---
+
+## `clearTimeout`
+
+Klickar man på *Spara* två gånger med två sekunders mellanrum försvinner notisen redan en sekund efter det andra klicket. Den första timern finns kvar, och den gömmer notisen när dess tre sekunder har gått.
+
+En timer kan avbrytas. `setTimeout` returnerar ett **id**, ett tal som identifierar timern. Skickar du id:t till `clearTimeout` avbryts timern, och funktionen körs aldrig:
+
+```javascript
+const avbrutenId = setTimeout(() => {
+    console.log("Det här skrivs aldrig ut");
+}, 5000);
+
+clearTimeout(avbrutenId);
+```
+
+Ändra nu koden för notisen, så att varje klick avbryter den förra timern innan det startar en ny:
+
+```javascript
+const sparaKnapp = document.querySelector("#spara");
+const notis = document.querySelector("#notis");
+let notisId = 0;
+
+function göm() {
+    notis.hidden = true;
+}
+
+sparaKnapp.addEventListener("click", () => {
+    notis.hidden = false;
+    clearTimeout(notisId);
+    notisId = setTimeout(göm, 3000);
+});
+```
+
+Nu syns notisen alltid tre sekunder efter det senaste klicket. `notisId` står utanför callbacken, så att id:t finns kvar till nästa klick. Startvärdet `0` är inget id, så vid det första klicket avbryter `clearTimeout` ingenting.
+
+---
+
+## `setInterval`
+
+[`setInterval`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval) skrivs som `setTimeout`, men kör funktionen om och om igen, varje gång tiden har gått:
+
+```javascript
+setInterval(funktion, millisekunder);
+```
+
+Den här koden räknar hur länge sidan har varit öppen:
+
+```javascript
+const tidPåSidan = document.querySelector("#tid-på-sidan");
+let sekunderPåSidan = 0;
+
+setInterval(() => {
+    sekunderPåSidan++;
+    tidPåSidan.textContent = `${sekunderPåSidan} s`;
+}, 1000);
+```
+
+Callbacken körs första gången efter en sekund, inte direkt. En spårtabell med en rad per körning visar vad som händer:
+
+| Tid | Körning | `sekunderPåSidan` efter | Sidan visar |
+|---|---|---|---|
+| 0 ms | – | 0 | 0 s |
+| 1000 ms | 1 | 1 | 1 s |
+| 2000 ms | 2 | 2 | 2 s |
+| 3000 ms | 3 | 3 | 3 s |
+
+`sekunderPåSidan` står utanför callbacken av samma skäl som `notisId`. Ett `let` inuti callbacken hade skapat en ny variabel med värdet 0 vid varje körning, och sidan hade visat *1 s* för alltid.
+
+Ett intervall som aldrig stoppas fortsätter så länge sidan är öppen. Det passar för en klocka, men de flesta intervall ska sluta någon gång.
+
+---
+
+## `clearInterval`
+
+Också `setInterval` returnerar ett id, och `clearInterval` stoppar intervallet. Ofta stoppar intervallet sig självt, inifrån callbacken, när det är klart:
+
+```javascript
+let kvar = 3;
+
+const nedId = setInterval(() => {
+    console.log(kvar);
+    kvar--;
+
+    if (kvar === 0) {
+        clearInterval(nedId);
+        console.log("Klart!");
+    }
+}, 1000);
+```
+
+Konsolen visar `3`, `2` och `1` med en sekunds mellanrum, och `Klart!` direkt efter ettan. Callbacken använder `nedId`, som får sitt värde på samma rad som intervallet startas. Det fungerar, eftersom callbacken körs först en sekund senare, och då pekar `nedId` redan på id:t.
+
+`if`-satsen fyller samma uppgift som villkoret i en `while`-loop: utan den tar upprepningen aldrig slut.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Vad skrivs ut om första raden är `let kvar = 5;`? Hur många gånger körs callbacken?
+2. Vad skrivs ut om raden `clearInterval(nedId);` saknas?
+:::
+
+---
+
+## Rörelse med `setInterval`
+
+Med ett kort intervall kan ett element röra sig. Varje körning flyttar bollen på övningssidan några pixlar, och ögat uppfattar de små hoppen som en rörelse:
+
+```javascript
+const boll = document.querySelector("#boll");
+const rullaKnapp = document.querySelector("#rulla");
+
+rullaKnapp.addEventListener("click", () => {
+    let vänsterifrån = 0;
+
+    const rullaId = setInterval(() => {
+        vänsterifrån += 4;
+        boll.style.left = `${vänsterifrån}px`;
+
+        if (vänsterifrån >= 300) {
+            clearInterval(rullaId);
+        }
+    }, 20);
+});
+```
+
+Med 20 millisekunder mellan körningarna flyttas bollen 50 gånger i sekunden, 4 pixlar åt gången. När den har kommit 300 pixlar är den vid banans slut, och intervallet stoppas. Här står `vänsterifrån` och `rullaId` inuti callbacken till klicket. Varje klick ska börja om från 0, och bara intervallet självt behöver id:t.
+
+::: {.callout-note}
+## Bra att veta: jämnare animationer
+
+Rörelsen kan se lite ryckig ut, eftersom intervallet inte vet när skärmen ritas om. Webbläsaren har bättre verktyg för animationer: CSS-övergångar, där webbläsaren sköter hela rörelsen, och `requestAnimationFrame`, som anropar din funktion precis innan skärmen ritas om. De tas upp i kapitel [-@sec-animationer].
+:::
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Bollen ska rulla dubbelt så fort. Vilka två tal i koden kan du ändra? Ser rörelsen likadan ut med båda ändringarna?
+2. Vad händer om du klickar på *Rulla* igen medan bollen rullar? Förutsäg först och prova sedan.
+:::
+
+---
+
+## Nedräkningen
+
+Nu kan nedräkningen från kapitlets början visa ett tal i sekunden. *Starta* räknar ned från 10 och *Stoppa* avbryter. Elementen finns på övningssidan.
+
+```javascript
+// 1. Hämta elementen
+const nedräkning = document.querySelector("#nedräkning");
+const startaKnapp = document.querySelector("#starta");
+const stoppaKnapp = document.querySelector("#stoppa");
+let nedräkningId = 0;
+
+// 2. Lyssna efter klick på Starta
+startaKnapp.addEventListener("click", () => {
+    let sekunderKvar = 10;
+    nedräkning.textContent = sekunderKvar;
+    startaKnapp.disabled = true;
+
+    nedräkningId = setInterval(() => {
+        // 3. Bearbeta – en sekund mindre
+        sekunderKvar--;
+
+        // 4. Visa resultatet
+        if (sekunderKvar === 0) {
+            clearInterval(nedräkningId);
+            nedräkning.textContent = "Kör!";
+            startaKnapp.disabled = false;
+        } else {
+            nedräkning.textContent = sekunderKvar;
+        }
+    }, 1000);
+});
+
+// 2. Lyssna efter klick på Stoppa
+stoppaKnapp.addEventListener("click", () => {
+    clearInterval(nedräkningId);
+    startaKnapp.disabled = false;
+});
+```
+
+Två saker är nya i kombinationen. `nedräkningId` står utanför callbackarna, eftersom både *Starta* och *Stoppa* behöver id:t. Och *Starta* är inaktiverad medan nedräkningen pågår. Ett andra klick hade startat ett andra intervall, så att nedräkningen gått dubbelt så fort, och `nedräkningId` hade då bara pekat på det senaste intervallets id. Det första hade inte gått att stoppa.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Klicka på *Stoppa* när sidan visar 4, och sedan på *Starta*. Från vilket tal börjar nedräkningen? Vilken rad avgör det?
+:::
+
+---
+
+## Sammanfattning
+
+- En **timer** ber webbläsaren att anropa en funktion senare. Tiden anges i **millisekunder**: `1000` är en sekund.
+- **`setTimeout(funktion, ms)`** anropar funktionen en gång, och **`setInterval(funktion, ms)`** anropar den om och om igen.
+- Programmet väntar inte på timern. Koden efter `setTimeout` körs direkt, och funktionen körs senare.
+- Båda returnerar ett **id**. **`clearTimeout(id)`** avbryter en `setTimeout`, och **`clearInterval(id)`** stoppar ett intervall.
+- Ett intervall stoppar ofta sig självt med en `if`-sats i callbacken. Utan den tar upprepningen aldrig slut.
+- Variabler som ska finnas kvar mellan två körningar, eller mellan två klick, skapas utanför callbacken.
+- Två klick kan starta två timers. Avbryt den gamla innan du startar en ny, eller inaktivera knappen medan timern pågår.
+- Ett kort intervall som flyttar ett element lite åt gången ger en enkel animation.
+
+::: {.callout-tip}
+## AI som studieverktyg
+
+Det svåra med timers är ordningen: vad som körs nu och vad som körs senare. Den lär du dig genom att förutsäga själv och sedan kontrollera.
+
+**I vilken ordning?**
+
+> *"Ge mig fem korta JavaScript-exempel som blandar `console.log`, `setTimeout` med olika tider och ett `setInterval` som stoppas med `clearInterval`. Visa inte utskriften. Jag skriver vad som skrivs ut, i vilken ordning och ungefär när. Rätta mig sedan och förklara varje fel med en tidslinje."*
+
+**Var finns id:t?**
+
+> *"Ge mig fyra korta exempel med en Starta- och en Stoppa-knapp och ett `setInterval`. I några av dem går intervallet inte att stoppa, eller så startar två intervall. Säg inte vilka. Jag pekar ut felen och förklarar dem."*
+
+**Förklara med egna ord:**
+
+> *"Jag ska förklara för en kurskamrat varför koden efter `setTimeout` körs innan funktionen i `setTimeout`. Här är min förklaring: [skriv din förklaring]. Säg vad som stämmer och vad som är oklart, men skriv inte om förklaringen åt mig."*
+:::
+
+---
+
+## Övningar
+
+De första övningarna går ut på att läsa kod och förutsäga vad den gör. Gör dem utan att köra koden först, och kontrollera sedan på övningssidan.
+
+::: {.callout-note}
+## Övning – I vilken ordning?
+
+Skriv för varje snutt vad som skrivs ut, i vilken ordning och ungefär hur många sekunder efter att sidan laddats.
+
+```javascript
+// A
+console.log("1");
+setTimeout(() => {
+    console.log("2");
+}, 1000);
+console.log("3");
+```
+
+```javascript
+// B
+setTimeout(() => {
+    console.log("tre");
+}, 3000);
+setTimeout(() => {
+    console.log("ett");
+}, 1000);
+setTimeout(() => {
+    console.log("två");
+}, 2000);
+```
+
+```javascript
+// C
+let träffar = 0;
+setTimeout(() => {
+    träffar++;
+    console.log(`I timern: ${träffar}`);
+}, 1000);
+console.log(`Efter setTimeout: ${träffar}`);
+```
+
+I C står raden som ökar `träffar` före raden som skriver ut `Efter setTimeout`. Varför skrivs ändå `0` ut?
+:::
+
+::: {.callout-note}
+## Övning – Spåra intervallet
+
+Ett spel ger 15 poäng varje sekund, tills spelaren har minst 50:
+
+```javascript
+let poängNu = 0;
+let körningar = 0;
+
+const poängId = setInterval(() => {
+    poängNu += 15;
+    körningar++;
+    console.log(`${körningar}: ${poängNu} poäng`);
+
+    if (poängNu >= 50) {
+        clearInterval(poängId);
+    }
+}, 1000);
+```
+
+1. Gör färdigt spårtabellen. Den första körningen är ifylld.
+
+    | Tid | Körning | `poängNu` efter | `poängNu >= 50` | Utskrift |
+    |---|---|---|---|---|
+    | 1000 ms | 1 | 15 | `false` | `1: 15 poäng` |
+    | … | | | | |
+
+2. Hur många gånger körs callbacken? Vad pekar `poängNu` på när intervallet har stoppats?
+3. Flytta raden `let poängNu = 0;` in i callbacken, först i blocket. Vad skrivs ut nu, och när slutar det?
+:::
+
+::: {.callout-note}
+## Övning – Från symtom till orsak
+
+Var och en av snuttarna A–D har ett fel. Den här övningen görs bara genom att läsa. Du behöver inte prova snuttarna.
+
+```javascript
+// A – ett tips ska visas i fem sekunder
+function gömTips() {
+    tips.hidden = true;
+}
+
+tipsKnapp.addEventListener("click", () => {
+    tips.hidden = false;
+    setTimeout(gömTips(), 5000);
+});
+```
+
+```javascript
+// B – en nedräkning från 5, ett tal i sekunden
+let tidKvar = 5;
+const tidId = setInterval(() => {
+    tidKvar--;
+    tidText.textContent = tidKvar;
+    if (tidKvar === 0) {
+        clearInterval(tidId);
+        tidText.textContent = "Klart!";
+    }
+}, 10);
+```
+
+```javascript
+// C – ett ljus som blinkar tills någon klickar på Släck
+tändKnapp.addEventListener("click", () => {
+    const ljusId = setInterval(() => {
+        ljus.classList.toggle("på");
+    }, 500);
+});
+
+släckLjusKnapp.addEventListener("click", () => {
+    clearInterval(ljusId);
+});
+```
+
+```javascript
+// D – en klocka som räknar upp från 0 och kan stoppas
+let klockId = 0;
+
+klockStart.addEventListener("click", () => {
+    let klockSekunder = 0;
+    klockId = setInterval(() => {
+        klockSekunder++;
+        klockText.textContent = klockSekunder;
+    }, 1000);
+});
+
+klockStopp.addEventListener("click", () => {
+    clearInterval(klockId);
+});
+```
+
+Symtomen:
+
+1. Sidan visar bara *Klart!*. Man hinner inte se några tal.
+2. Efter två klick på *Starta* hoppar talen fram och tillbaka, och *Stoppa* stoppar dem inte.
+3. Ett klick på *Släck* ger ett felmeddelande i konsolen, och ljuset fortsätter blinka.
+4. Tipset syns aldrig.
+
+Para ihop varje symtom med en snutt. Peka ut raden som orsakar felet och rätta den. För C: vad säger felmeddelandet ungefär, och kommer det när sidan laddas eller först vid klicket? Varför?
+:::
+
+::: {.callout-note}
+## Övning – Förklara koden
+
+Läs koden.
+
+```javascript
+const skickaKnapp = document.querySelector("#skicka");
+
+skickaKnapp.addEventListener("click", () => {
+    skickaKnapp.disabled = true;
+    skickaKnapp.textContent = "Skickat";
+
+    setTimeout(() => {
+        skickaKnapp.disabled = false;
+        skickaKnapp.textContent = "Skicka";
+    }, 10000);
+});
+```
+
+1. Beskriv med en mening vad koden är till för. Beskriv vad den gör för användaren, inte vad varje rad gör.
+2. Notisen i avsnittet `clearTimeout` behövde `clearTimeout` för att klara två klick i rad. Varför behövs det inte här?
+
+Vill du prova koden, lägg in knappen ovanför `<script>`-elementet:
+
+```html
+<button id="skicka">Skicka</button>
+```
+:::
+
+::: {.callout-note}
+## Övning – Ordna raderna
+
+En lampa ska blinka, tänd en halv sekund och släckt en halv sekund, tills någon klickar på *Släck*. Då ska den sluta blinka och vara släckt. Lägg in elementen ovanför `<script>`-elementet och CSS-koden i `<style>`-elementet:
+
+```html
+<div id="lampa"></div>
+<button id="släck">Släck</button>
+```
+
+```css
+#lampa {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #ddd;
+}
+#lampa.tänd {
+    background-color: gold;
+}
+```
+
+Välj ut och ordna raderna. Indraget visar hur djupt en rad ligger. Två rader ska inte användas.
+
+```javascript
+    lampa.classList.remove("tänd");
+const blinkId = setInterval(() => {
+}, 500);
+    clearInterval(lampa);
+släckKnapp.addEventListener("click", () => {
+const lampa = document.querySelector("#lampa");
+});
+    lampa.classList.toggle("tänd");
+const blinkId = setTimeout(() => {
+const släckKnapp = document.querySelector("#släck");
+    clearInterval(blinkId);
+```
+
+1. Vilka två rader använde du inte? Beskriv för var och en vad som hade hänt om du använt den.
+2. Varför behövs raden med `classList.remove`? När syns skillnaden?
+:::
+
+::: {.callout-note}
+## Övning – Bygg vidare på nedräkningen
+
+Ändra koden från avsnittet *Nedräkningen* på övningssidan, i stället för att skriva en ny version.
+
+1. Låt användaren välja starttalet. Lägg in fältet före knappen *Starta*:
+
+    ```html
+    <label for="nedräkning-start">Räkna ned från:</label>
+    <input type="text" id="nedräkning-start">
+    ```
+
+    Starttalet ska vara mellan 1 och 60. Är det inte det ska sidan säga till, och ingen nedräkning ska starta.
+2. De tre sista sekunderna ska talet vara rött. Lägg till en CSS-klass för det, och se till att talet inte är rött när en ny nedräkning startar.
+3. Vad händer om man klickar på *Stoppa* innan man har klickat på *Starta*? Varför blir det inget fel?
+:::
+
+::: {.callout-note}
+## Övning – Bygg vidare på bollen
+
+Ändra koden från avsnittet *Rörelse med `setInterval`*.
+
+1. När bollen når banans slut ska den rulla tillbaka och stanna där den började. *Tips:* låt en variabel, till exempel `steg`, peka på `4` på vägen dit och `-4` på vägen tillbaka.
+2. Gör så att *Rulla* inte går att klicka på medan bollen rullar.
+:::
+
+### Egna sidor
+
+I den sista övningen skapar du en helt ny sida. Arbeta i samma ordning som i tidigare kapitel:
+
+1. Gör sidan med ett tomt `<script>`-element sist i `<body>`, och ett `<style>`-element i `<head>` om sidan behöver CSS.
+2. Skriv elementen och kontrollera att sidan ser rätt ut innan du skriver någon JavaScript.
+3. Hämta elementen och skriv ut dem med `console.log`. Står det `null` stämmer selektorn inte med id:t.
+4. Skriv resten av koden ett steg i taget, och prova efter varje steg.
+
+::: {.callout-note}
+## Övning – Tipsrutan
+
+Gör en sida som visar ett tips i taget, till exempel om hur man pluggar.
+
+1. Lägg tipsen i en array med minst fyra strängar. Sidan visar det första tipset direkt.
+2. Var femte sekund visas nästa tips. Efter det sista börjar det om med det första.
+3. En knapp med texten *Pausa* stoppar bytet. Då ska knappen i stället visa *Fortsätt*, och ett klick på den startar bytet igen.
+:::

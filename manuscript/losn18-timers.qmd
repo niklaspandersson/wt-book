@@ -1,0 +1,217 @@
+---
+losningar-till: kap18-timers.qmd
+---
+
+# Kapitel 18: Timers {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-timers].
+
+## Stanna upp-frågorna
+
+**`setTimeout`**
+
+1. Först `C`, direkt. Sedan `B` efter en halv sekund och `A` efter en sekund. Båda timers startas nästan samtidigt, så det är tiden som avgör ordningen, inte vilken rad som står först. Allt är utskrivet efter en sekund.
+2. Ungefär en sekund. Den första timern startades vid första klicket och gömmer notisen tre sekunder senare, en sekund efter det andra klicket. Den andra timern gömmer en notis som redan är gömd.
+
+**`clearInterval`**
+
+1. `5`, `4`, `3`, `2` och `1`, ett tal i sekunden, och `Klart!` direkt efter ettan. Callbacken körs fem gånger.
+2. Först `3`, `2`, `1` och `Klart!` som vanligt. Men intervallet fortsätter: nästa sekund skrivs `0` ut, sedan `-1`, `-2` och så vidare, så länge sidan är öppen. `Klart!` skrivs bara ut en gång, eftersom `kvar` bara pekar på 0 en gång.
+
+**Rörelse med `setInterval`**
+
+1. Antingen steget, `4` till `8`, eller tiden, `20` till `10`. Båda ger 400 pixlar i sekunden. Med 8 pixlar blir varje hopp dubbelt så stort, och rörelsen kan se ryckigare ut. Med 10 millisekunder blir hoppen lika små som förut, men dubbelt så många. Med steget 8 hamnar bollen dessutom på 304 i stället för 300, eftersom villkoret är `>=`.
+2. Klicket startar ett andra intervall med en egen `vänsterifrån` som börjar på 0. Båda intervallen ändrar `boll.style.left`, så bollen hoppar fram och tillbaka mellan två lägen. När det första intervallet har nått 300 och stoppats rullar bollen vidare med det andra, tills också det når 300.
+
+**Nedräkningen**
+
+1. Från 10. Raden `let sekunderKvar = 10;` står först i callbacken till *Starta*, så varje klick skapar en ny variabel som börjar på 10.
+
+## Övning – I vilken ordning?
+
+- **A:** `1` och `3` direkt, och `2` efter en sekund.
+- **B:** `ett` efter en sekund, `två` efter två sekunder och `tre` efter tre sekunder. Alla tre timers startas samtidigt, så tiderna räknas från samma ögonblick.
+- **C:** `Efter setTimeout: 0` direkt, och `I timern: 1` efter en sekund.
+
+I C står raden `träffar++` före utskriften i koden, men den körs inte förrän timern har gått. När `Efter setTimeout` skrivs ut har webbläsaren bara fått funktionen, inte kört den, och `träffar` pekar fortfarande på 0.
+
+## Övning – Spåra intervallet
+
+1. Spårtabellen:
+
+    | Tid | Körning | `poängNu` efter | `poängNu >= 50` | Utskrift |
+    |---|---|---|---|---|
+    | 1000 ms | 1 | 15 | `false` | `1: 15 poäng` |
+    | 2000 ms | 2 | 30 | `false` | `2: 30 poäng` |
+    | 3000 ms | 3 | 45 | `false` | `3: 45 poäng` |
+    | 4000 ms | 4 | 60 | `true` | `4: 60 poäng` |
+
+2. Fyra gånger. `poängNu` pekar på 60. Utskriften kommer före `if`-satsen, så den fjärde körningen skriver ut innan intervallet stoppas.
+3. Varje körning skapar en ny `poängNu` som börjar på 0 och blir 15. Utskriften blir `1: 15 poäng`, `2: 15 poäng`, `3: 15 poäng` och så vidare. `körningar` står kvar utanför och räknar uppåt. Villkoret `15 >= 50` blir aldrig sant, så intervallet slutar aldrig.
+
+## Övning – Från symtom till orsak
+
+1. **Symtom 1 hör till B.** Tiden är `10` millisekunder, inte `1000`. Nedräkningen är klar på en tjugondels sekund. Rätta till `}, 1000);`.
+2. **Symtom 2 hör till D.** Ingenting hindrar ett andra klick från att starta ett andra intervall, med en egen `klockSekunder`. De två intervallen skriver omväxlande till `klockText`, och `klockId` pekar bara på det senaste. Felet är en rad som saknas. Lägg till `clearInterval(klockId);` först i callbacken till *Starta*, eller inaktivera knappen medan klockan går, som i *Nedräkningen*.
+3. **Symtom 3 hör till C.** `ljusId` skapas med `const` inuti callbacken till *Tänd*, och finns bara där. Felmeddelandet är ungefär `ReferenceError: ljusId is not defined`. Det kommer först vid klicket på *Släck*, eftersom raden med `clearInterval(ljusId)` inte körs förrän då. Rätta genom att skapa variabeln utanför båda callbackarna, `let ljusId = 0;`, och bara tilldela den i *Tänd*: `ljusId = setInterval(…)`.
+4. **Symtom 4 hör till A.** `gömTips()` med parenteser anropar funktionen direkt, så tipset döljs på samma gång som det visas. Rätta till `setTimeout(gömTips, 5000);`.
+
+## Övning – Förklara koden
+
+1. Efter ett klick går knappen inte att använda på tio sekunder, så att man inte kan skicka flera gånger i rad.
+2. Knappen är inaktiverad tills timern har gått. Det går inte att klicka en andra gång medan timern pågår, så det finns aldrig mer än en timer att avbryta.
+
+## Övning – Ordna raderna
+
+```javascript
+const lampa = document.querySelector("#lampa");
+const släckKnapp = document.querySelector("#släck");
+
+const blinkId = setInterval(() => {
+    lampa.classList.toggle("tänd");
+}, 500);
+
+släckKnapp.addEventListener("click", () => {
+    clearInterval(blinkId);
+    lampa.classList.remove("tänd");
+});
+```
+
+1. Raderna som inte används:
+    - `const blinkId = setTimeout(() => {` hade tänt lampan en gång efter en halv sekund, och sedan inte mer.
+    - `clearInterval(lampa);` skickar elementet i stället för id:t. Ingen timer har det id:t, så ingenting stoppas och lampan fortsätter blinka.
+2. Lampan är tänd halva tiden. Klickar man på *Släck* när den är tänd stoppas blinkandet, men lampan förblir tänd. `classList.remove` släcker den. Är lampan redan släckt gör raden ingenting.
+
+## Övning – Bygg vidare på nedräkningen
+
+```css
+.snart {
+    color: red;
+}
+```
+
+```javascript
+// 1. Hämta elementen
+const nedräkning = document.querySelector("#nedräkning");
+const startaKnapp = document.querySelector("#starta");
+const stoppaKnapp = document.querySelector("#stoppa");
+const nedräkningStart = document.querySelector("#nedräkning-start");
+let nedräkningId = 0;
+
+// 2. Lyssna efter klick på Starta
+startaKnapp.addEventListener("click", () => {
+    // 3. Läs starttalet
+    let sekunderKvar = Number(nedräkningStart.value);
+
+    if (Number.isNaN(sekunderKvar) || sekunderKvar < 1 || sekunderKvar > 60) {
+        nedräkning.textContent = "Skriv ett tal mellan 1 och 60.";
+        return;
+    }
+
+    nedräkning.textContent = sekunderKvar;
+    nedräkning.classList.toggle("snart", sekunderKvar <= 3);
+    startaKnapp.disabled = true;
+
+    nedräkningId = setInterval(() => {
+        // 4. Bearbeta – en sekund mindre
+        sekunderKvar--;
+
+        // 5. Visa resultatet
+        if (sekunderKvar === 0) {
+            clearInterval(nedräkningId);
+            nedräkning.textContent = "Kör!";
+            nedräkning.classList.remove("snart");
+            startaKnapp.disabled = false;
+        } else {
+            nedräkning.textContent = sekunderKvar;
+            nedräkning.classList.toggle("snart", sekunderKvar <= 3);
+        }
+    }, 1000);
+});
+
+// 2. Lyssna efter klick på Stoppa
+stoppaKnapp.addEventListener("click", () => {
+    clearInterval(nedräkningId);
+    startaKnapp.disabled = false;
+});
+```
+
+1. Kontrollen står före raden som inaktiverar *Starta*. Annars hade knappen förblivit inaktiverad efter ett ogiltigt starttal, eftersom inget intervall startar som kan aktivera den igen.
+2. `classList.toggle("snart", sekunderKvar <= 3)` lägger till klassen när det är högst tre sekunder kvar, och tar bort den annars. Raden behövs också när nedräkningen startar, så att talet inte är rött kvar från förra gången, och så att starttalet 3 blir rött direkt. När nedräkningen är klar tas klassen bort, så att *Kör!* inte blir rött.
+3. Ingenting händer. `nedräkningId` pekar på startvärdet `0`, och det är inget id. `clearInterval` gör ingenting när det inte finns något intervall med det id:t.
+
+## Övning – Bygg vidare på bollen
+
+```javascript
+const boll = document.querySelector("#boll");
+const rullaKnapp = document.querySelector("#rulla");
+
+rullaKnapp.addEventListener("click", () => {
+    let vänsterifrån = 0;
+    let steg = 4;
+    rullaKnapp.disabled = true;
+
+    const rullaId = setInterval(() => {
+        vänsterifrån += steg;
+        boll.style.left = `${vänsterifrån}px`;
+
+        if (vänsterifrån >= 300) {
+            steg = -4;
+        }
+        if (vänsterifrån <= 0) {
+            clearInterval(rullaId);
+            rullaKnapp.disabled = false;
+        }
+    }, 20);
+});
+```
+
+1. `steg` pekar på 4 på vägen dit. När bollen når 300 byter `steg` till -4, så att `vänsterifrån += steg` minskar positionen. Bollen stannar när den är tillbaka på 0. Det andra villkoret kan inte vara sant redan i första körningen, eftersom `vänsterifrån` då redan har blivit 4.
+2. `rullaKnapp.disabled = true` när bollen börjar rulla, och `false` när intervallet stoppas.
+
+## Övning – Tipsrutan
+
+```html
+<p id="tips"></p>
+<button id="pausa">Pausa</button>
+```
+
+```javascript
+const tips = [
+    "Plugga en stund varje dag i stället för allt på en gång.",
+    "Förklara det du har läst för någon annan.",
+    "Gör övningarna innan du läser lösningarna.",
+    "Ta en paus var fyrtionde minut."
+];
+
+const tipsText = document.querySelector("#tips");
+const pausKnapp = document.querySelector("#pausa");
+let tipsIndex = 0;
+let tipsId = 0;
+let pausad = false;
+
+function visaNästa() {
+    tipsIndex++;
+    if (tipsIndex === tips.length) {
+        tipsIndex = 0;
+    }
+    tipsText.textContent = tips[tipsIndex];
+}
+
+tipsText.textContent = tips[tipsIndex];
+tipsId = setInterval(visaNästa, 5000);
+
+pausKnapp.addEventListener("click", () => {
+    if (pausad) {
+        tipsId = setInterval(visaNästa, 5000);
+        pausKnapp.textContent = "Pausa";
+        pausad = false;
+    } else {
+        clearInterval(tipsId);
+        pausKnapp.textContent = "Fortsätt";
+        pausad = true;
+    }
+});
+```
+
+Det första tipset visas utanför intervallet, eftersom intervallet anropar `visaNästa` först efter fem sekunder. `if`-satsen i `visaNästa` börjar om från 0 när indexet har gått förbi det sista tipset. Variabeln `pausad` håller reda på vad knappen ska göra vid nästa klick. Det går också att fråga knappen själv, `pausKnapp.textContent === "Fortsätt"`, men då måste texten i villkoret och i koden som ändrar den stämma exakt.

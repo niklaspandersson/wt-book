@@ -1,283 +1,18 @@
-# Tid och animationer {#sec-tid-animationer}
+# Animationer {#sec-animationer}
 
-## En nedräkning som aldrig räknar
+Det här kapitlet handlar om rörelse på webbsidan. En meny som glider fram, en knapp som tonar över till en ny färg och en förloppsindikator som växer gör det lättare att se vad som händer, och ett spel kräver rörelse från början till slut.
 
-Du ska bygga en nedräkning till nyårsafton. Du har ett `<span>`-element på sidan som ska visa hur många sekunder det är kvar. Du skriver:
+## Bollen som rycker
 
-```javascript
-const nedräkning = document.querySelector("#nedräkning");
-let sekunder = 10;
+I kapitel [-@sec-timers] rullade en boll över sidan med `setInterval`: var 20:e millisekund flyttades den fyra pixlar. Rörelsen fungerar, men den kan rycka. Intervallet vet inte när skärmen ritas om, så ibland hinner bollen flytta sig två gånger mellan två bilder på skärmen, och ibland inte alls.
 
-sekunder = sekunder - 1;
-nedräkning.textContent = sekunder;
-
-sekunder = sekunder - 1;
-nedräkning.textContent = sekunder;
-
-// ... och så vidare?
-```
-
-Det fungerar inte. Alla rader körs i ett enda ögonblick — användaren ser bara siffran 8, inte en löpande nedräkning. JavaScript körs uppifrån och ned, rad för rad, utan pauser. Det finns inget sätt att säga "vänta en sekund" mellan två rader kod.
-
-Eller? Det är precis vad *timers* är till för. Med `setTimeout` och `setInterval` kan du schemalägga kod att köras *senare* — efter en viss tid, eller upprepat med ett fast intervall. Det är så du skapar nedräkningar, bildspel, fördröjningar och periodiska uppdateringar.
-
-Men timers ger dig inte mjuka rörelser. Om du vill att ett element ska glida in från sidan, att en färg ska tona över eller att en progressbar ska växa smidigt, behöver du **animationer**. Där kommer `requestAnimationFrame` in — ett verktyg som synkroniserar dina uppdateringar med skärmens uppdateringsfrekvens.
-
-I det här kapitlet utforskar vi båda: först timers för att styra *när* saker händer, sedan animationer för att styra *hur* saker rör sig.
-
----
-
-## `setTimeout` — kör kod efter en fördröjning
-
-`setTimeout` schemalägger en funktion att köras *en gång*, efter ett angivet antal millisekunder:
-
-```javascript
-setTimeout(funktion, millisekunder);
-```
-
-1 000 millisekunder = 1 sekund. Här är ett enkelt exempel:
-
-```javascript
-console.log("Före");
-
-setTimeout(() => {
-    console.log("Efter 2 sekunder");
-}, 2000);
-
-console.log("Direkt efter setTimeout");
-```
-
-Utskriften blir:
-
-```
-Före
-Direkt efter setTimeout
-Efter 2 sekunder
-```
-
-Det sista meddelandet skrivs ut *sist*, trots att det står i mitten av koden. `setTimeout` blockerar inte — den registrerar en fördröjd uppgift och fortsätter omedelbart till nästa rad. Funktionen du skickade in körs först när fördröjningen har passerat.
-
-Det här är ett viktigt koncept: **JavaScript är asynkront**. Timers körs inte "mitt i" din kod — de schemaläggs att köras *senare*, efter att den aktuella koden har körts klart.
-
-::: {.callout-note}
-## Millisekunder, inte sekunder
-
-Alla tidsfunktioner i JavaScript arbetar med millisekunder. Det är en vanlig felkälla:
-
-- 1 sekund = `1000`
-- 2.5 sekunder = `2500`
-- 0.5 sekunder = `500`
-
-Om ditt timeout aldrig verkar utlösas kan det bero på att du skrev `3` istället för `3000`.
-:::
-
-### Ett praktiskt exempel: fördröjt meddelande
-
-```html
-<button id="spara">Spara</button>
-<p id="meddelande" hidden>Sparat!</p>
-```
-
-```javascript
-const knapp = document.querySelector("#spara");
-const meddelande = document.querySelector("#meddelande");
-
-knapp.addEventListener("click", () => {
-    meddelande.hidden = false;
-
-    setTimeout(() => {
-        meddelande.hidden = true;
-    }, 3000);
-});
-```
-
-Meddelandet visas direkt vid klick och döljs automatiskt efter tre sekunder. Det är ett mönster du ser på många webbplatser — en kort bekräftelse som försvinner av sig själv.
-
----
-
-## `clearTimeout` — avbryt en timer
-
-`setTimeout` returnerar ett **timer-id** — ett nummer som identifierar den schemalagda uppgiften. Med det id:t kan du avbryta timern innan den hinner köras:
-
-```javascript
-const id = setTimeout(() => {
-    console.log("Det här körs aldrig");
-}, 5000);
-
-clearTimeout(id);
-```
-
-Det är användbart när användaren ändrar sig. Här är ett utökat sparexempel där en ny klick återställer nedräkningen:
-
-```javascript
-const knapp = document.querySelector("#spara");
-const meddelande = document.querySelector("#meddelande");
-let timerId = null;
-
-knapp.addEventListener("click", () => {
-    meddelande.hidden = false;
-
-    // Avbryt eventuell pågående timer
-    clearTimeout(timerId);
-
-    timerId = setTimeout(() => {
-        meddelande.hidden = true;
-    }, 3000);
-});
-```
-
-Om användaren klickar flera gånger i rad avbryts den gamla timern och en ny startas. Utan `clearTimeout` skulle meddelandet kunna försvinna "för tidigt" om den första timern löper ut medan den andra fortfarande räknar.
-
----
-
-## `setInterval` — upprepa med jämna mellanrum
-
-`setInterval` fungerar som `setTimeout`, men körs *upprepat* med ett fast intervall:
-
-```javascript
-setInterval(funktion, millisekunder);
-```
-
-Funktionen anropas om och om igen, varje gång intervallet har passerat, tills du uttryckligen stoppar den.
-
-### En enkel klocka
-
-```html
-<p id="klocka"></p>
-```
-
-```javascript
-const klockElement = document.querySelector("#klocka");
-
-function uppdateraKlocka() {
-    const nu = new Date();
-    const timmar = nu.getHours().toString().padStart(2, "0");
-    const minuter = nu.getMinutes().toString().padStart(2, "0");
-    const sekunder = nu.getSeconds().toString().padStart(2, "0");
-    klockElement.textContent = `${timmar}:${minuter}:${sekunder}`;
-}
-
-uppdateraKlocka();
-setInterval(uppdateraKlocka, 1000);
-```
-
-Vi anropar `uppdateraKlocka()` en gång direkt — annars skulle det dröja en sekund innan klockan visas för första gången. Sedan uppdateras den varje sekund av `setInterval`.
-
-::: {.callout-note}
-## `Date`-objektet
-
-`new Date()` skapar ett objekt som representerar aktuellt datum och tid. Det har metoder för att hämta de olika delarna:
-
-```javascript
-const nu = new Date();
-nu.getFullYear();   // t.ex. 2026
-nu.getMonth();      // 0–11 (0 = januari)
-nu.getDate();       // 1–31
-nu.getHours();      // 0–23
-nu.getMinutes();    // 0–59
-nu.getSeconds();    // 0–59
-```
-
-Notera att `getMonth()` returnerar 0 för januari — en vanlig felkälla. En fullständig referens finns på [MDN: Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date).
-:::
-
----
-
-## `clearInterval` — stoppa upprepningen
-
-Precis som `setTimeout` returnerar `setInterval` ett timer-id som du kan använda med `clearInterval`:
-
-```javascript
-const id = setInterval(() => {
-    console.log("Tickar...");
-}, 1000);
-
-// Stoppa efter 10 sekunder
-setTimeout(() => {
-    clearInterval(id);
-    console.log("Stoppad!");
-}, 10000);
-```
-
-Utan `clearInterval` fortsätter funktionen att köras i all evighet — eller tills sidan stängs. Det kan leda till prestandaproblem och minnesläckor om du skapar intervall som aldrig stoppas.
-
-::: {.callout-important}
-## Glöm inte `clearInterval`
-
-Varje gång du skapar ett `setInterval`, tänk på *när* det ska stoppas. Behåll alltid timer-id:t i en variabel. Om du tappar bort referensen kan du aldrig stoppa intervallet. Det är en av de vanligaste orsakerna till att en webbsida långsamt blir trögare.
-:::
-
----
-
-## En nedräkningstimer
-
-Nu kan vi lösa problemet från kapitlets inledning — en nedräkning som verkligen räknar:
-
-```html
-<p id="nedräkning">10</p>
-<button id="starta">Starta nedräkning</button>
-```
-
-```javascript
-const nedräkning = document.querySelector("#nedräkning");
-const startKnapp = document.querySelector("#starta");
-let intervalId = null;
-
-startKnapp.addEventListener("click", () => {
-    let sekunder = 10;
-    nedräkning.textContent = sekunder;
-
-    // Stoppa eventuellt pågående intervall
-    clearInterval(intervalId);
-
-    intervalId = setInterval(() => {
-        sekunder--;
-        nedräkning.textContent = sekunder;
-
-        if (sekunder <= 0) {
-            clearInterval(intervalId);
-            nedräkning.textContent = "Gott nytt år!";
-        }
-    }, 1000);
-});
-```
-
-Varje sekund minskar räknaren med ett. När den når noll stoppas intervallet med `clearInterval` och ett meddelande visas. Vi rensar också ett eventuellt tidigare intervall innan vi startar ett nytt — annars kan upprepade klick skapa flera parallella intervall som alla ändrar samma element.
-
----
-
-## `setTimeout` vs. `setInterval`
-
-Det är viktigt att förstå skillnaden:
-
-| Funktion       | Beteende                                     |
-|----------------|----------------------------------------------|
-| `setTimeout`   | Kör funktionen **en gång** efter fördröjningen |
-| `setInterval`  | Kör funktionen **upprepat** med fast intervall |
-
-Du kan faktiskt simulera `setInterval` med rekursiv `setTimeout`:
-
-```javascript
-function ticka() {
-    console.log("Tick");
-    setTimeout(ticka, 1000);
-}
-
-ticka();
-```
-
-Skillnaden är subtil men viktig: `setInterval` kör funktionen exakt varje *n* millisekunder, oavsett hur lång tid funktionen tar att köra. Rekursiv `setTimeout` väntar *n* millisekunder *efter* att funktionen har körts klart. Om din funktion tar 200 ms att köra:
-
-- `setInterval(fn, 1000)` → 1000 ms mellan *starten* av varje körning (funktionen körs var 1000:e ms)
-- Rekursiv `setTimeout(fn, 1000)` → 1000 ms mellan *slutet* av en körning och *starten* av nästa (funktionen körs var 1200:e ms)
-
-I de flesta fall spelar skillnaden ingen roll. Men om din funktion gör något tungt (som att hämta data från en server) är rekursiv `setTimeout` ofta säkrare — den garanterar att det alltid finns en paus mellan körningarna.
+En **animation** är en följd av små förändringar som visas så tätt att ögat uppfattar dem som en rörelse. Webbläsaren har två bättre verktyg för det än ett intervall. Med CSS beskriver du rörelsen, och webbläsaren sköter den helt själv. JavaScript behöver bara byta en klass. Och när rörelsen måste räknas ut i JavaScript anropar `requestAnimationFrame` din funktion precis innan skärmen ritas om.
 
 ---
 
 ## Animationer med CSS
 
-Innan vi dyker in i JavaScript-animationer: mycket av det du vill animera kan göras *helt med CSS*. Övergångar och animationer i CSS är effektivare och enklare när de fungerar.
+Mycket av det du vill animera kan göras *helt med CSS*. Övergångar och animationer i CSS är effektivare och enklare än JavaScript när de räcker till.
 
 ### CSS-transitions
 
@@ -360,6 +95,23 @@ CSS-animationer fungerar bäst med egenskaper som webbläsaren kan animera effek
 
 ---
 
+## Steg för steg med `setTimeout`
+
+En animation i flera steg, där varje steg har sin egen längd, går att bygga med `setTimeout`. Funktionen som körs startar själv nästa timer:
+
+```javascript
+function ticka() {
+    console.log("Tick");
+    setTimeout(ticka, 1000);
+}
+
+ticka();
+```
+
+Resultatet liknar `setInterval(ticka, 1000)`, men varje varv bestämmer själv när nästa ska komma, och kan välja en annan tid eller en annan funktion. Ett trafikljus som lyser rött i fyra sekunder och gult i en är ett exempel. Det finns också en skillnad i tiden: `setInterval` räknar från *starten* av varje körning, medan en ny `setTimeout` räknar från *slutet* av den förra. Tar funktionen lång tid att köra, till exempel när den hämtar data från en server, garanterar `setTimeout` en paus mellan körningarna.
+
+---
+
 ::: {.vg}
 
 ## Lyssna på transitions och animationer
@@ -423,17 +175,7 @@ function döljNotis(notis) {
 
 Ibland behöver du animera saker som CSS inte kan hantera — till exempel komplexa beräkningar, canvas-grafik, eller animationer som beror på användarinput i realtid. Då behöver du animera med JavaScript.
 
-Du *kan* animera med `setInterval`:
-
-```javascript
-let position = 0;
-setInterval(() => {
-    position += 2;
-    ruta.style.transform = `translateX(${position}px)`;
-}, 16); // ~60 fps
-```
-
-Men det här är problematiskt. `setInterval` vet inte när skärmen uppdateras. Om din funktion körs mitt mellan två skärmuppdateringar "missar" den en bildruta och animationen ser ojämn ut. Dessutom fortsätter `setInterval` att köras även om fliken är i bakgrunden, vilket slösar batteri och resurser.
+Bollen i kapitel [-@sec-timers] animerades med `setInterval`, och det har två nackdelar. `setInterval` vet inte när skärmen uppdateras. Körs funktionen mitt mellan två skärmuppdateringar "missar" den en bildruta, och animationen ser ojämn ut. Dessutom fortsätter `setInterval` att köras även när fliken ligger i bakgrunden, vilket slösar batteri.
 
 **`requestAnimationFrame`** löser båda problemen. Den ber webbläsaren att anropa din funktion *precis innan nästa skärmuppdatering*:
 
@@ -749,15 +491,10 @@ Det finns tre sätt att animera på webben: CSS-transitions, CSS `@keyframes` oc
 
 ## Sammanfattning
 
-Tid och animationer ger dina webbsidor liv. Timers schemalägger kod att köras senare, och animationer ger visuell rörelse.
-
-- **`setTimeout(fn, ms)`** kör en funktion en gång efter en fördröjning.
-- **`clearTimeout(id)`** avbryter en schemalagd `setTimeout`.
-- **`setInterval(fn, ms)`** kör en funktion upprepat med ett fast intervall.
-- **`clearInterval(id)`** stoppar ett `setInterval`.
-- **`Date`-objektet** ger aktuellt datum och tid med metoder som `getHours()`, `getMinutes()`, `getSeconds()`.
+- En **animation** är en följd av små förändringar som visas så tätt att ögat uppfattar dem som en rörelse.
 - **CSS-transitions** animerar övergången mellan två CSS-tillstånd och triggas med klasstoggel i JavaScript.
 - **CSS `@keyframes`** skapar mer komplexa animationer med flera steg och loopar.
+- En funktion som startar sin egen **`setTimeout`** kan köra en animation i steg med olika långa pauser.
 - **`transitionend`** och **`animationend`** låter JavaScript reagera på avslutade CSS-animationer.
 - **`requestAnimationFrame(fn)`** synkroniserar JavaScript-animationer med skärmens uppdateringsfrekvens.
 - **`cancelAnimationFrame(id)`** stoppar en pågående `requestAnimationFrame`-loop.
@@ -768,53 +505,20 @@ Tid och animationer ger dina webbsidor liv. Timers schemalägger kod att köras 
 ::: {.callout-tip}
 ## AI som studieverktyg
 
-Hur `setTimeout`, `setInterval` och `requestAnimationFrame` schemaläggs förklaras ofta med liknelser – en kö på restaurang, ett väckarur, ett löpande band. Liknelser hjälper, men alla haltar någonstans. Att hitta var en liknelse brister är ett utmärkt sätt att testa sin förståelse.
+Det svåra i kapitlet är att välja verktyg: CSS-transition, `@keyframes` eller `requestAnimationFrame`. Det valet tränar du bäst på konkreta fall.
 
-**Granska en liknelse:**
+**CSS eller JavaScript?**
 
-> *"Förklara hur `setTimeout` fungerar i webbläsaren med en liknelse från vardagen. Jag ska sedan försöka hitta var liknelsen inte stämmer med hur JavaScript faktiskt fungerar."*
+> *"Beskriv åtta animationer som man ser på webbsidor, till exempel en meny som fälls ut eller en boll i ett spel. Säg inte hur de görs. Jag väljer för var och en mellan CSS-transition, CSS `@keyframes` och `requestAnimationFrame`, och motiverar. Rätta mig efteråt."*
 
-Försök hitta minst två ställen där liknelsen brister – till exempel vad som händer med en timer på `0` millisekunder, eller när koden som redan körs tar lång tid.
+**Bildrutor eller tid?**
 
-**Förutsäg ordningen:**
-
-> *"Ge mig fem korta kodexempel som blandar `console.log`, `setTimeout` med olika fördröjningar och ett `setInterval` som stoppas med `clearInterval`. Jag skriver vad som skrivs ut och i vilken ordning, och kör sedan exemplen själv."*
+> *"Ge mig två korta animationer med `requestAnimationFrame`, en som flyttar ett element ett fast antal pixlar per bildruta och en som räknar ut positionen från förfluten tid. Visa inte vilken som är vilken. Jag avgör det och förklarar vad som händer med var och en på en skärm som ritar om dubbelt så ofta."*
 :::
 
 ---
 
 ## Övningar
-
-::: {.callout-note}
-## Övning – Fördröjd hälsning
-
-Skapa en sida med ett textfält och en knapp. När användaren klickar på knappen ska en hälsning visas — men *inte direkt*. Texten ska dyka upp efter 2 sekunder. Under väntetiden ska knappen visa texten "Väntar..." och vara inaktiverad (`disabled`).
-
-Utöka sedan: om användaren klickar igen medan den första fördröjningen pågår, avbryt den gamla och starta en ny. *Tips:* Använd `clearTimeout`.
-:::
-
-::: {.callout-note}
-## Övning – Digital klocka
-
-Bygg en digital klocka som visar timmar, minuter och sekunder i formatet `HH:MM:SS`. Klockan ska uppdateras varje sekund.
-
-Utöka sedan:
-
-1. Lägg till en "Visa datum"-knapp som togglar visning av aktuellt datum under klockan.
-2. Lägg till en stoppur-funktion med "Starta", "Stoppa" och "Nollställ"-knappar, som visar tiden i formatet `MM:SS.hh` (minuter, sekunder, hundradels sekunder). *Tips:* Använd `setInterval` med ett kort intervall (t.ex. 10 ms) för stoppuret.
-:::
-
-::: {.callout-note}
-## Övning – Nedräkning med input
-
-Bygg en nedräkningstimer där användaren anger antal sekunder i ett textfält och klickar "Starta". Timern ska:
-
-1. Räkna ner varje sekund och visa återstående tid.
-2. Visa "Tiden är ute!" när den når noll.
-3. Ha en "Avbryt"-knapp som stoppar nedräkningen.
-
-Se till att det inte går att starta flera nedräkningar samtidigt — klickar användaren "Starta" igen ska den gamla stoppas först.
-:::
 
 ::: {.callout-note}
 ## Övning – Animerad ruta

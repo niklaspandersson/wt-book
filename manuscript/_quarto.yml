@@ -29,6 +29,7 @@ book:
         - kap15-tangenter.qmd
         - kap16-musen.qmd
         - kap17-manga-element.qmd
+        - kap18-timers.qmd
         - del1-sammanfattning.qmd
     - part: "Del II - Webben som plattform"
       chapters:
@@ -37,7 +38,7 @@ book:
         - kap-handelser-djupet.qmd
         - kap-drag-and-drop.qmd
         - kap-media.qmd
-        - kap-tid-animationer.qmd
+        - kap-animationer.qmd
 
     - part: "Del III - Javascript på djupet"
       chapters:
@@ -65,6 +66,7 @@ book:
         - losn15-tangenter.qmd
         - losn16-musen.qmd
         - losn17-manga-element.qmd
+        - losn18-timers.qmd
     - references.qmd
 
 bibliography: references.bib

@@ -18,6 +18,7 @@
 * [X] Kap. 15 – *Tangentbordet* (minikapitel) *(`keydown`/`keyup`, `e.key` och tangentnamnen, `shiftKey`/`ctrlKey`/`altKey`, lyssna på `document` eller ett fält)*
 * [X] Kap. 16 – *Musen* (minikapitel, utkast) *(`mouseenter`/`mouseleave`, `mousemove`, `clientX`/`clientY`, flytta ett element dit pekaren är, översikt över mushändelserna)*
 * [X] Kap. 17 – Händelser och många element *(`querySelectorAll`, lyssnare i en loop, bubbling, `e.target` och `e.currentTarget`, delegering, quizknapparna som löst exempel)*
+* [X] Kap. 18 – Timers *(`setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, en enkel animation med `setInterval`, nedräkningen som löst exempel; utbrutet ur *Tid och animationer* i december 2026, se nedan)*
 
 **Del II – Fördjupning: webben som plattform**
 *(tematisk, ordning öppen)*
@@ -27,7 +28,7 @@
 * [X] Kap. ?? – Händelser på djupet *(propagering, delegation, preventDefault, removeEventListener)*
 * [X] Kap. ?? – Drag and drop *(draggable, DataTransfer, dragstart/dragover/drop, sortering, tillgänglighet)*
 * [X] Kap. ?? – Javascript och media: bilder, ljud och video
-* [X] Kap. ?? – Tid och animationer
+* [X] Kap. ?? – Animationer *(CSS-transitions och `@keyframes`, steg med `setTimeout`, `transitionend`, `requestAnimationFrame`, tidsbaserad animering, easing; inte granskat mot mallen)*
 * Kap. ?? – Formulär och användarinmatning *(form-element, `input`/`change`, `<select>`, kryssrutor och `checked`, submit och `preventDefault`, validering; material från Del I väntar i ATT-GORA.md)*
 
 * Kap. ?? – Webblagring: localStorage och sessionStorage
@@ -90,7 +91,7 @@ Kapitlen följer den nya ordningen i Del I (se *Nästa iteration* nedan). Minika
 | 3 | Att skriva egna funktioner, *Från text till tal och tillbaka*, Händelser | 11,5 | |
 | 4 | Sant och falskt, Villkorssatser, *Avrunda och slumpa* | 11 | |
 | 5 | Loopar, Arrayer | 11 | |
-| 6 | *Tangentbordet*, *Musen*, Händelser och många element, Tid och animationer | 13 | **Deadline 1:** inlämning 1 |
+| 6 | *Tangentbordet*, *Musen*, Händelser och många element, Timers | 12 | **Deadline 1:** inlämning 1 |
 | 7–8 | *Jul och nyår – ingen undervisning.* Arbete med inlämning 2, extraövningar | | |
 | 9 | Eget arbete med inlämning 2: handledning, felsökning, repetition | | |
 | 10 | Eget arbete med inlämning 2 | | **Deadline 2:** inlämning 2, skriftlig tentamen |
@@ -99,10 +100,10 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 **Jämfört med förra kursomgången (2025/26):**
 
-- *Kvar:* introduktion, variabler, villkor och booleska värden, Math och slumptal, funktioner, loopar, arrayer, strängar, DOM, händelser, stil med JavaScript, `Date` och timers.
-- *Nytt eller fördjupat:* skillnaden mellan att använda och att skriva funktioner, pilfunktioner (förra året i Webbteknik 3), ternäroperatorn (förra året i Webbteknik 3), arrayer av objekt, händelsebubbling och delegering, CSS-animationer.
+- *Kvar:* introduktion, variabler, villkor och booleska värden, Math och slumptal, funktioner, loopar, arrayer, strängar, DOM, händelser, stil med JavaScript, timers.
+- *Nytt eller fördjupat:* skillnaden mellan att använda och att skriva funktioner, pilfunktioner (förra året i Webbteknik 3), ternäroperatorn (förra året i Webbteknik 3), arrayer av objekt, händelsebubbling och delegering.
 - *Flyttat till Webbteknik 3:* DOM-trädet och traversering, att skapa och ta bort element, formulärens händelser (`input`, `change`) och formulärelement som `<select>` och kryssrutor.
-- *Utanför båda kurserna:* ljud och drag and drop (se *Öppna frågor*).
+- *Utanför båda kurserna:* ljud och drag and drop (se *Öppna frågor*), CSS-animationer och `requestAnimationFrame` (kapitlet *Animationer*), och `Date` (se *Öppna frågor*).
 
 ## Webbteknik 3
 
@@ -145,7 +146,7 @@ Tolv kapitel på åtta undervisningsveckor. JSON kommer före fetch, så att `JS
 
 | Föreslaget kapitel | Del | Bygger på | Arbete | Kurs |
 |---|---|---|---|---|
-| Tid och animationer | II | `kap-tid-animationer.qmd` | Omskrivning | WT2 |
+| Timers | I | `kap18-timers.qmd` | Klart (utbrutet ur *Tid och animationer*) | WT2 |
 | Skapa och ta bort element | II | `kap-skapa-element.qmd` | Omskrivning | WT3 |
 | Händelser och DOM-trädet | II | `kap-handelser-djupet.qmd` + `kap-dom-traversering.qmd` | Sammanslagning | WT3 |
 | Formulär och validering | II | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`; material från Del I i ATT-GORA.md) | WT3 |
@@ -161,7 +162,7 @@ Tolv kapitel på åtta undervisningsveckor. JSON kommer före fetch, så att `JS
 
 **Utanför kurserna**, kvar som valfria kapitel eller fördelade som avsnitt:
 
-- Media (bilder, ljud och video) och Drag and drop – valfria kapitel.
+- Media (bilder, ljud och video), Drag and drop och Animationer – valfria kapitel. *Animationer* (`kap-animationer.qmd`) är resten av gamla *Tid och animationer* och har inte granskats mot mallen.
 - Destructuring och spread – blir korta avsnitt där det behövs, till exempel när data plockas ur ett API-svar.
 - Closures och higher-order-funktioner – används inte i kurserna.
 - Säkerhet och felhantering – blir avsnitt i fetch- och API-kapitlen.
@@ -171,7 +172,8 @@ Tolv kapitel på åtta undervisningsveckor. JSON kommer före fetch, så att `JS
 
 1. **Ljud och drag and drop** fanns i Webbteknik 2 förra året men ryms inte i någon av kurserna nu. Ska något av dem tillbaka? Webbteknik 3 har utrymme i vecka 7, men inget av dem står i kursplanen.
 2. **Felsökning** står i kursplanen för Webbteknik 2, men felsökningskapitlet i Del IV är inte skrivet. Tills vidare täcks det av övningarna *Vad säger felet?* och av vecka 9.
-3. **Kursplanen för Webbteknik 3** anger W3Schools och MDN som kurslitteratur. Boken behöver läggas till vid nästa revidering.
+3. **`Date`** fanns i Webbteknik 2 förra året (klockan), men togs bort när *Tid och animationer* delades i december 2026. Ska det in i *Timers*, till exempel som en *Bra att veta*-ruta och en övning, eller vänta till ett senare kapitel?
+4. **Kursplanen för Webbteknik 3** anger W3Schools och MDN som kurslitteratur. Boken behöver läggas till vid nästa revidering.
 
 ---
 
@@ -242,7 +244,7 @@ Kapitlen tas i läsordning (1, 2, 4, 6, 7 …), eftersom ändringar i tidigare k
 | *Tangentbordet* | nytt (november 2026) | 1,5 h |
 | *Musen* | nytt (november 2026) | 2 h |
 | Händelser och många element | nytt (se punkt 3), − event-objektet och tangenterna, + `e.currentTarget` | 4,5 h |
-| Tid och animationer (Del II) | – | 5 h |
+| Timers | utbrutet ur *Tid och animationer* (Del II), december 2026 | 4 h |
 
 Totalt cirka 70 timmar med kärnövningar, plus cirka 30 timmar extraövningar som kan göras till exempel under lovveckorna. Veckoplanen står under *Webbteknik 2* ovan. Minikapitlen numreras som vanliga kapitel.
 
@@ -252,7 +254,7 @@ Totalt cirka 70 timmar med kärnövningar, plus cirka 30 timmar extraövningar s
 
 **Följdändringar att komma ihåg:**
 
-- Filnamn, `_quarto.yml`, övningssidornas mappar, rubrikerna *Kapitel N:* i lösningsfilerna och handskrivna övningsnummer (ATT-GORA.md) följer nu den nya ordningen med sex minikapitel och 17 kapitel i Del I.
+- Filnamn, `_quarto.yml`, övningssidornas mappar, rubrikerna *Kapitel N:* i lösningsfilerna och handskrivna övningsnummer (ATT-GORA.md) följer nu den nya ordningen med sex minikapitel och 18 kapitel i Del I.
 - Kursplanen för Webbteknik 3 (avsnittet ovan) tar upp händelsebubbling och delegering i *Händelser och DOM-trädet*. Kapitlet `kap-handelser-djupet.qmd` behöver då bara propageringens faser, `preventDefault` och `removeEventListener`.
 - Punkterna under *Enhetlighet i Del I* och *Innehåll att se över i nästa iteration* i ATT-GORA.md bör tas med i omstruktureringen där de berör flyttat innehåll (till exempel event-objektet, `%`, arraykapitlet över budget).
 

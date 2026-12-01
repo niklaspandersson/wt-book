@@ -12,6 +12,7 @@
   - övning 17.7: att `#ruta.blå` behövs för att färgen ska synas, och hur `keydown` upprepas när en tangent hålls nere;
   - övning 15.1: utskriften för Skift och mellanslag, och att `e.shiftKey` är `true` redan i Skift-tangentens egen `keydown`;
   - övning 16.2: att `style.left` utan enhet ignoreras, och hur pricken beter sig med lyssnaren på sig själv.
+  - kap. 18: lösningarna är bara spårade för hand, eftersom Node.js inte fanns i miljön när kapitlet skrevs. Kör dem, och kontrollera särskilt att den andra bollen i *Stanna upp* efter *Rörelse med `setInterval`* beter sig som lösningen säger, och felmeddelandet i övning 18.3 (snutt C).
 
 ## Del I
 
@@ -98,7 +99,14 @@ Medan brödtexten kortas noteras här var ett kapitel kunde ändras eller byggas
 - **Flyttal.** Rutan om att `0.1 + 0.2` ger `0.30000000000000004` är borttagen. Kommer det upp i en övning behöver lösningen förklara det.
 - **Övningarna från gamla kap. 7 som behövde händelser** är strukna: *Ordna raderna* (svaret i stora bokstäver), *Bygg vidare på momsräknaren*, *Temperaturomvandlare*, *Teckenräknare* och *Poängtavlan räknar rätt*. Ingen av dem har fått någon ny plats. Teckenräknaren passar i formulärkapitlet.
 
+### Kap. 18 Timers
+
+- **Kärn- och extraövningar.** Kapitlet har åtta övningar. *Bygg vidare på bollen* kan bli extra om kapitlet tar för lång tid.
+- **Inlämning 2** bygger på timers (OUTLINE.md). Övningarna undviker medvetet reaktionsspel och quiz med tidsgräns, så att de inte löser inlämningen.
+
 ## Del II–III
+
+- **`kap-animationer.qmd`** är resten av gamla *Tid och animationer* efter att timers bröts ut till kap. 18. Kapitlet har fått en ny öppning och sammanfattning, men är inte granskat mot mallen (brödtextens längd, *Stanna upp*, övningsordning, lösningar). Övningen *Trafikljus* bygger på avsnittet *Steg för steg med `setTimeout`*.
 
 - **`kap-arv.qmd`, rad 692, 697 och 719:** `if`-satser utan klamrar, mot bokens egen rekommendation.
 
@@ -119,4 +127,5 @@ Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen d
   - kortslutning, att `&&` och `||` returnerar operander, och `värde || standard` med fallgropen `0 || 10`;
   - `??` och `?.`, som löser samma problem utan fallgropen;
   - `delete` och operatorn `in`, om de behövs.
+- **`Date` och klockan**, struket när *Tid och animationer* delades i december 2026 (se OUTLINE.md, *Öppna frågor*): rutan om `Date`-objektet, klockan med `getHours()` och `padStart`, och övningarna *Fördröjd hälsning*, *Digital klocka* (med stoppur) och *Nedräkning med input*. Allt finns i `kap-tid-animationer.qmd` i commit `6b9bfb8`.
 - **Finns inte i Del I:** `switch`, `do...while` och nästlade loopar. Om ett senare kapitel behöver dem förklaras de där.
