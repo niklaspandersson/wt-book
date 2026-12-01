@@ -6,11 +6,13 @@ Hänvisningar från ett kapitel till ett annat som inte längre stämmer, efter 
 
 - **kap-moduler.qmd, rad 78.** Strikt läge beskrivs som något "som vi kort berört i tidigare kapitel". Det togs bort ur kap. 1, och inget annat kapitel tar upp det. Stryk hänvisningen och förklara strikt läge på plats.
 
-## Till kapitel 2, *Värden och variabler* (`sec-variabler`)
+## Till kapitel 14, *Arrayer* (`sec-arrayer`)
 
-Avsnittet *En array i ett objekt* (`fråga` med `alternativ` och `rättIndex`) är borttaget. En array som egenskap förekommer nu bara i övningen *En quizfråga som objekt* (`ledtrådar`).
+Kapitlet slutgranskades i december 2026. `querySelectorAll` och händelser i en loop flyttade till kap. 17 redan tidigare, liksom övningen *Färgväljare med knappar*. Övningen *Live-sökning* är struken ur Del I.
 
-- **kap14-arrayer.qmd, rad 252.** "En quizfråga kan vara ett objekt med en array av alternativ (kapitel 2)." Exemplet med alternativ finns inte längre i kap. 2. Visa i stället att en egenskap kan vara en array, eller hänvisa till övningen.
+- **kap-dom-traversering.qmd, rad 250 och 373.** "övningen *Färgväljare med knappar* i kapitel [-@sec-arrayer]". Övningen finns i kap. 17. Byt till `sec-manga-element`.
+- **kap-skapa-element.qmd, rad 363.** "I kapitel [-@sec-arrayer] såg du att `querySelectorAll` ger en NodeList". Det står i kap. 17. Byt till `sec-manga-element`.
+- **kap-objekt.qmd, rad 671.** "Jämför med övningen *Live-sökning* i kapitel [-@sec-arrayer]." Övningen finns inte längre i Del I (se ATT-GORA.md, *Formulär och validering*). Stryk jämförelsen.
 
 ## Till kapitel 4, *Att använda funktioner* (`sec-anropa-funktioner`)
 

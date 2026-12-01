@@ -4,13 +4,13 @@ Det här kapitlet tar upp hur du ändrar en array och hur du gör något med var
 
 ## En lista att hålla ordning på
 
-Anmälningarna till quizkvällen har börjat komma in, och lagen finns i en array (kapitel [-@sec-variabler]):
+Tänk dig en sida där lag anmäler sig till en tävling. Lagen finns i en array (kapitel [-@sec-variabler]):
 
 ```javascript
 const lag = ["Ugglorna", "Räknenissarna", "Blå blixtarna", "Röda stjärnor", "Gula gänget"];
 ```
 
-Domaren vill att webbsidan ska lägga till nya lag, visa alla och tala om ifall ett lagnamn redan är upptaget. Med index når du ett lag i taget, `lag[0]`, `lag[1]` och så vidare, men då behövs en ny rad kod för varje lag, och ett sjätte lag kommer inte med.
+Sidan ska kunna lägga till nya lag, visa alla och tala om ifall ett lagnamn redan är upptaget. Med index når du ett lag i taget, `lag[0]`, `lag[1]` och så vidare, men då behövs en ny rad kod för varje lag, och ett sjätte lag kommer inte med.
 
 En loop löser det, om räknaren får vara indexet. Att **gå igenom** en array betyder att göra något med varje element i tur och ordning, oavsett om arrayen har fem element eller femtio. Arrayer går dessutom att ändra: element kan läggas till, tas bort och bytas ut.
 
@@ -35,9 +35,9 @@ Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i e
     </style>
 </head>
 <body>
-    <h1>Quizkvällen</h1>
+    <h1>Arrayer</h1>
 
-    <h2>Anmäl flera lag</h2>
+    <h2>Anmälan</h2>
     <label for="lagfält">Lagnamn, åtskilda med kommatecken:</label>
     <input type="text" id="lagfält">
     <button id="anmäl">Anmäl</button>
@@ -53,9 +53,10 @@ Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i e
 ::: {.callout-note}
 ## Så provar du koden i det här kapitlet
 
-- Korta rader som `lag[0];` eller `lag.length;` provar du enklast i konsolen. Skriv först in raden som skapar arrayen, så kan du sedan pröva den rad för rad.
-- Exempel med loopar och exempel som hämtar element från sidan skriver du i `<script>`-elementet. Alla element som exemplen och övningarna använder finns redan på övningssidan.
-- Töm `<script>`-elementet innan du börjar på ett nytt exempel eller en ny övning.
+- Skriv in arrayen `lag` från kapitlets början först i `<script>`-elementet. Flera avsnitt använder den.
+- Skriv exemplen efter varandra i `<script>`-elementet, så har du kvar allt du har provat. Korta rader som `lag[0];` eller `lag.length;` kan du också pröva i konsolen, eftersom den når skriptets variabler.
+- Rader som ger ett felmeddelande med flit provar du i konsolen. I skriptet stoppar felet resten av koden.
+- Alla element som exemplen använder finns redan på övningssidan. Behöver en övning fler element visar den dem. Lägg in dem ovanför `<script>`-elementet.
 :::
 
 ---
@@ -65,30 +66,39 @@ Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i e
 Ett element ändras med tilldelning, på samma sätt som en variabel:
 
 ```javascript
-const lag = ["Ugglorna", "Räknenissarna", "Blå blixtarna", "Röda stjärnor", "Gula gänget"];
-
 lag[1] = "Räknenissarna 2.0";
-lag;   // ["Ugglorna", "Räknenissarna 2.0", "Blå blixtarna", "Röda stjärnor", "Gula gänget"]
+console.log(lag);   // ["Ugglorna", "Räknenissarna 2.0", "Blå blixtarna", "Röda stjärnor", "Gula gänget"]
 ```
 
-`lag` är deklarerad med `const`, och ändå kan den ändras. Det är samma sak som för objekt: `const` betyder att *pilen* från namnet `lag` inte kan flyttas till en annan array, men arrayen som pilen pekar på kan ändras inuti. Försöker du flytta pilen får du ett felmeddelande:
+`lag` är deklarerad med `const`, och ändå kan den ändras. Det är samma sak som för objekt: `const` betyder att *pilen* från namnet `lag` inte kan flyttas till en annan array, men arrayen som pilen pekar på kan ändras inuti:
 
-```javascript
-lag = ["Nya laget"];   // TypeError: Assignment to constant variable.
+```{mermaid}
+%%| fig-alt: "Två lägen bredvid varandra. Före pekar namnet lag på en array med Ugglorna, Räknenissarna och fler lag. Efter lag[1] = Räknenissarna 2.0 pekar samma pil på samma array, där det andra elementet nu är Räknenissarna 2.0. En överkryssad streckad pil från lag till en ny array med Nya laget visar att pilen inte kan flyttas."
+flowchart LR
+    subgraph före["Före"]
+        direction LR
+        A[lag] --> B["#quot;Ugglorna#quot; | #quot;Räknenissarna#quot; | …"]
+    end
+    subgraph efter["Efter lag[1] = …"]
+        direction LR
+        C[lag] --> D["#quot;Ugglorna#quot; | #quot;Räknenissarna 2.0#quot; | …"]
+        C -. "går inte med const" .-x E["#quot;Nya laget#quot;"]
+    end
+    före -.-> efter
 ```
 
 ---
 
 ## Lägga till och ta bort
 
-När ett nytt lag anmäler sig ska det läggas till sist i listan. Det gör metoden `push`:
+Metoden `push` lägger till ett element sist i arrayen, till exempel ett nytt lag på en väntelista:
 
 ```javascript
-const lag = ["Ugglorna", "Räknenissarna"];
+const väntelista = ["Tigrarna", "Lejonen"];
 
-lag.push("Blå blixtarna");
-lag;          // ["Ugglorna", "Räknenissarna", "Blå blixtarna"]
-lag.length;   // 3
+väntelista.push("Vargarna");
+console.log(väntelista);          // ["Tigrarna", "Lejonen", "Vargarna"]
+console.log(väntelista.length);   // 3
 ```
 
 `push` ändrar arrayen. Det skiljer den från strängmetoderna, som alltid returnerar en *ny* sträng: strängar går inte att ändra, men arrayer går det.
@@ -96,9 +106,9 @@ lag.length;   // 3
 Metoden `pop` gör det omvända: den tar bort det sista elementet och returnerar det, så att du kan använda det:
 
 ```javascript
-const sist = lag.pop();
-sist;   // "Blå blixtarna"
-lag;    // ["Ugglorna", "Räknenissarna"]
+const sist = väntelista.pop();
+console.log(sist);         // "Vargarna"
+console.log(väntelista);   // ["Tigrarna", "Lejonen"]
 ```
 
 `push` och `pop` arbetar i slutet av arrayen. Det räcker långt, och det är de två som används i den här boken.
@@ -106,7 +116,7 @@ lag;    // ["Ugglorna", "Räknenissarna"]
 ::: {.callout-note}
 ## Bra att veta: `unshift`, `shift` och `splice`
 
-Det finns fler metoder för att ändra en array. `unshift` och `shift` gör samma sak som `push` och `pop`, men i *början* av arrayen. `splice` kan ta bort och lägga till element var som helst. Du hittar dem, och många fler, på [MDN: Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). Du behöver inte kunna dem utantill – det viktiga är att veta var du slår upp dem.
+Det finns fler metoder för att ändra en array. `unshift` och `shift` gör samma sak som `push` och `pop`, men i *början* av arrayen. `splice` kan ta bort och lägga till element var som helst. Du hittar dem, och många fler, på [MDN: Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array). Du behöver inte kunna dem utantill, bara veta var du slår upp dem.
 :::
 
 ---
@@ -116,10 +126,10 @@ Det finns fler metoder för att ändra en array. `unshift` och `shift` gör samm
 En loop kan gå igenom en array. Räknaren `i` får vara arrayens index, från 0 till och med det sista:
 
 ```javascript
-const lag = ["Ugglorna", "Räknenissarna", "Blå blixtarna"];
+const finalister = ["Ugglorna", "Räknenissarna", "Blå blixtarna"];
 
-for (let i = 0; i < lag.length; i++) {
-    console.log(`${i + 1}. ${lag[i]}`);
+for (let i = 0; i < finalister.length; i++) {
+    console.log(`${i + 1}. ${finalister[i]}`);
 }
 ```
 
@@ -129,7 +139,7 @@ for (let i = 0; i < lag.length; i++) {
 3. Blå blixtarna
 ```
 
-Läs loopen högt: "börja med `i` lika med 0; så länge `i` är mindre än antalet lag; öka `i` med ett". Villkoret är `i < lag.length`, inte `i <= lag.length`. Arrayen har tre element, så `i` ska vara 0, 1 och 2 – men aldrig 3, eftersom `lag[3]` inte finns. Och eftersom villkoret använder `lag.length` i stället för talet 3 fungerar loopen lika bra när arrayen har fem element, eller femtio.
+Läs loopen högt: "börja med `i` lika med 0; så länge `i` är mindre än antalet finalister; öka `i` med ett". Villkoret är `i < finalister.length`, inte `i <= finalister.length`. Arrayen har tre element, så `i` ska vara 0, 1 och 2 – men aldrig 3, eftersom `finalister[3]` inte finns. Och eftersom villkoret använder `finalister.length` i stället för talet 3 fungerar loopen lika bra när arrayen har fem element, eller femtio.
 
 `i + 1` används bara för att människor räknar från 1. Indexet `i` är fortfarande 0 för det första laget.
 
@@ -138,12 +148,12 @@ Läs loopen högt: "börja med `i` lika med 0; så länge `i` är mindre än ant
 Oftast behöver man inte indexet, bara värdena. För det finns en kortare loop, `for...of`:
 
 ```javascript
-for (const namn of lag) {
+for (const namn of finalister) {
     console.log(namn);
 }
 ```
 
-Läs högt: "för varje `namn` i `lag`". I första varvet pekar `namn` på `"Ugglorna"`, i andra på `"Räknenissarna"` och så vidare. Loopen tar slut av sig själv när elementen är slut, så det finns ingen räknare, inget villkor och inget `length` att göra fel med. `namn` kan vara `const`, eftersom det är en ny variabel i varje varv.
+Läs högt: "för varje `namn` i `finalister`". I första varvet pekar `namn` på `"Ugglorna"`, i andra på `"Räknenissarna"` och så vidare. Loopen tar slut av sig själv när elementen är slut, så det finns ingen räknare, inget villkor och inget `length` att göra fel med. `namn` kan vara `const`, eftersom det är en ny variabel i varje varv.
 
 Välj så här:
 
@@ -194,12 +204,10 @@ Startvärdet är det första elementet, och inte till exempel `0`. Det är ett s
 Är ett lagnamn redan upptaget? Arrayer har metoden `includes`, precis som strängar (kapitel [-@sec-strangar]), och metoden `indexOf`. `includes` svarar om värdet finns, och `indexOf` på vilket index – eller `-1` om det inte finns, eftersom `-1` aldrig kan vara ett index:
 
 ```javascript
-const lag = ["Ugglorna", "Räknenissarna", "Blå blixtarna"];
-
-lag.includes("Ugglorna");      // true – finns namnet?
-lag.includes("ugglorna");      // false – stora och små bokstäver skiljer
-lag.indexOf("Blå blixtarna");  // 2 – på vilket index?
-lag.indexOf("Tigrarna");       // -1 – finns inte
+console.log(lag.includes("Ugglorna"));       // true – namnet finns
+console.log(lag.includes("ugglorna"));       // false – stora och små bokstäver skiljer
+console.log(lag.indexOf("Blå blixtarna"));   // 2 – finns, på index 2
+console.log(lag.indexOf("Tigrarna"));        // -1 – finns inte
 ```
 
 `includes` svarar ja eller nej och passar därför direkt i en `if`-sats:
@@ -220,19 +228,19 @@ Använd `includes` när du vill veta *om* något finns, och `indexOf` när du be
 
 ## `split` och `join`
 
-Text som användaren skriver kommer som en enda sträng, även när den är en lista, till exempel flera lagnamn åtskilda med kommatecken. Strängmetoden [`split`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) delar strängen och returnerar en array med delarna. Argumentet är **avgränsaren**, texten som strängen ska delas vid. Den kommer inte med i delarna:
+Text som användaren skriver kommer alltid som en enda sträng, även när den är en lista, till exempel flera lagnamn åtskilda med kommatecken. Strängmetoden [`split`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split) delar strängen och returnerar en array med delarna. Argumentet är **avgränsaren**, texten som strängen ska delas vid. Den kommer inte med i delarna:
 
 ```javascript
-"Ugglorna,Räknenissarna,Tigrarna".split(",");   // ["Ugglorna", "Räknenissarna", "Tigrarna"]
-"Anna Berg".split(" ");                          // ["Anna", "Berg"]
-"Ugglorna".split(",");                           // ["Ugglorna"] – ingen avgränsare, en enda del
+console.log("Ugglorna,Räknenissarna,Tigrarna".split(","));   // ["Ugglorna", "Räknenissarna", "Tigrarna"]
+console.log("Anna Berg".split(" "));                         // ["Anna", "Berg"]
+console.log("Ugglorna".split(","));                          // ["Ugglorna"] – ingen avgränsare, en enda del
 ```
 
 `split` delar exakt vid avgränsaren. Står två avgränsare i rad, eller en sist, blir det tomma delar. Mellanslag runt avgränsaren följer med delarna:
 
 ```javascript
-"Ugglorna,,Tigrarna,".split(",");   // ["Ugglorna", "", "Tigrarna", ""]
-"Ugglorna, Tigrarna".split(",");    // ["Ugglorna", " Tigrarna"]
+console.log("Ugglorna,,Tigrarna,".split(","));   // ["Ugglorna", "", "Tigrarna", ""]
+console.log("Ugglorna, Tigrarna".split(","));    // ["Ugglorna", " Tigrarna"]
 ```
 
 Text som användaren har skrivit behöver därför städas med `trim`, del för del.
@@ -240,16 +248,16 @@ Text som användaren har skrivit behöver därför städas med `trim`, del för 
 Arraymetoden [`join`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) gör det omvända: den sätter ihop elementen till en sträng, med argumentet mellan elementen. Utan argument blir det kommatecken:
 
 ```javascript
-["Ugglorna", "Räknenissarna", "Tigrarna"].join(" · ");   // "Ugglorna · Räknenissarna · Tigrarna"
-["19", "30"].join(":");                                   // "19:30"
-["Ugglorna", "Tigrarna"].join();                          // "Ugglorna,Tigrarna"
+console.log(["Ugglorna", "Räknenissarna", "Tigrarna"].join(" · "));   // "Ugglorna · Räknenissarna · Tigrarna"
+console.log(["19", "30"].join(":"));                                  // "19:30"
+console.log(["Ugglorna", "Tigrarna"].join());                         // "Ugglorna,Tigrarna"
 ```
 
 ---
 
 ## Arrayer av objekt
 
-En quizfråga kan vara ett objekt med en array av alternativ (kapitel [-@sec-variabler]). Ett riktigt quiz har många frågor, och de kan i sin tur samlas i en array. Då får man en **array av objekt**, kanske det vanligaste sättet att lagra data i JavaScript:
+Ett egenskapsvärde kan vara en array, så en quizfråga kan vara ett objekt med en array av alternativ. Ett quiz har många frågor, och de kan i sin tur samlas i en array. Då får man en **array av objekt**, kanske det vanligaste sättet att lagra data i JavaScript:
 
 ```javascript
 const frågor = [
@@ -285,16 +293,9 @@ for (const f of frågor) {
 
 ---
 
-## Ett löst exempel: anmäl flera lag
+## Anmälan
 
-Med `split`, `join`, en loop och `push` kan sidan ta emot en lista från användaren. Domaren skriver flera lagnamn i ett fält, åtskilda med kommatecken, och klickar på *Anmäl*. Sidan ska visa hur många lag det blev och lista dem städade. Elementen finns på övningssidan:
-
-```html
-<label for="lagfält">Lagnamn, åtskilda med kommatecken:</label>
-<input type="text" id="lagfält">
-<button id="anmäl">Anmäl</button>
-<pre id="anmälda"></pre>
-```
+Med `split`, `join`, en loop och `push` kan sidan ta emot en lista från användaren. Användaren skriver flera lagnamn i ett fält, åtskilda med kommatecken, och klickar på *Anmäl*. Sidan ska visa hur många lag det blev och lista dem städade. Elementen finns på övningssidan.
 
 ```javascript
 // 1. Hämta elementen
@@ -344,19 +345,17 @@ I kapitel [-@sec-manga-element] låter du många element på sidan reagera på k
 ::: {.callout-tip}
 ## AI som studieverktyg
 
-En array är lättare att förstå om man kan *se* den. Rita den som en rad rutor med indexen under – och låt AI:n kontrollera bilden.
+**Hur ser arrayen ut nu?**
 
-**Rita arrayens tillstånd:**
-
-> *"Ge mig en array med fyra lagnamn och en sekvens av sex rader JavaScript som ändrar den med `push`, `pop` och tilldelning till ett index, till exempel `lag[1] = "Tigrarna";`. Efter varje rad ritar jag arrayen som rutor, till exempel `[ "a" | "b" | "c" ]`, med indexen under, och anger vad raden returnerade. Rätta mig efter varje steg innan vi går vidare."*
+> *"Ge mig en kort array och några rader JavaScript som ändrar den med `push`, `pop` och `[index] =`. Jag säger hur arrayen ser ut efter varje rad. Rätta mig."*
 
 **Från beskrivning till steg:**
 
 Många arrayproblem bygger på samma få mönster: gå igenom alla, hitta en, räkna, bygg en ny lista.
 
-> *"Ge mig fem vardagliga uppgifter med listor, som 'hitta den dyraste varan i kundvagnen' eller 'gör en lista med bara de lag som har minst 10 poäng'. För varje uppgift beskriver jag först i ord, steg för steg, hur jag skulle lösa den – utan kod. Granska mina steg och säg om något fall glöms bort, till exempel en tom lista, innan jag börjar koda."*
+> *"Ge mig en vardaglig uppgift med en lista, som 'hitta den dyraste varan i kundvagnen'. Jag beskriver i ord hur jag skulle lösa den. Säg om jag har glömt något."*
 
-Att formulera stegen i ord först gör själva kodandet mycket enklare. Du kommer att märka att samma få mönster dyker upp gång på gång.
+Att formulera stegen i ord först gör själva kodandet mycket enklare.
 :::
 
 ---
@@ -374,20 +373,20 @@ Anta att följande rad har körts:
 const frukter = ["äpple", "banan", "citron", "dadel"];
 ```
 
-Ange utan att köra koden vad varje rad ger. Raderna körs i ordning, så en rad som ändrar arrayen påverkar raderna efter den. För `push` räcker det att du säger hur arrayen ser ut efteråt.
+Ange utan att köra koden vad varje rad skriver ut. Raderna körs i ordning, så en rad som ändrar arrayen påverkar raderna efter den. För `push` räcker det att du säger hur arrayen ser ut efteråt.
 
 ```javascript
-frukter[1];
-frukter.length;
-frukter[frukter.length];
-frukter.indexOf("citron");
-frukter.includes("Äpple");
+console.log(frukter[1]);
+console.log(frukter.length);
+console.log(frukter[frukter.length]);
+console.log(frukter.indexOf("citron"));
+console.log(frukter.includes("Äpple"));
 frukter.push("fikon");
-frukter[frukter.length - 1];
-frukter.pop();
-frukter.length;
-frukter.join("-");
-"äpple, banan".split(",");
+console.log(frukter[frukter.length - 1]);
+console.log(frukter.pop());
+console.log(frukter.length);
+console.log(frukter.join("-"));
+console.log("äpple, banan".split(","));
 ```
 
 Vilken av raderna var svårast? Rita arrayen som rutor med index efter de rader som ändrar den.
@@ -402,13 +401,11 @@ Vilken av raderna var svårast? Rita arrayen som rutor med index efter de rader 
 | `frågor[1].alternativ` | arrayen `["Lappland", "Småland", "Dalarna"]` |
 | `frågor[1].alternativ[0]` | `"Lappland"` |
 
-Gör en likadan tabell för vart och ett av uttrycken nedan:
+Gör en likadan tabell för vart och ett av de här uttrycken:
 
-```javascript
-frågor[0].rätt;
-frågor[0].alternativ.length;
-frågor[frågor.length - 1].alternativ[1];
-```
+- `frågor[0].rätt`
+- `frågor[0].alternativ.length`
+- `frågor[frågor.length - 1].alternativ[1]`
 :::
 
 ::: {.callout-note}
@@ -417,11 +414,11 @@ frågor[frågor.length - 1].alternativ[1];
 Gå igenom koden för hand.
 
 ```javascript
-const poäng = [48, 72, 50, 31, 90];
+const resultat = [48, 72, 50, 31, 90];
 let antal = 0;
 
-for (const p of poäng) {
-    if (p >= 50) {
+for (const r of resultat) {
+    if (r >= 50) {
         antal++;
     }
 }
@@ -429,44 +426,48 @@ for (const p of poäng) {
 console.log(antal);
 ```
 
-1. Gör en spårtabell med kolumnerna *Varv*, *`p`*, *`p >= 50`?* och *`antal` efteråt*. Vad skrivs ut?
-2. Skriv om loopen som en `for`-loop med index. Vad står på den plats där det nu står `p`?
+1. Gör en spårtabell med kolumnerna *Varv*, *`r`*, *`r >= 50`?* och *`antal` efteråt*.
+2. Vad gör koden? Vad skrivs ut?
+3. Skriv om loopen som en `for`-loop med index. Vad står på den plats där det nu står `r`?
 :::
 
 ::: {.callout-note}
 ## Övning – Vad säger felet?
 
-Var och en av snuttarna nedan innehåller ett fel. Förutsäg först: kommer det ett felmeddelande, och i så fall vilket? Prova sedan i `<script>`-elementet på övningssidan, en snutt i taget.
+Var och en av snuttarna nedan innehåller ett fel. Förutsäg först: kommer det ett felmeddelande, och i så fall vilket, eller körs koden men gör fel? Prova sedan snuttarna i `<script>`-elementet, en i taget, och rätta varje snutt innan du lägger till nästa.
 
 ```javascript
-// A
-const lag = ["Ugglorna", "Tigrarna"];
-console.log(lag[lag.length].toUpperCase());
+// A – skriv ut den sista färgen med stora bokstäver
+const färger = ["röd", "blå"];
+console.log(färger[färger.length].toUpperCase());
 ```
 
 ```javascript
-// B
-const lag = ["Ugglorna", "Tigrarna"];
-lag = [];
+// B – skriv ut alla djur
+const djur = ["katt", "hund", "häst"];
+for (const d of djur) {
+    console.log(djur[d]);
+}
 ```
 
 ```javascript
-// C
-const lag = ["Ugglorna", "Tigrarna"];
-for (let i = 0; i <= lag.length; i++) {
-    console.log(lag[i].length);
+// C – skriv ut hur många bokstäver varje stad har
+const städer = ["Umeå", "Växjö"];
+for (let i = 0; i <= städer.length; i++) {
+    console.log(städer[i].length);
 }
 ```
 
 ```javascript
 // D – sätt ihop lagen med " och "
-"Ugglorna,Tigrarna".join(" och ");
+console.log("Ugglorna,Tigrarna".join(" och "));
 ```
 
-1. Vilket felmeddelande ger varje snutt? Vilka två snuttar ger nästan samma meddelande, och varför?
-2. I C skrivs något ut innan felet kommer. Vad, och varför kommer felet först i tredje varvet?
-3. I D: vad är det som inte är en funktion, och varför?
-4. Rätta alla fyra. Finns det mer än ett sätt att rätta B?
+1. Vilket felmeddelande ger A, C och D? Vilka två ger nästan samma meddelande, och varför?
+2. B ger inget felmeddelande. Vad skrivs ut? Vad pekar `d` på i första varvet, och vad blir då `djur[d]`?
+3. I C skrivs något ut innan felet kommer. Vad, och varför kommer felet först i tredje varvet?
+4. I D: vad är det som inte är en funktion, och varför?
+5. Rätta alla fyra.
 :::
 
 ::: {.callout-note}
@@ -500,10 +501,10 @@ Koden ska bygga en ny array, `godkända`, med bara de poäng som är 50 eller me
     if (p >= 50) {
 console.log(godkända);
     const godkända = [];
-const poäng = [48, 72, 50, 31, 90];
+const provpoäng = [48, 72, 50, 31, 90];
         godkända.push(p);
 const godkända = [];
-for (const p of poäng) {
+for (const p of provpoäng) {
     }
         godkända = p;
 ```
@@ -516,7 +517,7 @@ for (const p of poäng) {
 ::: {.callout-note}
 ## Övning – Bygg vidare på anmälan
 
-Utgå från avsnittet *Ett löst exempel: anmäl flera lag* och övningssidan.
+Ändra koden från avsnittet *Anmälan* på övningssidan.
 
 1. Om samma lagnamn står två gånger i fältet ska det bara räknas en gång. Använd `includes` innan du gör `push`.
 2. Visa lagen som en numrerad lista, ett lag per rad, i stället för med `·` emellan. Använd en `for`-loop med index. Elementet med id `anmälda` är ett `<pre>`-element, så radbrytningar syns.
@@ -525,12 +526,17 @@ Utgå från avsnittet *Ett löst exempel: anmäl flera lag* och övningssidan.
 
 ### Egna sidor
 
-I resten av övningarna bygger du sidorna själv. Gör som i avsnittet *Egna sidor* i kapitel [-@sec-handelser].
+I de sista övningarna gör du nya sidor och bestämmer själv elementen och deras id. Arbeta i samma ordning som tidigare:
+
+1. Gör sidan med ett tomt `<script>`-element sist i `<body>`, och ett `<style>`-element i `<head>` om sidan behöver CSS.
+2. Skriv elementen och kontrollera att sidan ser rätt ut innan du skriver någon JavaScript.
+3. Hämta elementen och skriv ut dem med `console.log`. Står det `null` stämmer selektorn inte med id:t.
+4. Skriv resten av koden ett steg i taget, och prova efter varje steg.
 
 ::: {.callout-note}
 ## Övning – Längsta ordet
 
-Skapa en sida med ett textfält och ett stycke för resultatet. Medan användaren skriver en mening ska sidan visa det längsta ordet i meningen.
+Skapa en sida med ett textfält, en knapp och ett stycke för resultatet. När användaren har skrivit en mening och klickar på knappen ska sidan visa det längsta ordet i meningen.
 
 1. Dela upp meningen i ord med `split(" ")`.
 2. Hitta det längsta ordet. Vilket mönster från kapitlet kan du använda, och vad ska startvärdet vara?
@@ -550,12 +556,4 @@ Skapa en sida med ett textfält och ett stycke för resultatet. Medan användare
     Ta reda på vilket lag som leder. Utgå från exemplet i avsnittet *Att leta efter det största*, men kom ihåg *indexet* för det största värdet i stället för bara värdet. Visa resultatet på en sida, till exempel `Räknenissarna leder med 19 poäng.`
 2. Ett nytt lag, *Tigrarna*, anmäler sig. Vad måste du komma ihåg att ändra? Vad händer om du bara lägger till namnet i `lagnamn`?
 3. Gör om lagen till en array av objekt, som i avsnittet *Arrayer av objekt*, med ett objekt per lag: `{ namn: "Ugglorna", poäng: 12 }`. Skriv om koden som hittar ledaren. Behöver du indexet nu? Vilken version är lättast att lägga till ett lag i?
-:::
-
-::: {.callout-note}
-## Övning – Vänd på listan
-
-Skriv kod som skapar en *ny* array med elementen i omvänd ordning, utan den inbyggda metoden `reverse`. Givet `["A", "B", "C", "D", "E"]` ska resultatet bli `["E", "D", "C", "B", "A"]`.
-
-*Tips:* Gå igenom den gamla arrayen baklänges med en `for`-loop, och använd `push`. Vilket index ska loopen börja på, och när ska den sluta?
 :::

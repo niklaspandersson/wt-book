@@ -24,21 +24,20 @@
 
 ## Enhetlighet i Del I
 
-Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10 och 13 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
+Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 13 och 14 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
 
-- **Pilbilden** (PEDAGOGIK §5) används i kap. 2, 4, 6 och 7 och för `text +=` i kap. 13, men annars inte i kap. 9–17, där spårtabeller tar över. Överväg en pilbild för arrayen och `const` i kap. 14.
 - **Scenarier.** Quizkvällen är inte ett genomgående exempel. Temat kan användas som vardagsexempel där det passar, vid sidan av andra scenarier som betyg, biljetter och moms, men varje kapitel eller övning som använder det ska förklara sammanhanget själv. Studenten ska inte behöva minnas quizet från ett tidigare kapitel. Det som återstår att rätta står under *Lösa hänvisningar till quizkvällen*.
-- **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller kap. 14, 17 och objektkapitlet, och hänvisningarna till rubrikerna i kapitlens övningar och i lösningsfilen `losn17`. Kap. 13 är gjort. Uppdatera samtidigt rubrikerna i ATT-GORA.md och INAKTUELLA-HANVISNINGAR.md som nämner de gamla namnen.
+- **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller kap. 17 och objektkapitlet, och hänvisningarna till rubrikerna i kapitlens övningar och i lösningsfilen `losn17`. Kap. 13 och 14 är gjorda. Uppdatera samtidigt rubrikerna i ATT-GORA.md och INAKTUELLA-HANVISNINGAR.md som nämner de gamla namnen.
 - **Övningssidor.** Kap. 9 har nu en skelettsida, och varje avsnitt och övning visar sin HTML (se *Practice page* i CLAUDE.md). Avgör för kap. 17 (59 rader) om exemplen bygger en sammanhängande sida eller är fristående. Är de fristående, gör om dem på samma sätt.
-- **"Töm `<script>`-elementet".** Kap. 14 ber studenten tömma skriptet mellan exemplen. Studenten ska i stället ha kvar all kod: namn som krockar byts, jämförelser mellan två versioner får olika namn eller sägs vara till för läsning, och övningar som bygger om tidigare kod säger "ändra" (se *Practice page* i CLAUDE.md). Kap. 10, 11 och 13 är gjorda.
-- **Mängden kod att skriva** ska öka gradvis genom Del I. En uppskattning från lösningarna (nya rader som studenten skriver): kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40. Räkna efter i varje kapitel som granskas, och se till att övningarna under *Egna sidor* använder sidan och inte bara konsolen.
-- **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6, 7, 14 och 17. Kap. 10, 11 och 13 är gjorda.
-- **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller kap. 14, 17 och objektkapitlet. Gör det när kapitlet granskas.
+- **Mängden kod att skriva** ska öka gradvis genom Del I. En uppskattning från lösningarna (nya rader som studenten skriver): kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50. Räkna efter i varje kapitel som granskas, och se till att övningarna under *Egna sidor* använder sidan och inte bara konsolen.
+- **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6, 7 och 17. Kap. 10, 11, 13 och 14 är gjorda.
+- **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller kap. 17 och objektkapitlet. Gör det när kapitlet granskas. Kap. 14 är gjort.
 - **Felövningarna** (*Vad säger felet?*) ska bara visa fel som hör till kapitlets ämne (se *Find-the-error exercises* i CLAUDE.md). Kap. 1–12 är gjorda. Kvar, när kapitlen granskas:
   - Kap. 15: alla tre snuttarna upprepar fel från kap. 6 och 9 (händelsenamnet, `e` som saknas, fel skiftläge i en egenskap). Stryk övningen, eller ersätt den med fel som hör till tangenterna, till exempel `e.key === "a"` när Skift är nedtryckt eller `"Space"` i stället för `" "`.
   - Kap. 16: snutt B (`mouseMove`) upprepar kap. 9. Stryk den; A och C hör till kapitlet.
   - Kap. 17: snutt C, se kap. 17 nedan.
   - Objektkapitlet: snutt B (`pong`) är ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt.
+- **`console.log` i stället för ett ensamt uttryck.** Kod som studenten skriver i `<script>` ska skriva ut med `console.log`, inte förlita sig på att konsolen visar värdet av en rad som `lag;` eller `"Anna Berg".split(" ");`. Det fungerar bara när raden skrivs direkt i konsolen, och studenten får inget veta om var raden ska skrivas. Kap. 14 är gjort. Se över de andra kapitlen när de granskas; uttryck som bara ska läsas, som i spår- och tabellövningar, kan stå i löptexten i stället för i ett kodblock.
 - **Läs i följd.** Läs kap. 4 → 5 → 6 → 7, 9 → 10 → 11 → 12 och 14 → 15 → 16 → 17 i ett svep för att se om övergångar och ton håller ihop, nu också med minikapitlen emellan. Kap. 4 är kortast (≈ 1 700 ord) efter kortningen.
 
 ## Lösa hänvisningar till quizkvällen
@@ -47,14 +46,11 @@ Genomgång av Del I och dess lösningar. Quizet introduceras bara i kap. 2, men 
 
 **Tydliga fall:**
 
-- **Kap. 14, öppningen:** "Anmälningarna till quizkvällen har börjat komma in" och "Domaren vill …". Fortsätter en berättelse med en person studenten inte har mött, och samma sak gäller "domaren" i *Ett löst exempel: anmäl flera lag*.
 - **Kap. 17, öppningen:** "Quizsidan har tre svarsknappar." Sidan har inte visats ännu, eftersom övningssidan kommer efter meningen. Rättas öppningen fungerar "Quizet från kapitlets början" i *Ett löst exempel: quizknapparna*.
 
 **Mindre fall:**
 
 - **Kap. 12, övningen *Slå upp själv*:** "Ett quiz med 128 deltagare ska åka buss" hänger ihop i sig, men verkar vara en rest. Vilken grupp som helst fungerar bättre.
-- **Olika namn på samma roll:** *domaren* (kap. 14) och *arrangörerna* (kap. 7). Välj ett, om rollen blir kvar.
-- **Kap. 14, *Arrayer av objekt*:** quizfrågan med en array av alternativ finns inte längre i kap. 2. Står också i [INAKTUELLA-HANVISNINGAR.md](INAKTUELLA-HANVISNINGAR.md).
 
 Inga ändringar behövs där sammanhanget ges på plats (scenariot i kap. 2, öppningen i kap. 7, fristående övningar som i kap. 11), i hänvisningar som namnger övningen (kap. 6 och 17), eller i kod med lagobjekt och exempeltexter, som fungerar utan ett quiz.
 
@@ -77,12 +73,6 @@ Medan brödtexten kortas noteras här var ett kapitel kunde ändras eller byggas
 ### Kap. 13 Loopar
 
 - **`do...while` och nästlade loopar** nämns inte längre alls. Studenterna möter dem i andras kod och på MDN.
-
-### Kap. 14 Arrayer
-
-- **Tabellen `frågor[1].alternativ[0]`** är del B i övningen *Förutsäg värdena*. I texten finns en mening kvar.
-- **Övningen *Längsta ordet*** ska visa resultatet "medan användaren skriver", och lösningen lyssnar på `input`. Formulärhändelserna finns inte längre i Del I. Låt sidan läsa fältet vid klick.
-- **Ordbudgeten.** Avsnittet om `split` och `join` (från det strukna minikapitlet, november 2026) gör kapitlet längre. Räkna orden i granskningen.
 
 ### Kap. 15 *Tangentbordet*
 

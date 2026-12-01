@@ -8,7 +8,7 @@ Lösningar till övningarna i kapitel [-@sec-arrayer].
 
 ## Stanna upp-frågorna
 
-**Gå igenom en array**
+**Att leta efter det största**
 
 1. Spårtabellen:
 
@@ -33,17 +33,17 @@ Lösningar till övningarna i kapitel [-@sec-arrayer].
 ## Övning – Förutsäg värdena
 
 ```javascript
-frukter[1];                    // "banan"
-frukter.length;                // 4
-frukter[frukter.length];       // undefined
-frukter.indexOf("citron");     // 2
-frukter.includes("Äpple");     // false
-frukter.push("fikon");         // arrayen blir ["äpple", "banan", "citron", "dadel", "fikon"]
-frukter[frukter.length - 1];   // "fikon"
-frukter.pop();                 // "fikon"
-frukter.length;                // 4
-frukter.join("-");             // "äpple-banan-citron-dadel"
-"äpple, banan".split(",");     // ["äpple", " banan"]
+console.log(frukter[1]);                    // "banan"
+console.log(frukter.length);                // 4
+console.log(frukter[frukter.length]);       // undefined
+console.log(frukter.indexOf("citron"));     // 2
+console.log(frukter.includes("Äpple"));     // false
+frukter.push("fikon");                      // arrayen blir ["äpple", "banan", "citron", "dadel", "fikon"]
+console.log(frukter[frukter.length - 1]);   // "fikon"
+console.log(frukter.pop());                 // "fikon"
+console.log(frukter.length);                // 4
+console.log(frukter.join("-"));             // "äpple-banan-citron-dadel"
+console.log("äpple, banan".split(","));     // ["äpple", " banan"]
 ```
 
 Efter `push`:
@@ -60,8 +60,6 @@ De rader som brukar vara svårast:
 - `frukter.includes("Äpple")` är `false` på grund av det stora Ä:et.
 - `frukter[frukter.length - 1]` efter `push`: `length` är nu 5, så det är `frukter[4]` – det nya sista elementet.
 - `"äpple, banan".split(",")` delar bara vid kommatecknet. Mellanslaget efter det följer med den andra delen, `" banan"`.
-
-(I konsolen svarar `push` med arrayens nya längd, `5`. Det behöver du inte kunna.)
 
 **Del B.**
 
@@ -90,7 +88,7 @@ I det sista uttrycket räknas indexet `frågor.length - 1` ut först. Det ger al
 
 1. Spårtabellen:
 
-    | Varv | `p` | `p >= 50`? | `antal` efteråt |
+    | Varv | `r` | `r >= 50`? | `antal` efteråt |
     |---|---|---|---|
     | 1 | 48 | `false` | 0 |
     | 2 | 72 | `true` | 1 |
@@ -98,62 +96,67 @@ I det sista uttrycket räknas indexet `frågor.length - 1` ut först. Det ger al
     | 4 | 31 | `false` | 2 |
     | 5 | 90 | `true` | 3 |
 
-    Utskriften blir `3`. Lägg märke till 50: `50 >= 50` är sant.
+    I varv 3 är `r` 50, och `50 >= 50` är sant.
 
-2. Med index:
+2. *Koden räknar hur många resultat som är 50 eller mer.* Utskriften blir `3`.
+
+3. Med index:
 
     ```javascript
-    for (let i = 0; i < poäng.length; i++) {
-        if (poäng[i] >= 50) {
+    for (let i = 0; i < resultat.length; i++) {
+        if (resultat[i] >= 50) {
             antal++;
         }
     }
     ```
 
-    Där det stod `p` står nu `poäng[i]` – elementet på index `i`.
+    Där det stod `r` står nu `resultat[i]` – elementet på index `i`.
 
-## Övning – Vad säger felet?
+## Övning – Fyra fel med arrayer
 
 | Snutt | Felmeddelande |
 |---|---|
 | A | `TypeError: Cannot read properties of undefined (reading 'toUpperCase')` |
-| B | `TypeError: Assignment to constant variable.` |
+| B | inget – `undefined` skrivs ut tre gånger |
 | C | `TypeError: Cannot read properties of undefined (reading 'length')` |
 | D | `TypeError: "Ugglorna,Tigrarna".join is not a function` |
 
-1. A och C ger nästan samma meddelande. I båda fallen läser koden på ett index där det inte finns något element – `lag[2]` i en array med två element – och får `undefined`. Sedan försöker den läsa en egenskap på `undefined`, och det går inte. Det som skiljer är vilken egenskap: `toUpperCase` i A och `length` i C.
-2. I C skrivs `8` ut två gånger – längden på `"Ugglorna"` och på `"Tigrarna"`. I tredje varvet är `i` 2, och villkoret `2 <= 2` är sant, så loopen går ett varv för mycket. `lag[2]` finns inte.
-3. `join` är en arraymetod, men `"Ugglorna,Tigrarna"` är en sträng. Strängen har ingen egenskap `join`, så `.join` ger `undefined`, och `undefined` går inte att anropa.
-4. Rättade:
+1. A och C ger nästan samma meddelande. I båda fallen läser koden på ett index där det inte finns något element – index 2 i en array med två element – och får `undefined`. Sedan försöker den läsa en egenskap på `undefined`, och det går inte. Det som skiljer är vilken egenskap: `toUpperCase` i A och `length` i C.
+2. B skriver ut `undefined` tre gånger. `for...of` ger värdena, inte indexen: i första varvet pekar `d` på `"katt"`, och `djur["katt"]` letar efter ett element som heter `katt`. Ett sådant finns inte, så resultatet blir `undefined`.
+3. C skriver ut `4` och `5` – längden på `"Umeå"` och på `"Växjö"`. I tredje varvet är `i` 2, och villkoret `2 <= 2` är sant, så loopen går ett varv för mycket. `städer[2]` finns inte.
+4. `join` är en arraymetod, men `"Ugglorna,Tigrarna"` är en sträng. Strängen har ingen egenskap `join`, så `.join` ger `undefined`, och `undefined` går inte att anropa.
+5. Rättade:
 
     ```javascript
     // A – det sista elementet har index length - 1
-    const lag = ["Ugglorna", "Tigrarna"];
-    console.log(lag[lag.length - 1].toUpperCase());
+    const färger = ["röd", "blå"];
+    console.log(färger[färger.length - 1].toUpperCase());
     ```
 
     ```javascript
-    // B – let i stället för const
-    let lag = ["Ugglorna", "Tigrarna"];
-    lag = [];
+    // B – d är redan värdet
+    const djur = ["katt", "hund", "häst"];
+    for (const d of djur) {
+        console.log(d);
+    }
     ```
 
     ```javascript
     // C – < i stället för <=
-    const lag = ["Ugglorna", "Tigrarna"];
-    for (let i = 0; i < lag.length; i++) {
-        console.log(lag[i].length);
+    const städer = ["Umeå", "Växjö"];
+    for (let i = 0; i < städer.length; i++) {
+        console.log(städer[i].length);
     }
     ```
 
     ```javascript
     // D – gör först om strängen till en array
-    "Ugglorna,Tigrarna".split(",").join(" och ");   // "Ugglorna och Tigrarna"
+    console.log("Ugglorna,Tigrarna".split(",").join(" och "));   // "Ugglorna och Tigrarna"
     ```
 
-    B kan rättas på flera sätt. Med `let` får pilen flyttas till en ny, tom array. Ska arrayen i stället *tömmas* kan du behålla `const` och ta bort elementen med `pop` tills den är tom – det är samma array hela tiden, bara med nytt innehåll. Ett tredje sätt är att skapa en ny variabel med ett annat namn. Vilket som är rätt beror på vad koden ska göra. C kan också skrivas med `for...of`, och då försvinner risken helt.
+    B kan också rättas med en `for`-loop med index, `for (let i = 0; i < djur.length; i++)`, och `djur[i]`. Men indexet behövs inte, så `for...of` är enklast. C kan också skrivas med `for...of`, och då försvinner risken att gå ett varv för långt.
 
-## Övning – Förklara koden
+## Övning – Vad gör `hittaLag`?
 
 1. *Funktionen letar upp ett namn i en lista och returnerar dess plats, eller −1 om namnet inte finns.* Den inbyggda metoden `indexOf` gör samma sak.
 2. Den returnerar `1`, platsen för det *första* B:et. Loopen har då gjort två varv: i det första jämfördes `"A"`, i det andra `"B"`, och där returnerade funktionen. Det andra B:et nås aldrig.
@@ -173,12 +176,12 @@ I det sista uttrycket räknas indexet `frågor.length - 1` ut först. Det ger al
 
     `hittaLag(["A", "B", "C", "D"], "C")` returnerar då −1, eftersom `"A"` inte är `"C"` och funktionen avslutas redan i första varvet.
 
-## Övning – Ordna raderna
+## Övning – Bara de godkända
 
 ```javascript
-const poäng = [48, 72, 50, 31, 90];
+const provpoäng = [48, 72, 50, 31, 90];
 const godkända = [];
-for (const p of poäng) {
+for (const p of provpoäng) {
     if (p >= 50) {
         godkända.push(p);
     }
@@ -198,12 +201,7 @@ console.log(godkända);
 
 ## Övning – Bygg vidare på anmälan
 
-```html
-<label for="lagfält">Lagnamn, åtskilda med kommatecken:</label>
-<input type="text" id="lagfält">
-<button id="anmäl">Anmäl</button>
-<pre id="anmälda"></pre>
-```
+Den ändrade koden:
 
 ```javascript
 const lagfält = document.querySelector("#lagfält");
@@ -237,7 +235,7 @@ anmälKnapp.addEventListener("click", () => {
 });
 ```
 
-1. `!lagnamn.includes(namn)` gör att namnet bara läggs till om det inte redan finns i den nya arrayen. Lägg märke till att det är `lagnamn` som söks i, inte `delar`. Dubbletter med olika stora bokstäver, som `Ugglorna` och `ugglorna`, räknas fortfarande som två lag. Vill du slå ihop dem kan du jämföra med `toLowerCase()`.
+1. `!lagnamn.includes(namn)` gör att namnet bara läggs till om det inte redan finns i den nya arrayen. Det är `lagnamn` som söks i, inte `delar`. Dubbletter med olika stora bokstäver, som `Ugglorna` och `ugglorna`, räknas fortfarande som två lag. Vill du slå ihop dem kan du jämföra med `toLowerCase()`.
 2. En `for`-loop med index behövs, eftersom numret ska visas. `i + 1` ger numreringen 1, 2, 3 i stället för 0, 1, 2.
 3. Kontrollen hör till bearbetningen i callbacken, och ska göras *efter* att dubbletterna har tagits bort. Skriver någon samma lag nio gånger är det bara ett lag, och det ska inte ge ett felmeddelande om att det är för många.
 
@@ -245,14 +243,16 @@ anmälKnapp.addEventListener("click", () => {
 
 ```html
 <input type="text" id="mening" placeholder="Skriv en mening">
+<button id="hittaOrd">Hitta längsta ordet</button>
 <p id="ordresultat"></p>
 ```
 
 ```javascript
 const meningsfält = document.querySelector("#mening");
+const hittaKnapp = document.querySelector("#hittaOrd");
 const ordresultat = document.querySelector("#ordresultat");
 
-meningsfält.addEventListener("input", () => {
+hittaKnapp.addEventListener("click", () => {
     const ord = meningsfält.value.split(" ");
 
     let längsta = "";
@@ -316,18 +316,3 @@ meningsfält.addEventListener("input", () => {
     ```
 
     Indexet behövs inte längre. Loopen minns hela *objektet* för det ledande laget, och där finns både namn och poäng. Den här versionen är mycket lättare att lägga till ett lag i: en rad, `{ namn: "Tigrarna", poäng: 0 }`, och namn och poäng kan inte hamna isär.
-
-## Övning – Vänd på listan
-
-```javascript
-const bokstäver = ["A", "B", "C", "D", "E"];
-const omvänd = [];
-
-for (let i = bokstäver.length - 1; i >= 0; i--) {
-    omvänd.push(bokstäver[i]);
-}
-
-console.log(omvänd);   // ["E", "D", "C", "B", "A"]
-```
-
-Loopen ska börja på det sista indexet, `length - 1`, och sluta efter index 0 – villkoret är därför `i >= 0`. Två vanliga fel: att börja på `length`, som ger `undefined` först i den nya arrayen, och att skriva `i > 0`, som gör att det första elementet aldrig kommer med. Den gamla arrayen ändras inte, eftersom loopen bara läser från den.
