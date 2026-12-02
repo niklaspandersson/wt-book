@@ -270,4 +270,4 @@ Totalt cirka 70 timmar med kärnövningar, plus cirka 30 timmar extraövningar s
 4. **Kap. 17 handlar om många element:** `querySelectorAll`, lyssnare i en loop, bubbling, `e.target` och `e.currentTarget`, och delegering.
 5. **Kap. 10 och 11 får nya exempel** i stället för formulärhändelserna, med klick och event-objektet. Kap. 10 och 11 är klara.
 
-**Status.** Kap. 9, 10, 15 och 16 är omskrivna och slutgranskade. Kap. 17 har fått de ändringar som flytten krävde. De görs färdiga i slutgranskningen. Resten står i ATT-GORA.md under respektive kapitel.
+**Status.** Kap. 9, 10, 15 och 16 är omskrivna och slutgranskade. Kap. 17 är genomgånget mot mallen och väntar på slutgranskning. Det har en skelettsida och övningar om bubbling, delegering och `e.currentTarget` i stället för tangentövningarna. Resten står i ATT-GORA.md under respektive kapitel.

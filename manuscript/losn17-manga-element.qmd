@@ -10,86 +10,88 @@ Lösningar till övningarna i kapitel [-@sec-manga-element].
 
 **Lyssnare i en loop**
 
-1. Det finns fem lyssnare, en på varje lag. Loopen kördes fem varv när sidan laddades, och körs inte alls när du klickar – då är det bara callbacken som körs.
+1. När sidan laddas skrivs `loop: registrerar en lyssnare` ut fem gånger, en gång per lag, och `lag: klick` inte alls. Efter tre klick har `lag: klick` skrivits ut tre gånger, men inga nya `loop:`-rader har tillkommit. Loopen körs bara en gång, när sidan laddas, och registrerar fem lyssnare. Vid ett klick är det bara callbacken som körs.
 
 **Bubbling**
 
-1. `2. Listan – target: Räknenissarna` och `3. Dokumentet`. Lyssnaren på *Ugglorna* körs inte, eftersom klicket inte inträffade där. Händelsen bubblar uppåt från *Räknenissarna*, inte åt sidan till andra lag.
-2. Bara `3. Dokumentet`. Rubriken står inte i listan, så händelsen bubblar från rubriken direkt till `<body>` och `document`.
-3. `Gula gänget` och `lag-lista`. Klicket började på laget, men lyssnaren som körs sitter på listan.
+1. `2. ul – target: Lund`, `currentTarget: städer` och `3. section`. Lyssnaren på *Kiruna* körs inte, eftersom klicket inte inträffade där. Händelsen bubblar uppåt från *Lund*, inte åt sidan till andra element i listan.
+2. Bara `3. section`. Rubriken står inte i listan, så händelsen bubblar från rubriken direkt till `<section>`-elementet.
+3. Callbacken behöver nu parametern `e`:
+
+    ```javascript
+    bubblingAvsnitt.addEventListener("click", (e) => {
+        console.log(`3. section – target: ${e.target.id}, currentTarget: ${e.currentTarget.id}`);
+    });
+    ```
+
+    Vid klick på *Kiruna*: `3. section – target: kiruna, currentTarget: bubbling`. Vid klick på *Visby*: `3. section – target: , currentTarget: bubbling`. *Visby* saknar `id`, och då är `e.target.id` en tom sträng. `e.currentTarget` är alltid avsnittet, eftersom det är där lyssnaren sitter.
 
 **Delegering**
 
-1. Klicket mellan två lag har listan själv som `e.target`, och `e.target.textContent` är texten i hela listan. Stycket visar `Du valde:` följt av alla fem lagnamnen, med radbrytningar och mellanslag från HTML-koden.
-2. En enda lyssnare, på listan. Med lyssnare i en loop fanns det fem, en per lag.
+1. Klicket mellan två kategorier har listan själv som `e.target`, och `e.target.textContent` är texten i hela listan. Stycket visar `Du valde:` följt av alla fem kategorierna, med radbrytningar och mellanslag från HTML-koden.
+2. En enda lyssnare, på listan med kategorier. Loopen registrerade fem, en per lag.
 
-**Ett löst exempel: quizknapparna**
+**Quizknapparna**
 
-1. Loopen går tre varv, ett för varje knapp. Har frågan bara två alternativ blir `aktuell.alternativ[2]` `undefined` i det tredje varvet, och den tredje knappen blir tom.
+1. Loopen går tre varv, ett för varje knapp. Har frågan bara två alternativ blir `aktuell.alternativ[2]` `undefined` i det tredje varvet, och den tredje knappen visar texten `undefined`.
 
 ## Övning – Vad skrivs ut?
 
-1. `click: Räknenissarna`. Klicket bubblar från laget till listan, och `e.target` är laget.
-2. `a`.
-3. `Shift` och sedan `A`. Skift är en egen tangent och ger en egen `keydown`. När `a` trycks med Skift nedtryckt är `e.key` den stora bokstaven.
-4. En rad med ett mellanslag, som ser tom ut. `e.key` för mellanslag är `" "`.
-5. Ingenting. Rubriken står utanför listan, så klicket når aldrig listans lyssnare, och tangentlyssnaren reagerar bara på tangenter.
+1. `bulle: 25 kr / bulle`. Klicket inträffade i `<strong>`-elementet.
+2. `bulle: Pris: 25 kr / bulle`. Ordet *Pris:* står direkt i `<p>`-elementet, så `e.target` är stycket, och dess text innehåller också texten i `<strong>`.
+3. `bulle: Kanelbulle / bulle`.
+4. Ingenting. Rubriken står utanför `#bulle`, så klicket når aldrig lyssnaren.
+
+Det som står efter `/` är alltid `bulle`. `e.currentTarget` är elementet som lyssnaren sitter på, och det är samma element vid varje klick. `e.target` beror på var användaren klickade.
 
 ## Övning – Spåra bubblingen
 
 | Klick på | Lyssnare som körs, i ordning | Utskrift |
 |---|---|---|
-| *Ugglorna* | A, B, C | `A`, `B Ugglorna`, `C ` |
-| *Gula gänget* | B, C | `B Gula gänget`, `C ` |
-| stycket `valt-lag` | C | `C valt-lag` |
+| *Första* | A, B, C | `A`, `B Första`, `C första` |
+| *Andra* | B, C | `B Andra`, `C ` |
+| stycket `spårtext` | C | `C spårtext` |
 
-När du klickar på *Ugglorna* är `e.target` i lyssnare C fortfarande *Ugglorna*, alltså `<li>`-elementet, inte `document`. Elementet har inget `id`, och då är `e.target.id` en tom sträng. Utskriften blir `C` följt av ett mellanslag.
+När du klickar på *Andra* är `e.target` i lyssnare C fortfarande *Andra*, alltså `<li>`-elementet, inte avsnittet. Elementet har inget `id`, och då är `e.target.id` en tom sträng. Utskriften blir `C` följt av ett mellanslag.
 
 ## Övning – Vad säger felet?
 
-1. A ger `TypeError: knappar.addEventListener is not a function` direkt när sidan laddas. C ger `ReferenceError: e is not defined`, men först vid ett klick: callbacken har ingen parameter `e`, och felet uppstår när callbacken körs.
-2. Ingenting händer. Tangenten heter `"Enter"` med stort E, och `"Enter" === "enter"` är `false`.
-3. Hela listan blir gul. Ett klick mellan två lag har listan själv som `e.target`, så det är listan som får klassen `markerad`.
+1. A ger `TypeError: jaNej.addEventListener is not a function` direkt när sidan laddas. Koden efter A körs inte förrän felet är rättat.
+2. Hela listan blir gul. Ett klick mellan två varor har listan själv som `e.target`, så det är listan som får klassen `markerad`.
+3. Bara ordet *Kaffe* blir gult, inte hela knappen. Klicket inträffade i `<strong>`-elementet, så det är `e.target`. Vid klick på *25 kr* är `e.target` knappen själv, eftersom texten står direkt i den.
 4. Rättade:
 
     ```javascript
     // A – en lyssnare per knapp
-    const knappar = document.querySelectorAll(".svar");
-    for (const knapp of knappar) {
+    const jaNej = document.querySelectorAll(".ja-nej");
+    for (const knapp of jaNej) {
         knapp.addEventListener("click", () => {
-            console.log("Klick!");
+            console.log("ja-nej: klick");
         });
     }
     ```
 
     ```javascript
-    // B
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-            console.log("Skickat!");
-        }
-    });
-    ```
-
-    ```javascript
-    // C – callbacken tar emot event-objektet
-    const lista = document.querySelector("#lag-lista");
-    lista.addEventListener("click", (e) => {
-        e.target.classList.add("markerad");
-    });
-    ```
-
-    ```javascript
-    // D – bara klick på ett lag
-    const lista = document.querySelector("#lag-lista");
-    lista.addEventListener("click", (e) => {
-        if (e.target.classList.contains("lag")) {
+    // B – bara klick på en vara
+    const inköp = document.querySelector("#inköp");
+    inköp.addEventListener("click", (e) => {
+        if (e.target.classList.contains("vara")) {
             e.target.classList.add("markerad");
         }
     });
     ```
 
-    Rättad på det här sättet har C kvar samma fel som D. Lägg till samma `if`-sats där.
+    ```javascript
+    // C – knappen som lyssnaren sitter på
+    const drycker = document.querySelectorAll(".dryck");
+    for (const dryck of drycker) {
+        dryck.addEventListener("click", (e) => {
+            e.currentTarget.classList.add("markerad");
+        });
+    }
+    ```
+
+    I C går det också att skriva `dryck.classList.add("markerad");`, eftersom loopvariabeln pekar på samma knapp som `e.currentTarget`.
 
 ## Övning – Förklara koden
 
@@ -97,8 +99,6 @@ När du klickar på *Ugglorna* är `e.target` i lyssnare C fortfarande *Ugglorna
 2. Med lyssnare i en loop:
 
     ```javascript
-    const lagElement = document.querySelectorAll(".lag");
-
     for (const element of lagElement) {
         element.addEventListener("click", (e) => {
             e.target.classList.toggle("markerad");
@@ -106,206 +106,95 @@ När du klickar på *Ugglorna* är `e.target` i lyssnare C fortfarande *Ugglorna
     }
     ```
 
-    Den här versionen har fem lyssnare, en per lag, och behöver ingen `if`-sats, eftersom lyssnarna bara sitter på lagen. Versionen med delegering har en enda lyssnare.
+    `lagElement` finns redan från avsnittet om `querySelectorAll`. Den här versionen har fem lyssnare, en per lag, och behöver ingen `if`-sats, eftersom lyssnarna bara sitter på lagen. Versionen med delegering har en enda lyssnare.
 
 ## Övning – Ordna raderna
 
 ```javascript
-const tangent = document.querySelector("#tangent");
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        tangent.textContent = "";
-    } else {
-        tangent.textContent = `Du tryckte på ${e.key}`;
+const attGöra = document.querySelector("#att-göra");
+attGöra.addEventListener("click", (e) => {
+    if (e.target.classList.contains("uppgift")) {
+        e.target.classList.toggle("klar");
     }
 });
 ```
 
 1. Raderna som inte används:
-   - `document.addEventListener("keydown", () => {` – callbacken saknar parametern `e`. Vid första tangenttrycket hade det blivit `ReferenceError: e is not defined`.
-   - `if (e.key === "escape") {` – tangenten heter `"Escape"` med stort E. Villkoret hade aldrig blivit sant, och stycket hade aldrig tömts.
-2. `Du tryckte på Shift`. Skift är en egen tangent med en egen `keydown`-händelse.
+   - `document.querySelectorAll(".uppgift").addEventListener(…)` – listan från `querySelectorAll` kan inte lyssna. Det hade blivit `TypeError: … addEventListener is not a function` när sidan laddas, och ingen lyssnare alls.
+   - `if (e.currentTarget.classList.contains("uppgift")) {` – `e.currentTarget` är alltid listan, som inte har klassen `uppgift`. Villkoret hade aldrig blivit sant, och ingen uppgift hade strukits över.
+2. Ingenting. Klicket har listan som `e.target`, och listan har inte klassen `uppgift`.
 
 ## Övning – Bygg vidare på quizet
 
-Efter klicket på *Göteborg* visas `Fel! Rätt svar är Stockholm.`, och Göteborg får röd ram. Efter klicket på *Stockholm* visas `Rätt!`, och Stockholm får grön ram. Båda knapparna har nu en färgad ram, och den som svarade fel har ändå fått "Rätt!". I ett riktigt quiz borde det bara gå att svara en gång – knapparna borde stängas av efter det första svaret. Det är vad fråga 1 handlar om.
+Efter klicket på *Göteborg* visas `Fel! Rätt svar är Stockholm.`, och Göteborg får röd ram. Efter klicket på *Stockholm* visas `Rätt!`, och Stockholm får grön ram. Båda knapparna har nu en färgad ram, och den som svarade fel har ändå fått "Rätt!". I ett riktigt quiz borde det bara gå att svara en gång.
 
 ```html
-<p id="fråga">Vad heter Sveriges huvudstad?</p>
-<button class="svar">Göteborg</button>
-<button class="svar">Stockholm</button>
-<button class="svar">Malmö</button>
-<p id="svarsresultat"></p>
-<button id="nästa-försök">Nästa försök</button>
+<section id="quiz">
+    <h2>Quiz</h2>
+    <p id="fråga"></p>
+    <div id="svar">
+        <button class="svar"></button>
+        <button class="svar"></button>
+        <button class="svar"></button>
+    </div>
+    <p id="svarsresultat"></p>
+    <button id="försök-igen">Försök igen</button>
+</section>
 ```
 
+Lyssnaren efter ändringarna, och den nya knappen:
+
 ```javascript
-const rättSvar = "Stockholm";
-const knappar = document.querySelectorAll(".svar");
-const svarsresultat = document.querySelector("#svarsresultat");
+// 2. Lyssna – en lyssnare för alla knapparna
+svarsruta.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("svar")) {
+        return;
+    }
 
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const svar = e.target.textContent;
+    // 3. Läs vilket svar som klickades
+    const svar = e.target.textContent;
 
-        if (svar === rättSvar) {
-            svarsresultat.textContent = "Rätt!";
-            e.target.classList.add("rätt");
-        } else {
-            svarsresultat.textContent = `Fel! Rätt svar är ${rättSvar}.`;
-            e.target.classList.add("fel");
+    // 4. Bearbeta
+    const ärRätt = svar === aktuell.rätt;
 
-            // 2. Visa vilken knapp som var rätt
-            for (const k of knappar) {
-                if (k.textContent === rättSvar) {
-                    k.classList.add("rätt");
-                }
+    // 5. Visa resultatet
+    if (ärRätt) {
+        svarsresultat.textContent = "Rätt!";
+        e.target.classList.add("rätt");
+    } else {
+        svarsresultat.textContent = `Fel! Rätt svar är ${aktuell.rätt}.`;
+        e.target.classList.add("fel");
+
+        // Visa vilken knapp som var rätt
+        for (const knapp of svarsknappar) {
+            if (knapp.textContent === aktuell.rätt) {
+                knapp.classList.add("rätt");
             }
         }
+    }
 
-        // 1. Stäng av alla knappar
-        for (const k of knappar) {
-            k.disabled = true;
-        }
-    });
-}
+    // Stäng av alla knappar
+    for (const knapp of svarsknappar) {
+        knapp.disabled = true;
+    }
+});
 
-// 3. Nästa försök
-document.querySelector("#nästa-försök").addEventListener("click", () => {
-    for (const k of knappar) {
-        k.classList.remove("rätt", "fel");
-        k.disabled = false;
+const försökIgen = document.querySelector("#försök-igen");
+
+försökIgen.addEventListener("click", () => {
+    for (const knapp of svarsknappar) {
+        knapp.classList.remove("rätt", "fel");
+        knapp.disabled = false;
     }
     svarsresultat.textContent = "";
 });
 ```
 
 1. Loopen som stänger av knapparna ska stå *i callbacken*, efter att svaret har bedömts. Den ska köras när någon har svarat, inte när sidan laddas. Den måste gå igenom *alla* knappar, inte bara `e.target`.
-2. Den rätta knappen är den vars text är det rätta svaret. Gå igenom alla knappar och jämför deras `textContent` med `rättSvar`.
-3. Knappen *Nästa försök* gör det omvända: tar bort båda klasserna och slår på knapparna igen.
+2. Den rätta knappen är den vars text är det rätta svaret. Gå igenom alla knappar och jämför deras `textContent` med `aktuell.rätt`.
+3. Knappen *Försök igen* gör det omvända: tar bort båda klasserna och slår på knapparna igen.
 
-Loopvariabeln i de inre looparna heter `k`, för att inte förväxlas med `knapp` i den yttre loopen. Det hade fungerat med samma namn också, men varit förvirrande.
-
-4. Med delegering:
-
-    ```javascript
-    const svarsruta = document.querySelector("#svar");
-
-    svarsruta.addEventListener("click", (e) => {
-        if (!e.target.classList.contains("svar") || e.target.disabled) {
-            return;
-        }
-
-        const svar = e.target.textContent;
-
-        if (svar === rättSvar) {
-            svarsresultat.textContent = "Rätt!";
-            e.target.classList.add("rätt");
-        } else {
-            svarsresultat.textContent = `Fel! Rätt svar är ${rättSvar}.`;
-            e.target.classList.add("fel");
-
-            for (const k of knappar) {
-                if (k.textContent === rättSvar) {
-                    k.classList.add("rätt");
-                }
-            }
-        }
-
-        for (const k of knappar) {
-            k.disabled = true;
-        }
-    });
-    ```
-
-    Loopen som registrerar lyssnarna försvinner, och en `if`-sats överst släpper bara igenom klick på svarsknappar som inte är avstängda. Resten av callbacken är densamma. Looparna *i* callbacken behövs fortfarande, eftersom de arbetar med alla knappar och inte bara den som klickades. Knappen *Nästa försök* ändras inte.
-
-## Övning – Tangentbordsrörelser
-
-```css
-#ruta.blå {
-    background-color: steelblue;
-}
-```
-
-```javascript
-const ruta = document.querySelector("#ruta");
-const storlek = 50;
-let uppifrån = 100;
-let vänsterifrån = 100;
-
-document.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowUp") {
-        uppifrån -= 10;
-    } else if (e.key === "ArrowDown") {
-        uppifrån += 10;
-    } else if (e.key === "ArrowLeft") {
-        vänsterifrån -= 10;
-    } else if (e.key === "ArrowRight") {
-        vänsterifrån += 10;
-    } else if (e.key === "c") {
-        ruta.classList.toggle("blå");
-    }
-
-    // Håll rutan inom fönstret
-    if (uppifrån < 0) {
-        uppifrån = 0;
-    }
-    if (uppifrån > window.innerHeight - storlek) {
-        uppifrån = window.innerHeight - storlek;
-    }
-    if (vänsterifrån < 0) {
-        vänsterifrån = 0;
-    }
-    if (vänsterifrån > window.innerWidth - storlek) {
-        vänsterifrån = window.innerWidth - storlek;
-    }
-
-    ruta.style.top = `${uppifrån}px`;
-    ruta.style.left = `${vänsterifrån}px`;
-});
-```
-
-1. Rutans `top` och `left` anger var dess *övre vänstra hörn* är. Därför får `top` vara högst fönstrets höjd minus rutans höjd – annars sticker rutan ut nedanför. Kontrollerna står efter förflyttningen och flyttar tillbaka rutan om den har hamnat utanför.
-2. Regeln måste skrivas `#ruta.blå`. En regel med bara `.blå` hade varit svagare än `#ruta`, och rutan hade förblivit röd.
-3. Håller du en tangent nedtryckt kommer det först en händelse, sedan en kort paus, och sedan nya `keydown`-händelser många gånger i sekunden – som när en bokstav upprepas i en textredigerare. Rutan glider därför över skärmen. (Event-objektet har en egenskap `e.repeat` som är `true` för de upprepade händelserna.)
-
-## Övning – Svara med Enter
-
-```javascript
-const rättSvar = "Stockholm";
-
-const svarsfält = document.querySelector("#svar");
-const svaraKnapp = document.querySelector("#svara");
-const feedback = document.querySelector("#feedback");
-
-function kontrollera() {
-    const svar = svarsfält.value.trim().toLowerCase();
-
-    feedback.hidden = false;
-    feedback.classList.remove("rätt", "fel");
-
-    if (svar === rättSvar.toLowerCase()) {
-        feedback.textContent = "Rätt svar!";
-        feedback.classList.add("rätt");
-    } else {
-        feedback.textContent = `Fel! Rätt svar är ${rättSvar}.`;
-        feedback.classList.add("fel");
-    }
-}
-
-svaraKnapp.addEventListener("click", kontrollera);
-
-svarsfält.addEventListener("keydown", (e) => {
-    if (e.key === "Enter") {
-        kontrollera();
-    }
-});
-```
-
-1. Funktionen `kontrollera` innehåller allt som ska hända när användaren svarar. I klicklyssnaren lämnas den över utan parenteser.
-2. I tangentlyssnaren *anropas* den, med parenteser, men bara när tangenten är Enter.
-3. En lyssnare på `document` hade reagerat på Enter var som helst på sidan, också när användaren skriver i ett annat fält. Lyssnaren på textfältet reagerar bara när fältet har fokus, alltså när användaren skriver sitt svar.
+En avstängd knapp tar inte emot klick, så klicket når inte heller rutan runt knapparna.
 
 ## Övning – Färgväljare med knappar
 
@@ -323,7 +212,10 @@ svarsfält.addEventListener("keydown", (e) => {
 <button class="färg-knapp" value="plum">Plommon</button>
 ```
 
+Med lyssnare i en loop:
+
 ```javascript
+// En loop behövs ändå för att ta bort aktiv, så lyssnarna kan registreras på samma sätt.
 const knappar = document.querySelectorAll(".färg-knapp");
 
 for (const knapp of knappar) {
@@ -338,17 +230,42 @@ for (const knapp of knappar) {
 }
 ```
 
-Den inre loopen tar bort `aktiv` från *alla* knappar, också från den som just klickades, och sedan läggs klassen till på den klickade. Det är enklare än att försöka lista ut vilken knapp som var aktiv innan. I callbacken går det lika bra att skriva `knapp` som `e.target` – båda pekar på den klickade knappen.
+Den inre loopen tar bort `aktiv` från *alla* knappar, också från den som just klickades, och sedan läggs klassen till på den klickade. Det är enklare än att försöka lista ut vilken knapp som var aktiv innan. Loopvariabeln i den inre loopen heter `k`, för att inte förväxlas med `knapp` i den yttre.
+
+Delegering fungerar lika bra. Lägg då knapparna i ett element, till exempel `<div id="färger">`, och lyssna på det:
+
+```javascript
+// En lyssnare räcker, oavsett hur många färger det blir.
+const färger = document.querySelector("#färger");
+const knappar = document.querySelectorAll(".färg-knapp");
+
+färger.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("färg-knapp")) {
+        return;
+    }
+
+    document.body.style.backgroundColor = e.target.value;
+
+    for (const knapp of knappar) {
+        knapp.classList.remove("aktiv");
+    }
+    e.target.classList.add("aktiv");
+});
+```
+
+Båda motiveringarna är rimliga. Det viktiga är att kommentaren säger varför.
 
 ## Övning – Ett quiz med flera frågor
 
-Planeringen: två variabler måste finnas utanför callbackarna – vilken fråga som visas (`nr`) och hur många rätt det är (`antalRätt`). Båda ska minnas sitt värde mellan klicken. Dessutom behövs något som säger om den aktuella frågan redan är besvarad, så att man inte kan få poäng två gånger. I lösningen nedan sköts det genom att knapparna stängs av.
+Planeringen: två variabler måste finnas utanför callbackarna – vilken fråga som visas (`nr`) och hur många rätt det är (`antalRätt`). Båda ska minnas sitt värde mellan klicken. Dessutom får det inte gå att få poäng två gånger för samma fråga. I lösningen nedan sköts det genom att knapparna stängs av.
 
 ```html
 <p id="fråga"></p>
-<button class="svar"></button>
-<button class="svar"></button>
-<button class="svar"></button>
+<div id="svar">
+    <button class="svar"></button>
+    <button class="svar"></button>
+    <button class="svar"></button>
+</div>
 <p id="svarsresultat"></p>
 <button id="nästa">Nästa fråga</button>
 ```
@@ -373,6 +290,7 @@ const frågor = [
 ];
 
 const frågeElement = document.querySelector("#fråga");
+const svarsruta = document.querySelector("#svar");
 const knappar = document.querySelectorAll(".svar");
 const svarsresultat = document.querySelector("#svarsresultat");
 const nästaKnapp = document.querySelector("#nästa");
@@ -394,30 +312,32 @@ function visaFråga(nr) {
     nästaKnapp.disabled = true;
 }
 
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const aktuell = frågor[nr];
+svarsruta.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("svar")) {
+        return;
+    }
 
-        if (e.target.textContent === aktuell.rätt) {
-            antalRätt++;
-            svarsresultat.textContent = "Rätt!";
-            e.target.classList.add("rätt");
-        } else {
-            svarsresultat.textContent = `Fel! Rätt svar är ${aktuell.rätt}.`;
-            e.target.classList.add("fel");
-        }
+    const aktuell = frågor[nr];
 
-        for (const k of knappar) {
-            k.disabled = true;
-        }
+    if (e.target.textContent === aktuell.rätt) {
+        antalRätt++;
+        svarsresultat.textContent = "Rätt!";
+        e.target.classList.add("rätt");
+    } else {
+        svarsresultat.textContent = `Fel! Rätt svar är ${aktuell.rätt}.`;
+        e.target.classList.add("fel");
+    }
 
-        if (nr === frågor.length - 1) {
-            svarsresultat.textContent += ` Du fick ${antalRätt} av ${frågor.length} rätt.`;
-        } else {
-            nästaKnapp.disabled = false;
-        }
-    });
-}
+    for (const knapp of knappar) {
+        knapp.disabled = true;
+    }
+
+    if (nr === frågor.length - 1) {
+        svarsresultat.textContent += ` Du fick ${antalRätt} av ${frågor.length} rätt.`;
+    } else {
+        nästaKnapp.disabled = false;
+    }
+});
 
 nästaKnapp.addEventListener("click", () => {
     nr++;
@@ -427,7 +347,7 @@ nästaKnapp.addEventListener("click", () => {
 visaFråga(nr);
 ```
 
-3. När den sista frågan är besvarad ska resultatet visas, och knappen *Nästa fråga* ska förbli avstängd – det finns ingen nästa fråga. Utan den kontrollen hade ett klick gett `frågor[3]`, som är `undefined`, och felet från *Stanna upp*-frågorna i avsnittet *Arrayer av objekt* i kapitel [-@sec-arrayer].
+3. När den sista frågan är besvarad ska resultatet visas, och knappen *Nästa fråga* ska förbli avstängd – det finns ingen nästa fråga. Utan den kontrollen hade ett klick gett `frågor[3]`, som är `undefined`, och `aktuell.text` hade gett ett `TypeError`.
 4. `antalRätt` ökas i callbacken när svaret är rätt, och visas när den sista frågan är besvarad.
 
-Lägg märke till att `visaFråga` också nollställer knapparna: slår på dem och tar bort klasserna. Varje fråga börjar alltså från samma läge. Nollställ först, så ligger inget gammalt läge kvar.
+`visaFråga` nollställer också knapparna: slår på dem och tar bort klasserna. Varje fråga börjar då från samma läge.

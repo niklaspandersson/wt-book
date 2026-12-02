@@ -9,7 +9,7 @@
   - övning 1.5, 4.4 och 11.3: felmeddelandenas exakta formulering i Firefox och Safari;
   - övning 6.7: vad *Visa sidkälla* visar för en sida som öppnats direkt från filsystemet;
   - övning 6.10 fråga 3: att `#facit { display: block; }` vinner över `hidden`;
-  - övning 17.7: att `#ruta.blå` behövs för att färgen ska synas, och hur `keydown` upprepas när en tangent hålls nere;
+  - kap. 17: att ett klick på `<strong>` i en knapp ger det inre elementet som `e.target` (övning 17.3, snutt C), och att ett klick på en avstängd knapp inte når en delegerad lyssnare på rutan runt den (*Bygg vidare på quizet*);
   - övning 15.1: utskriften för Skift och mellanslag, och att `e.shiftKey` är `true` redan i Skift-tangentens egen `keydown`;
   - övning 16.2: att `style.left` utan enhet ignoreras, och hur pricken beter sig med lyssnaren på sig själv.
   - kap. 18: lösningarna är bara spårade för hand, eftersom Node.js inte fanns i miljön när kapitlet skrevs. Kör dem, och kontrollera särskilt att den andra bollen i *Stanna upp* efter *Rörelse med `setInterval`* beter sig som lösningen säger, och felmeddelandet i övning 18.3 (snutt C).
@@ -28,13 +28,11 @@
 Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 13, 14, 15 och 16 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
 
 - **Scenarier.** Quizkvällen är inte ett genomgående exempel. Temat kan användas som vardagsexempel där det passar, vid sidan av andra scenarier som betyg, biljetter och moms, men varje kapitel eller övning som använder det ska förklara sammanhanget själv. Studenten ska inte behöva minnas quizet från ett tidigare kapitel. Det som återstår att rätta står under *Lösa hänvisningar till quizkvällen*.
-- **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller kap. 17 och objektkapitlet, och hänvisningarna till rubrikerna i kapitlens övningar och i lösningsfilen `losn17`. Kap. 13 och 14 är gjorda. Uppdatera samtidigt rubrikerna i ATT-GORA.md och INAKTUELLA-HANVISNINGAR.md som nämner de gamla namnen.
-- **Övningssidor.** Kap. 9 har nu en skelettsida, och varje avsnitt och övning visar sin HTML (se *Practice page* i CLAUDE.md). Avgör för kap. 17 (59 rader) om exemplen bygger en sammanhängande sida eller är fristående. Är de fristående, gör om dem på samma sätt.
-- **Mängden kod att skriva** ska öka gradvis genom Del I. En uppskattning från lösningarna (nya rader som studenten skriver): kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50. Räkna efter i varje kapitel som granskas, och se till att övningarna under *Egna sidor* använder sidan och inte bara konsolen.
-- **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6, 7 och 17. Kap. 10, 11, 13 och 14 är gjorda.
-- **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller kap. 17 och objektkapitlet. Gör det när kapitlet granskas. Kap. 14 är gjort.
+- **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller objektkapitlet, och hänvisningarna till rubriken i kapitlets övningar. Kap. 13, 14 och 17 är gjorda.
+- **Mängden kod att skriva** ska öka gradvis genom Del I. En uppskattning från lösningarna (nya rader som studenten skriver): kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50, kap. 17 ≈ 60 (varav hälften i *Ett quiz med flera frågor*). Räkna efter i varje kapitel som granskas, och se till att övningarna under *Egna sidor* använder sidan och inte bara konsolen.
+- **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6 och 7. Kap. 10, 11, 13, 14 och 17 är gjorda.
+- **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller objektkapitlet. Gör det när kapitlet granskas. Kap. 14 och 17 är gjorda.
 - **Felövningarna** (*Vad säger felet?*) ska bara visa fel som hör till kapitlets ämne (se *Find-the-error exercises* i CLAUDE.md). Kap. 1–12 är gjorda. Kvar, när kapitlen granskas:
-  - Kap. 17: snutt C, se kap. 17 nedan.
   - Objektkapitlet: snutt B (`pong`) är ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt.
 - **`console.log` i stället för ett ensamt uttryck.** Kod som studenten skriver i `<script>` ska skriva ut med `console.log`, inte förlita sig på att konsolen visar värdet av en rad som `lag;` eller `"Anna Berg".split(" ");`. Det fungerar bara när raden skrivs direkt i konsolen, och studenten får inget veta om var raden ska skrivas. Kap. 14 är gjort. Se över de andra kapitlen när de granskas; uttryck som bara ska läsas, som i spår- och tabellövningar, kan stå i löptexten i stället för i ett kodblock.
 - **Läs i följd.** Läs kap. 4 → 5 → 6 → 7, 9 → 10 → 11 → 12 och 14 → 15 → 16 → 17 i ett svep för att se om övergångar och ton håller ihop, nu också med minikapitlen emellan. Kap. 4 är kortast (≈ 1 700 ord) efter kortningen.
@@ -42,12 +40,6 @@ Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 1
 ## Lösa hänvisningar till quizkvällen
 
 Genomgång av Del I och dess lösningar. Quizet introduceras bara i kap. 2, men flera kapitel öppnar som om berättelsen pågick. Stryk en punkt när den är åtgärdad.
-
-**Tydliga fall:**
-
-- **Kap. 17, öppningen:** "Quizsidan har tre svarsknappar." Sidan har inte visats ännu, eftersom övningssidan kommer efter meningen. Rättas öppningen fungerar "Quizet från kapitlets början" i *Ett löst exempel: quizknapparna*.
-
-**Mindre fall:**
 
 - **Kap. 12, övningen *Slå upp själv*:** "Ett quiz med 128 deltagare ska åka buss" hänger ihop i sig, men verkar vara en rest. Vilken grupp som helst fungerar bättre.
 
@@ -70,11 +62,6 @@ Medan brödtexten kortas noteras här var ett kapitel kunde ändras eller byggas
 - **`do...while` och nästlade loopar** nämns inte längre alls. Studenterna möter dem i andras kod och på MDN.
 
 ### Kap. 17 Händelser och många element
-
-- **Följdändringarna efter flytten är gjorda**: event-objektet och tangenterna är borta ur brödtexten, öppningen motiverar loop och delegering, `e.currentTarget` har ett eget avsnitt, och *Live-sökning* är struken. Kvar att göra i granskningen:
-  - Övningarna om tangenter (*Ordna raderna*, *Tangentbordsrörelser*, *Svara med Enter*, delar av *Vad skrivs ut?* och snutt B i *Vad säger felet?*) handlar inte om kapitlets ämne. Stryk dem och ersätt dem med övningar om bubbling, delegering och `e.currentTarget`. Kap. 15 är slutgranskat och har redan motsvarigheterna: *Ordna raderna* finns där som *Escape tömmer stycket*, *Tangentbordsrörelser* motsvaras av *Rutan flyttar sig*, och `"enter"` med litet e finns i *Tangenten som inte svarar*. Den nya *Ordna raderna* bör handla om delegering. Då kan stycket `#tangent` tas bort från övningssidan.
-  - `e.currentTarget` har ingen övning.
-  - Snutt C i *Vad säger felet?* (`e` utan parameter) finns nu också i kap. 9. Byt till ett fel som hör till kapitlet, till exempel `e.target` som blir ett element inuti knappen.
 
 - **Överlapp med `kap-handelser-djupet.qmd`.** Bubbling och delegering förklaras nu i Del I. Kapitlet i Del II har samma innehåll och behöver bara propageringens faser, `preventDefault` och `removeEventListener` (se OUTLINE.md).
 
