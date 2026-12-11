@@ -220,6 +220,16 @@ kategorier.addEventListener("click", (e) => {
 
 Det kallas **delegering** (*event delegation*): listan tar hand om klicken åt elementen i den. `if`-satsen behövs, eftersom ett klick i listans kant eller mellan två kategorier har listan själv som `e.target`.
 
+Vilket villkor som passar beror på vad som finns i elementet som lyssnar. Listan innehåller bara `<li>`-element, så här räcker det att fråga vilken sorts element som klickades. Egenskapen `tagName` ger elementets namn, med stora bokstäver:
+
+```javascript
+if (e.target.tagName === "LI") {
+```
+
+Har varje rad också en knapp, eller ska bara några av raderna reagera, behövs ett mer specifikt villkor, till exempel en klass. Klassen fungerar i båda fallen.
+
+Det är oftast bättre att inte bygga villkor på texten som användaren ser, som `e.target.textContent === "Sport"`. Texten är skriven för läsaren och ändras lätt, med en ny formulering eller en översättning, och då slutar villkoret att fungera utan något felmeddelande. I kapitel [-@sec-dom-traversering] lär du dig att lägga egna uppgifter i HTML-koden, som koden kan läsa men som inte syns på sidan.
+
 Jämfört med lyssnare i en loop behövs ingen loop och bara en lyssnare, oavsett om listan har fem kategorier eller femtio.
 
 ::: {.callout-note appearance="simple"}
@@ -233,7 +243,7 @@ Jämfört med lyssnare i en loop behövs ingen loop och bara en lyssnare, oavset
 
 ## Quizknapparna
 
-Quizfrågan från kapitlets början ska nu hämtas ur en array av objekt (kapitel [-@sec-arrayer]). Sidan fyller knapparna med frågans alternativ och svarar rätt eller fel när någon klickar.
+Quizfrågan från kapitlets början kan hämtas ur en array av objekt (kapitel [-@sec-arrayer]). Sidan fyller knapparna med frågans alternativ och svarar rätt eller fel när någon klickar.
 
 ```html
 <section id="quiz">
@@ -306,6 +316,8 @@ svarsruta.addEventListener("click", (e) => {
 ```
 
 Loopen som fyller knapparna använder indexet `i` både för knappen och för alternativet, eftersom de hör ihop i samma ordning. Lyssnaren sitter på rutan runt knapparna, och early return (kapitel [-@sec-villkor]) avbryter callbacken direkt om klicket inte träffade en knapp. Byt `frågor[0]` mot `frågor[1]`, så visar samma sida nästa fråga.
+
+Villkoret jämför knappens text med det rätta svaret, trots varningen i avsnittet *Delegering*. Här fungerar det, eftersom knapparnas text inte står i HTML-koden. Den kommer från samma objekt som svaret, så alternativen och det rätta svaret står bredvid varandra i koden.
 
 ::: {.callout-note appearance="simple"}
 ## Stanna upp
@@ -411,7 +423,7 @@ Gör en tabell med kolumnerna *Klick på*, *Lyssnare som körs, i ordning* och *
 2. på *Andra*;
 3. på stycket med id `spårtext`.
 
-Vilket värde har `e.target.id` i lyssnare C när du klickar på *Andra*? Varför? (Elementet saknar `id`.)
+Vilket värde har `e.target.id` i lyssnare C när du klickar på *Andra*? Varför?
 :::
 
 ::: {.callout-note}
@@ -468,6 +480,8 @@ for (const dryck of drycker) {
 
 ::: {.callout-note}
 ## Övning – Förklara koden
+
+Koden använder listan med lag från avsnittet *`querySelectorAll`*. Har du inte lagt in den på sidan, gör det först.
 
 ```javascript
 const lagLista = document.querySelector("#lag-lista");
