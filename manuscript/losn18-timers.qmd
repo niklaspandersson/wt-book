@@ -10,13 +10,13 @@ Lösningar till övningarna i kapitel [-@sec-timers].
 
 **`setTimeout`**
 
-1. Först `C`, direkt. Sedan `B` efter en halv sekund och `A` efter en sekund. Båda timers startas nästan samtidigt, så det är tiden som avgör ordningen, inte vilken rad som står först. Allt är utskrivet efter en sekund.
+1. Först `stanna upp: C`, direkt. Sedan `stanna upp: B` efter en halv sekund och `stanna upp: A` efter en sekund. Båda timers startas nästan samtidigt, så det är tiden som avgör ordningen, inte vilken rad som står först. Allt är utskrivet efter en sekund.
 2. Ungefär en sekund. Den första timern startades vid första klicket och gömmer notisen tre sekunder senare, en sekund efter det andra klicket. Den andra timern gömmer en notis som redan är gömd.
 
 **`clearInterval`**
 
-1. `5`, `4`, `3`, `2` och `1`, ett tal i sekunden, och `Klart!` direkt efter ettan. Callbacken körs fem gånger.
-2. Först `3`, `2`, `1` och `Klart!` som vanligt. Men intervallet fortsätter: nästa sekund skrivs `0` ut, sedan `-1`, `-2` och så vidare, så länge sidan är öppen. `Klart!` skrivs bara ut en gång, eftersom `kvar` bara pekar på 0 en gång.
+1. `kvar: 5`, `kvar: 4`, `kvar: 3`, `kvar: 2` och `kvar: 1`, ett tal i sekunden, och `kvar: Klart!` direkt efter ettan. Callbacken körs fem gånger.
+2. Först `kvar: 3`, `kvar: 2`, `kvar: 1` och `kvar: Klart!` som vanligt. Men intervallet fortsätter: nästa sekund skrivs `kvar: 0` ut, sedan `kvar: -1`, `kvar: -2` och så vidare, så länge sidan är öppen. `kvar: Klart!` skrivs bara ut en gång, eftersom `kvar` bara pekar på 0 en gång.
 
 **Rörelse med `setInterval`**
 
@@ -29,11 +29,11 @@ Lösningar till övningarna i kapitel [-@sec-timers].
 
 ## Övning – I vilken ordning?
 
-- **A:** `1` och `3` direkt, och `2` efter en sekund.
-- **B:** `ett` efter en sekund, `två` efter två sekunder och `tre` efter tre sekunder. Alla tre timers startas samtidigt, så tiderna räknas från samma ögonblick.
-- **C:** `Efter setTimeout: 0` direkt, och `I timern: 1` efter en sekund.
+- **A:** `A: 1` och `A: 3` direkt, och `A: 2` efter en sekund.
+- **B:** `B: ett` efter en sekund, `B: två` efter två sekunder och `B: tre` efter tre sekunder. Alla tre timers startas samtidigt, så tiderna räknas från samma ögonblick.
+- **C:** `C: efter setTimeout 0` direkt, och `C: i timern 1` efter en sekund.
 
-I C står raden `träffar++` före utskriften i koden, men den körs inte förrän timern har gått. När `Efter setTimeout` skrivs ut har webbläsaren bara fått funktionen, inte kört den, och `träffar` pekar fortfarande på 0.
+I C står raden `träffar++` före utskriften i koden, men den körs inte förrän timern har gått. När `C: efter setTimeout` skrivs ut har webbläsaren bara fått funktionen, inte kört den, och `träffar` pekar fortfarande på 0.
 
 ## Övning – Spåra intervallet
 

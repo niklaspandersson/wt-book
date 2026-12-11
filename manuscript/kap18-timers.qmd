@@ -12,7 +12,7 @@ I stället tar man hjälp av webbläsaren. En **timer** ber webbläsaren att kö
 
 ## En sida att öva på
 
-Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i en ny mapp, `kap18`:
+Övningssidan börjar nästan tom. Spara den här koden som `index.html` i en ny mapp, `kap18`:
 
 ```html
 <!DOCTYPE html>
@@ -26,45 +26,10 @@ Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i e
             max-width: 40rem;
             margin: 2rem auto;
         }
-        #bana {
-            position: relative;
-            width: 340px;
-            height: 40px;
-            border: 1px solid #ccc;
-        }
-        #boll {
-            position: absolute;
-            left: 0px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: tomato;
-        }
-        #nedräkning {
-            font-size: 2rem;
-        }
     </style>
 </head>
 <body>
     <h1>Timers</h1>
-
-    <h2>Notis</h2>
-    <button id="spara">Spara</button>
-    <p id="notis" hidden>Sparat!</p>
-
-    <h2>Tid på sidan</h2>
-    <p id="tid-på-sidan">0 s</p>
-
-    <h2>Bollen</h2>
-    <div id="bana">
-        <div id="boll"></div>
-    </div>
-    <button id="rulla">Rulla</button>
-
-    <h2>Nedräkning</h2>
-    <p id="nedräkning">10</p>
-    <button id="starta">Starta</button>
-    <button id="stoppa">Stoppa</button>
 
     <script>
         console.log("Skriptet körs!");
@@ -76,9 +41,9 @@ Gör en ny övningssida för kapitlet. Spara den här koden som `index.html` i e
 ::: {.callout-note}
 ## Så provar du koden i det här kapitlet
 
-- Skriv exemplen efter varandra i `<script>`-elementet, så har du kvar allt du har provat.
-- Alla element som exemplen använder finns redan på övningssidan. Behöver en övning fler element visar den dem. Lägg in dem ovanför `<script>`-elementet.
-- Ha konsolen öppen. De första exemplen skriver ut med `console.log`, och det tar några sekunder innan allt har skrivits ut. Ladda om sidan när du vill se ett exempel från början.
+- Varje avsnitt och övning visar den HTML som dess kod behöver. Lägg in den i `<body>`, ovanför `<script>`-elementet, och CSS-koden i `<style>`-elementet.
+- Skriv koden efter varandra i `<script>`-elementet, så har du kvar allt du har provat.
+- Ha konsolen öppen. Flera exempel skriver ut med `console.log`, och det tar några sekunder innan allt har skrivits ut. Ladda om sidan när du vill se ett exempel från början. Då körs också de tidigare exemplen igen, så det som skrivs ut börjar ofta med en etikett som visar var det kommer från.
 - Om en ny snutt ger ett felmeddelande när sidan laddas kan resten av skriptet sluta fungera. Rätta felet innan du går vidare.
 :::
 
@@ -121,9 +86,15 @@ Två sekunder senare
 | 0 ms | `"Efter"` skrivs ut, och skriptet är slut |
 | 2000 ms | Webbläsaren anropar funktionen, och `"Två sekunder senare"` skrivs ut |
 
-Funktionen körs inte där den står i koden, utan när webbläsaren anropar den.
-
 Med `setTimeout` kan en bekräftelse försvinna av sig själv. Den här koden visar notisen när någon klickar på *Spara*, och döljer den tre sekunder senare:
+
+```html
+<section id="notisen">
+    <h2>Notis</h2>
+    <button id="spara">Spara</button>
+    <p id="notis" hidden>Sparat!</p>
+</section>
+```
 
 ```javascript
 const sparaKnapp = document.querySelector("#spara");
@@ -139,7 +110,7 @@ sparaKnapp.addEventListener("click", () => {
 });
 ```
 
-`göm` skickas utan parenteser, som en callback till `addEventListener`. Med `göm()` hade funktionen körts direkt, och notisen hade aldrig syntes.
+`göm` skickas utan parenteser, som en callback till `addEventListener`. Med `göm()` hade funktionen körts direkt, och notisen hade aldrig synts.
 
 ::: {.callout-note appearance="simple"}
 ## Stanna upp
@@ -148,12 +119,12 @@ sparaKnapp.addEventListener("click", () => {
 
     ```javascript
     setTimeout(() => {
-        console.log("A");
+        console.log("stanna upp: A");
     }, 1000);
     setTimeout(() => {
-        console.log("B");
+        console.log("stanna upp: B");
     }, 500);
-    console.log("C");
+    console.log("stanna upp: C");
     ```
 
 2. Klicka på *Spara*, vänta två sekunder och klicka igen. Hur länge syns notisen efter det andra klicket? Förutsäg först och prova sedan.
@@ -207,6 +178,13 @@ setInterval(funktion, millisekunder);
 
 Den här koden räknar hur länge sidan har varit öppen:
 
+```html
+<section id="tiden">
+    <h2>Tid på sidan</h2>
+    <p id="tid-på-sidan">0 s</p>
+</section>
+```
+
 ```javascript
 const tidPåSidan = document.querySelector("#tid-på-sidan");
 let sekunderPåSidan = 0;
@@ -240,17 +218,17 @@ Också `setInterval` returnerar ett id, och `clearInterval` stoppar intervallet.
 let kvar = 3;
 
 const nedId = setInterval(() => {
-    console.log(kvar);
+    console.log(`kvar: ${kvar}`);
     kvar--;
 
     if (kvar === 0) {
         clearInterval(nedId);
-        console.log("Klart!");
+        console.log("kvar: Klart!");
     }
 }, 1000);
 ```
 
-Konsolen visar `3`, `2` och `1` med en sekunds mellanrum, och `Klart!` direkt efter ettan. Callbacken använder `nedId`, som får sitt värde på samma rad som intervallet startas. Det fungerar, eftersom callbacken körs först en sekund senare, och då pekar `nedId` redan på id:t.
+Konsolen visar `kvar: 3`, `kvar: 2` och `kvar: 1` med en sekunds mellanrum, och `kvar: Klart!` direkt efter ettan. Callbacken använder `nedId`, som får sitt värde på samma rad som intervallet startas. Det fungerar, eftersom callbacken körs först en sekund senare, och då pekar `nedId` redan på id:t.
 
 `if`-satsen fyller samma uppgift som villkoret i en `while`-loop: utan den tar upprepningen aldrig slut.
 
@@ -265,7 +243,34 @@ Konsolen visar `3`, `2` och `1` med en sekunds mellanrum, och `Klart!` direkt ef
 
 ## Rörelse med `setInterval`
 
-Med ett kort intervall kan ett element röra sig. Varje körning flyttar bollen på övningssidan några pixlar, och ögat uppfattar de små hoppen som en rörelse:
+Med ett kort intervall kan ett element röra sig. Varje körning flyttar bollen några pixlar, och ögat uppfattar de små hoppen som en rörelse:
+
+```html
+<section id="bollen">
+    <h2>Bollen</h2>
+    <div id="bana">
+        <div id="boll"></div>
+    </div>
+    <button id="rulla">Rulla</button>
+</section>
+```
+
+```css
+#bana {
+    position: relative;
+    width: 340px;
+    height: 40px;
+    border: 1px solid #ccc;
+}
+#boll {
+    position: absolute;
+    left: 0px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: tomato;
+}
+```
 
 ```javascript
 const boll = document.querySelector("#boll");
@@ -304,7 +309,22 @@ Rörelsen kan se lite ryckig ut, eftersom intervallet inte vet när skärmen rit
 
 ## Nedräkningen
 
-Nu kan nedräkningen från kapitlets början visa ett tal i sekunden. *Starta* räknar ned från 10 och *Stoppa* avbryter. Elementen finns på övningssidan.
+Nu kan nedräkningen från kapitlets början visa ett tal i sekunden. *Starta* räknar ned från 10 och *Stoppa* avbryter.
+
+```html
+<section id="nedräkningen">
+    <h2>Nedräkning</h2>
+    <p id="nedräkning">10</p>
+    <button id="starta">Starta</button>
+    <button id="stoppa">Stoppa</button>
+</section>
+```
+
+```css
+#nedräkning {
+    font-size: 2rem;
+}
+```
 
 ```javascript
 // 1. Hämta elementen
@@ -389,27 +409,27 @@ De första övningarna går ut på att läsa kod och förutsäga vad den gör. G
 ::: {.callout-note}
 ## Övning – I vilken ordning?
 
-Skriv för varje snutt vad som skrivs ut, i vilken ordning och ungefär hur många sekunder efter att sidan laddats.
+Skriv för varje snutt vad som skrivs ut, i vilken ordning och ungefär hur många sekunder efter att sidan laddats. Varje utskrift börjar med snuttens bokstav, så att du kan skilja dem åt när du provar alla tre.
 
 ```javascript
 // A
-console.log("1");
+console.log("A: 1");
 setTimeout(() => {
-    console.log("2");
+    console.log("A: 2");
 }, 1000);
-console.log("3");
+console.log("A: 3");
 ```
 
 ```javascript
 // B
 setTimeout(() => {
-    console.log("tre");
+    console.log("B: tre");
 }, 3000);
 setTimeout(() => {
-    console.log("ett");
+    console.log("B: ett");
 }, 1000);
 setTimeout(() => {
-    console.log("två");
+    console.log("B: två");
 }, 2000);
 ```
 
@@ -418,12 +438,12 @@ setTimeout(() => {
 let träffar = 0;
 setTimeout(() => {
     träffar++;
-    console.log(`I timern: ${träffar}`);
+    console.log(`C: i timern ${träffar}`);
 }, 1000);
-console.log(`Efter setTimeout: ${träffar}`);
+console.log(`C: efter setTimeout ${träffar}`);
 ```
 
-I C står raden som ökar `träffar` före raden som skriver ut `Efter setTimeout`. Varför skrivs ändå `0` ut?
+I C står raden som ökar `träffar` före raden som skriver ut `C: efter setTimeout`. Varför skrivs ändå `0` ut?
 :::
 
 ::: {.callout-note}
@@ -552,7 +572,10 @@ skickaKnapp.addEventListener("click", () => {
 Vill du prova koden, lägg in knappen ovanför `<script>`-elementet:
 
 ```html
-<button id="skicka">Skicka</button>
+<section id="förklara">
+    <h2>Skicka</h2>
+    <button id="skicka">Skicka</button>
+</section>
 ```
 :::
 
@@ -562,8 +585,11 @@ Vill du prova koden, lägg in knappen ovanför `<script>`-elementet:
 En lampa ska blinka, tänd en halv sekund och släckt en halv sekund, tills någon klickar på *Släck*. Då ska den sluta blinka och vara släckt. Lägg in elementen ovanför `<script>`-elementet och CSS-koden i `<style>`-elementet:
 
 ```html
-<div id="lampa"></div>
-<button id="släck">Släck</button>
+<section id="lampan">
+    <h2>Lampa</h2>
+    <div id="lampa"></div>
+    <button id="släck">Släck</button>
+</section>
 ```
 
 ```css
