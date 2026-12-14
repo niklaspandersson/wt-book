@@ -53,6 +53,11 @@ Exemplen i kapitlet ändrar en webbsida, så du behöver en sida att prova dem p
             color: darkgreen;
             font-weight: bold;
         }
+        #stapel {
+            height: 1rem;
+            width: 0;
+            background-color: gold;
+        }
     </style>
 </head>
 <body>
@@ -61,6 +66,7 @@ Exemplen i kapitlet ändrar en webbsida, så du behöver en sida att prova dem p
     <p id="poäng">Poäng: 0</p>
     <p id="resultat">Resultat visas här.</p>
     <p id="ledtråd">Ledtråd: tänk på huvudstäder i Norden.</p>
+    <div id="stapel"></div>
 
     <script>
         console.log("Skriptet körs!");
@@ -69,7 +75,7 @@ Exemplen i kapitlet ändrar en webbsida, så du behöver en sida att prova dem p
 </html>
 ```
 
-Står det `Skriptet körs!` i konsolen när du öppnar sidan är allt på plats. Exemplen i resten av kapitlet skriver du i `<script>`-elementet. Sidan är också utgångspunkt för flera av övningarna.
+Står det `Skriptet körs!` i konsolen när du öppnar sidan är allt på plats. Exemplen i resten av kapitlet skriver du efter varandra i `<script>`-elementet, så har du kvar allt du har provat. Rader som ger ett felmeddelande med flit provar du i konsolen, eftersom felet annars stoppar resten av skriptet. Sidan är också utgångspunkt för flera av övningarna.
 
 ---
 
@@ -123,11 +129,9 @@ Vad returnerar `document.querySelector("#tips")`? Och `document.querySelector(".
 
 ## Ändra text med `textContent`
 
-Varje element har egenskapen `textContent`: texten som elementet innehåller. Du kan både *läsa* och *skriva* den:
+Varje element har egenskapen `textContent`: texten som elementet innehåller. Du kan både *läsa* och *skriva* den. Här används `rubrik` från förra avsnittet:
 
 ```javascript
-const rubrik = document.querySelector("h1");
-
 // Läsa
 console.log(rubrik.textContent);   // "Quizkväll"
 
@@ -166,12 +170,12 @@ Sidan och dina variabler är två olika saker. Ska sidan visa ett nytt värde m�
 ::: {.callout-important}
 ## Vad händer om elementet inte finns?
 
-Försöker du använda `null` som om det vore ett element – till exempel ändra `.textContent` – får du ett felmeddelande:
+Försöker du använda `null` som om det vore ett element – till exempel ändra `.textContent` – får du ett felmeddelande. Prova i konsolen:
 
 ```javascript
-const element = document.querySelector(".finns-inte");
-console.log(element);            // null
-element.textContent = "Hej!";   // TypeError: Cannot set properties of null
+const saknas = document.querySelector(".finns-inte");
+console.log(saknas);            // null
+saknas.textContent = "Hej!";   // TypeError: Cannot set properties of null
 ```
 
 Det är ett av de vanligaste felen i webbutveckling. Ser du *"Cannot read properties of null"* eller *"Cannot set properties of null"*, kontrollera att selektorn stämmer och att elementet finns i HTML-koden.
@@ -184,13 +188,13 @@ Det är ett av de vanligaste felen i webbutveckling. Ser du *"Cannot read proper
 
     ```javascript
     const spelare = { namn: "Omar", mål: 2 };
-    const målElement = document.querySelector("#mål");
+    const målElement = document.querySelector("#resultat");
 
     målElement.textContent = `Mål: ${spelare.mål}`;
     spelare.mål += 1;
     ```
 
-2. En sida har elementet `<p class="hälsning">Hej!</p>`. Vad händer om du kör `document.querySelector("#hälsning").textContent = "Välkommen!";`?
+2. En sida har elementet `<p class="hälsning">Hej!</p>`. Vad händer om du kör `document.querySelector("#hälsning").textContent = "Välkommen!";`? Prova i konsolen.
 :::
 
 ::: {.callout-note}
@@ -251,7 +255,6 @@ En sida kommunicerar också med färg, storlek och form. När ett lag leder vill
 Varje element har en egenskap `style`, som du kan använda för att ändra enskilda CSS-egenskaper:
 
 ```javascript
-const rubrik = document.querySelector("h1");
 rubrik.style.color = "darkblue";
 rubrik.style.fontSize = "2.5rem";
 rubrik.style.textAlign = "center";
@@ -289,13 +292,13 @@ I CSS samlar du ofta flera stilar i en **klass**:
 }
 ```
 
-Med JavaScript lägger du till och tar bort sådana klasser via elementets egenskap **`classList`**. `classList` är i sin tur ett objekt, med egna metoder för att hantera klasser. Ett anrop som `rubrik.classList.add("ledare")` läser du från vänster till höger: i elementet `rubrik`, ta objektet `classList`, och anropa dess metod `add` med argumentet `"ledare"`.
+Lägg in klasserna i `<style>`-elementet på övningssidan. Med JavaScript lägger du till och tar bort sådana klasser via elementets egenskap **`classList`**. `classList` är i sin tur ett objekt, med egna metoder för att hantera klasser. Ett anrop som `rubrik.classList.add("ledare")` läser du från vänster till höger: i elementet `rubrik`, ta objektet `classList`, och anropa dess metod `add` med argumentet `"ledare"`.
 
 #### `classList.add()` – lägga till en klass
 
 ```javascript
-const ledandeLag = document.querySelector("#lag-röda");
-ledandeLag.classList.add("ledare");
+const lagnamn = document.querySelector("#lagnamn");
+lagnamn.classList.add("ledare");
 ```
 
 En enda rad aktiverar alla stilregler i klassen `.ledare` – fem CSS-egenskaper på en gång.
@@ -303,15 +306,15 @@ En enda rad aktiverar alla stilregler i klassen `.ledare` – fem CSS-egenskaper
 #### `classList.remove()` – ta bort en klass
 
 ```javascript
-ledandeLag.classList.remove("ledare");
+lagnamn.classList.remove("ledare");
 ```
 
-När ett element byter tillstånd behöver du ta bort den gamla klassen. Lägger du bara till den nya finns båda kvar, och stilarna blandas ihop:
+När ett element byter tillstånd behöver du ta bort den gamla klassen. Lägger du bara till den nya finns båda kvar, och stilarna blandas ihop. Här får ledtråden klassen `besvarad`, och klassen `aktiv` tas bort om den finns:
 
 ```javascript
-const fråga = document.querySelector("#fråga-3");
-fråga.classList.remove("aktiv");
-fråga.classList.add("besvarad");
+const ledtråd = document.querySelector("#ledtråd");
+ledtråd.classList.remove("aktiv");
+ledtråd.classList.add("besvarad");
 ```
 
 #### `classList.toggle()` – slå av och på
@@ -319,8 +322,7 @@ fråga.classList.add("besvarad");
 `toggle` lägger till klassen om den saknas och tar bort den om den redan finns, som en strömbrytare:
 
 ```javascript
-const kort = document.querySelector(".kort");
-kort.classList.toggle("markerad");   // av blir på, på blir av
+lagnamn.classList.toggle("ledare");   // av blir på, på blir av
 ```
 
 Med ett andra argument, ett booleskt värde, bestämmer du riktningen: `true` lägger till klassen och `false` tar bort den.
@@ -336,7 +338,7 @@ document.body.classList.toggle("dark", mörktLäge);
 
 Båda ändrar utseendet, men de passar i olika situationer. **Använd `classList`** när du växlar mellan tillstånd som kan bestämmas i förväg, som ledare/inte ledare, aktiv/besvarad eller ljust/mörkt. Då ligger utseendet i CSS och JavaScript bestämmer bara *när* det ska gälla. Det är det vanliga fallet, så föredra `classList`.
 
-**Använd `.style`** när värdet räknas ut i koden och inte går att förbereda i CSS:
+**Använd `.style`** när värdet räknas ut i koden och inte går att förbereda i CSS, som bredden på stapeln längst ned på övningssidan:
 
 ```javascript
 const stapel = document.querySelector("#stapel");
@@ -362,7 +364,6 @@ En ledtråd som bara syns om man behöver hjälp, ett felmeddelande som bara dyk
 Det enklaste sättet att dölja ett element är egenskapen `hidden`:
 
 ```javascript
-const ledtråd = document.querySelector("#ledtråd");
 ledtråd.hidden = true;    // elementet försvinner från sidan
 ledtråd.hidden = false;   // elementet syns igen
 ```
@@ -386,8 +387,8 @@ Ett alternativ är en CSS-klass:
 ```
 
 ```javascript
-element.classList.add("dold");      // dölj
-element.classList.remove("dold");   // visa
+ledtråd.classList.add("dold");      // dölj
+ledtråd.classList.remove("dold");   // visa
 ```
 
 Fördelen är att du bestämmer i CSS hur elementet döljs. `display: none` tar bort det helt, `visibility: hidden` låter det ta plats men inte synas, och `opacity: 0` gör det osynligt men fortfarande klickbart.
@@ -407,23 +408,23 @@ Se upp med en fallgrop: `hidden` fungerar genom att webbläsaren ger elementet `
 Laget *Röda stjärnor* har fått 4, 5 och 3 poäng i kvällens tre rundor. Poängtavlan på övningssidan ska visa lagets namn och totala poäng och ett grönt meddelande om att quizet är slut. Ledtråden behövs inte längre och ska försvinna.
 
 ```javascript
-const lag = { namn: "Röda stjärnor", runda1: 4, runda2: 5, runda3: 3 };
+const röda = { namn: "Röda stjärnor", runda1: 4, runda2: 5, runda3: 3 };
 
 // Hämta elementen
-const lagnamn = document.querySelector("#lagnamn");
-const poäng = document.querySelector("#poäng");
-const resultat = document.querySelector("#resultat");
-const ledtråd = document.querySelector("#ledtråd");
+const lagElement = document.querySelector("#lagnamn");
+const poängElement = document.querySelector("#poäng");
+const resultatElement = document.querySelector("#resultat");
+const ledtrådElement = document.querySelector("#ledtråd");
 
 // Bearbeta: räkna ihop poängen
-const summa = lag.runda1 + lag.runda2 + lag.runda3;
+const summa = röda.runda1 + röda.runda2 + röda.runda3;
 
 // Visa resultatet
-lagnamn.textContent = `Lag: ${lag.namn}`;
-poäng.textContent = `Poäng: ${summa}`;
-resultat.textContent = "Quizet är slut!";
-resultat.classList.add("rätt");
-ledtråd.hidden = true;
+lagElement.textContent = `Lag: ${röda.namn}`;
+poängElement.textContent = `Poäng: ${summa}`;
+resultatElement.textContent = "Quizet är slut!";
+resultatElement.classList.add("rätt");
+ledtrådElement.hidden = true;
 ```
 
 Det här är programmet som beskrevs i kapitlets början, med en skillnad: summan skrivs till ett element på sidan i stället för till konsolen.
@@ -483,10 +484,10 @@ Sidan har den här HTML-koden:
 Och det här skriptet körs:
 
 ```javascript
-const lag = { namn: "Gula gänget", poäng: 4 };
-document.querySelector("#lagnamn").textContent = lag.namn;
-document.querySelector("#poäng").textContent = `Poäng: ${lag.poäng}`;
-lag.poäng += 6;
+const gula = { namn: "Gula gänget", poäng: 4 };
+document.querySelector("#lagnamn").textContent = gula.namn;
+document.querySelector("#poäng").textContent = `Poäng: ${gula.poäng}`;
+gula.poäng += 6;
 document.querySelector("h1").innerHTML = "Quizkväll – <em>final</em>";
 document.querySelector("p").textContent = "<strong>Ledning!</strong>";
 ```
@@ -509,7 +510,7 @@ Utgå från den här HTML-koden:
 <p id="ledtråd">Tänk på åtta.</p>
 ```
 
-Vilket element returnerar `querySelector` för var och en av selektorerna nedan – eller returnerar den `null`?
+Vilket element returnerar `querySelector` för var och en av selektorerna nedan – eller returnerar den `null`? Övningen görs genom att läsa. Övningssidan har andra element, så där blir svaren inte desamma.
 
 ```javascript
 document.querySelector("p");
@@ -556,7 +557,7 @@ Kontrollera sedan dina svar: lägg in elementet på övningssidan, kör raderna 
 ::: {.callout-note}
 ## Övning – Vad säger felet?
 
-**Del A.** Följande HTML och JavaScript fungerar inte – inget händer på sidan. Undersök koden och hitta felet. (Kör inte koden direkt – resonera först.)
+**Del A.** Följande HTML och JavaScript fungerar inte – inget händer på sidan. Undersök koden och hitta felet. (Kör inte koden direkt – resonera först.) Lägg sedan in stycket ovanför `<script>`-elementet och koden sist i skriptet. Felet stoppar skriptet, så rätta det innan du går vidare.
 
 ```html
 <p id="meddelande">Originaltext</p>
@@ -598,10 +599,10 @@ Inget felmeddelande kommer, men stycket blir inte gult. Varför inte? Ledtråd: 
 Läs koden nedan.
 
 ```javascript
-const rubrik = document.querySelector("h1");
-const poäng = document.querySelector("#poäng");
-rubrik.textContent = "Quizet är slut!";
-poäng.classList.add("vinnare");
+const titel = document.querySelector("h1");
+const poängRad = document.querySelector("#poäng");
+titel.textContent = "Quizet är slut!";
+poängRad.classList.add("vinnare");
 document.querySelector("#nästa-fråga").hidden = true;
 ```
 
@@ -614,19 +615,19 @@ I sidans CSS-kod finns klassen `.vinnare`, som gör texten stor och grön. Beskr
 En sida har en ledtråd och ett facit:
 
 ```html
-<p id="ledtråd">Den är uppkallad efter en romersk gud.</p>
+<p id="tips">Den är uppkallad efter en romersk gud.</p>
 <p id="facit">Jupiter</p>
 ```
 
-I CSS-koden finns klassen `.markerad`, som ger gul bakgrund. Välj ut och ordna raderna nedan så att facit döljs och ledtråden får klassen `markerad`. Två av raderna ska inte användas.
+I CSS-koden finns klassen `.markerad`, som ger gul bakgrund. Välj ut och ordna raderna nedan så att facit döljs och tipset får klassen `markerad`. Två av raderna ska inte användas. Vill du prova, lägg in elementen ovanför `<script>`-elementet och en regel för `.markerad` i `<style>`-elementet.
 
 ```javascript
-ledtråd.classList.add("markerad");
+tips.classList.add("markerad");
 const facit = document.querySelector("#facit");
 facit.hidden = true;
-const ledtråd = document.querySelector("ledtråd");
-const ledtråd = document.querySelector("#ledtråd");
-ledtråd.classList.add(".markerad");
+const tips = document.querySelector("tips");
+const tips = document.querySelector("#tips");
+tips.classList.add(".markerad");
 ```
 
 1. Vilka två rader använde du inte, och vad är fel med dem? Vad händer om du använder dem i stället – får du ett felmeddelande, eller händer det bara ingenting?
@@ -649,7 +650,7 @@ Utgå från övningssidan i avsnittet *En sida att öva på*. Skriv en rad i `<s
 ::: {.callout-note}
 ## Övning – Bygg vidare på poängtavlan
 
-Skriv in exemplet från avsnittet *Ändra text med `textContent`* i `<script>`-elementet på övningssidan, så att sidan visar lagets namn och poäng. Ändra det sedan steg för steg:
+Utgå från exemplet i avsnittet *Ändra text med `textContent`*, som redan finns i ditt skript. Ändra det steg för steg:
 
 1. Lägg till egenskapen `runda` i objektet och ett nytt `<p>`-element i HTML-koden, så att sidan också visar till exempel `Runda: 2`.
 2. Laget svarar rätt på en fråga och får 3 poäng till. Ändra objektet och se till att sidan visar den nya poängen.
@@ -660,15 +661,21 @@ Skriv in exemplet från avsnittet *Ändra text med `textContent`* i `<script>`-e
 ::: {.callout-note}
 ## Övning – `.style` vs `classList`
 
+Lägg in ett stycke på övningssidan, ovanför `<script>`-elementet:
+
+```html
+<p id="info">Nästa runda börjar om fem minuter.</p>
+```
+
 Betrakta följande JavaScript:
 
 ```javascript
-const element = document.querySelector("#info");
-element.style.color = "white";
-element.style.backgroundColor = "#333";
-element.style.padding = "1rem";
-element.style.borderRadius = "8px";
-element.style.fontWeight = "bold";
+const info = document.querySelector("#info");
+info.style.color = "white";
+info.style.backgroundColor = "#333";
+info.style.padding = "1rem";
+info.style.borderRadius = "8px";
+info.style.fontWeight = "bold";
 ```
 
 1. Skriv om koden så att den använder en CSS-klass istället för `.style`. Definiera klassen i en `<style>`-tagg eller en CSS-fil.
@@ -678,7 +685,12 @@ element.style.fontWeight = "bold";
 
 ### Egna sidor
 
-I resten av övningarna gör du en egen sida för varje övning, med den HTML och CSS som behövs.
+I resten av övningarna gör du en egen sida för varje övning och bestämmer själv elementen och deras id. Arbeta i den här ordningen:
+
+1. Gör sidan med ett tomt `<script>`-element sist i `<body>`, och ett `<style>`-element i `<head>` om sidan behöver CSS.
+2. Skriv elementen och kontrollera att sidan ser rätt ut innan du skriver någon JavaScript.
+3. Hämta elementen och skriv ut dem med `console.log`. Står det `null` stämmer selektorn inte med id:t.
+4. Skriv resten av koden ett steg i taget, och prova efter varje steg.
 
 ::: {.callout-note}
 ## Övning – Facit som döljs

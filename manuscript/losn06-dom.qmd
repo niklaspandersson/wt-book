@@ -30,7 +30,7 @@ När skriptet har körts visar sidan:
 - **Första stycket:** `<strong>Ledning!</strong>` – med taggarna synliga som vanlig text.
 - **Andra stycket:** Poäng: 4
 
-1. Sidan visar 4 poäng. Raden som skriver poängen på sidan körs när `lag.poäng` är `4`, och den färdiga texten `"Poäng: 4"` hamnar på sidan. Att objektet sedan får 10 poäng påverkar inte sidan. Sidan och variablerna är två olika saker, och sidan ändras bara när du skriver dit något nytt.
+1. Sidan visar 4 poäng. Raden som skriver poängen på sidan körs när `gula.poäng` är `4`, och den färdiga texten `"Poäng: 4"` hamnar på sidan. Att objektet sedan får 10 poäng påverkar inte sidan. Sidan och variablerna är två olika saker, och sidan ändras bara när du skriver dit något nytt.
 2. Den sista raden ändrar det *första* `<p>`-elementet på sidan, alltså stycket med id `lagnamn`, som nyss fick texten *Gula gänget*. Texten skrivs över, och eftersom raden använder `textContent` tolkas taggarna inte som HTML. De visas som de är.
 
 ## Övning – Vilket element hittas?
@@ -88,14 +88,14 @@ Elementet förblir dolt på rad 7, eftersom inget har ändrat `hidden` tillbaka.
 ```javascript
 const facit = document.querySelector("#facit");
 facit.hidden = true;
-const ledtråd = document.querySelector("#ledtråd");
-ledtråd.classList.add("markerad");
+const tips = document.querySelector("#tips");
+tips.classList.add("markerad");
 ```
 
 1. Raderna som inte används:
-   - `const ledtråd = document.querySelector("ledtråd");` – brädgården saknas, så selektorn letar efter ett element av typen `ledtråd`. Den returnerar `null`, och raden `ledtråd.classList.add("markerad")` ger sedan felmeddelandet `TypeError: Cannot read properties of null (reading 'classList')`.
-   - `ledtråd.classList.add(".markerad");` – punkten hör till CSS-selektorn, inte till klassens namn. Elementet får klassen `.markerad` *med* punkt, och den matchar inte regeln `.markerad` i CSS:en. Inget felmeddelande, men ingen gul bakgrund heller. Det syns om du tittar på elementet i fliken *Elements*: `class=".markerad"`.
-2. Varje `const`-rad måste komma före raden som använder variabeln: `facit` före `facit.hidden`, och `ledtråd` före `ledtråd.classList`. Mer än så spelar ingen roll. Paren kan komma i vilken ordning som helst, och du kan till exempel hämta båda elementen först och ändra dem sedan.
+   - `const tips = document.querySelector("tips");` – brädgården saknas, så selektorn letar efter ett element av typen `tips`. Den returnerar `null`, och raden `tips.classList.add("markerad")` ger sedan felmeddelandet `TypeError: Cannot read properties of null (reading 'classList')`.
+   - `tips.classList.add(".markerad");` – punkten hör till CSS-selektorn, inte till klassens namn. Elementet får klassen `.markerad` *med* punkt, och den matchar inte regeln `.markerad` i CSS:en. Inget felmeddelande, men ingen gul bakgrund heller. Det syns om du tittar på elementet i fliken *Elements*: `class=".markerad"`.
+2. Varje `const`-rad måste komma före raden som använder variabeln: `facit` före `facit.hidden`, och `tips` före `tips.classList`. Mer än så spelar ingen roll. Paren kan komma i vilken ordning som helst, och du kan till exempel hämta båda elementen först och ändra dem sedan.
 
 ## Övning – Ritningen och huset
 
@@ -158,8 +158,8 @@ console.log(lag);
     I JavaScript:
 
     ```javascript
-    const element = document.querySelector("#info");
-    element.classList.add("info-ruta");
+    const info = document.querySelector("#info");
+    info.classList.add("info-ruta");
     ```
 
 2. Några fördelar:
