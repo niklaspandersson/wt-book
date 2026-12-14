@@ -1,6 +1,6 @@
 # Att göra
 
-Öppna punkter som inte hör till den pågående kortningen av brödtexten (se OUTLINE.md, *Bakgrund*). Inaktuella hänvisningar mellan kapitel står i [INAKTUELLA-HANVISNINGAR.md](INAKTUELLA-HANVISNINGAR.md). Stryk en punkt när den är åtgärdad.
+Öppna punkter för boken. Inaktuella hänvisningar mellan kapitel står i [INAKTUELLA-HANVISNINGAR.md](INAKTUELLA-HANVISNINGAR.md). Stryk en punkt när den är åtgärdad.
 
 ## Före kursstart
 
@@ -9,78 +9,47 @@
   - övning 1.5, 4.4 och 11.3: felmeddelandenas exakta formulering i Firefox och Safari;
   - övning 6.7: vad *Visa sidkälla* visar för en sida som öppnats direkt från filsystemet;
   - övning 6.10 fråga 3: att `#facit { display: block; }` vinner över `hidden`;
-  - kap. 17: att ett klick på `<strong>` i en knapp ger det inre elementet som `e.target` (övning 17.3, snutt C), och att ett klick på en avstängd knapp inte når en delegerad lyssnare på rutan runt den (*Bygg vidare på quizet*);
   - övning 15.1: utskriften för Skift och mellanslag, och att `e.shiftKey` är `true` redan i Skift-tangentens egen `keydown`;
-  - övning 16.2: att `style.left` utan enhet ignoreras, och hur pricken beter sig med lyssnaren på sig själv.
-  - kap. 18: lösningarna är bara spårade för hand, eftersom Node.js inte fanns i miljön när kapitlet skrevs. Kör dem, och kontrollera särskilt att den andra bollen i *Stanna upp* efter *Rörelse med `setInterval`* beter sig som lösningen säger, och felmeddelandet i övning 18.3 (snutt C).
+  - övning 16.2: att `style.left` utan enhet ignoreras, och hur pricken beter sig med lyssnaren på sig själv;
+  - kap. 17: lösningarna är bara spårade för hand. Kör dem, och kontrollera särskilt att ett klick på `<strong>` i en knapp ger det inre elementet som `e.target` (övning 17.3, snutt C), och att ett klick på en avstängd knapp inte når en delegerad lyssnare på rutan runt den (*Bygg vidare på quizet*);
+  - kap. 18: lösningarna är bara spårade för hand. Kör dem, och kontrollera särskilt att den andra bollen i *Stanna upp* efter *Rörelse med `setInterval`* beter sig som lösningen säger, och felmeddelandet i övning 18.3 (snutt C).
 
 ## Del I
 
-- **"Minns du?"-frågor** (PEDAGOGIK §8) är inte införda. De är valfria. Inför dem bara där kapitlet bygger direkt på något tidigare, och håll dem snäva (se *Chapter conventions* i CLAUDE.md).
-- **Kapitelinledningarna** ska ha ett motiverande exempel och en tydlig definition av kapitlets huvudbegrepp (se *Chapter openings* i CLAUDE.md). Kap. 1–4, 9, 10 och 13 är klara. Se över de övriga i samband med kortningen av varje kapitel.
+Kap. 1, 2, 4 och 9–18 är slutgranskade mot CLAUDE.md.
+
+- **Slutgranska kap. 3, 5, 6, 7 och 8** på samma sätt som de övriga. Kontrollera särskilt:
+  - kapitelinledningen: lead, motiverande exempel och definition (kap. 5–8; minikapitlen har bara lead och definition);
+  - att övningssidan bara innehåller det exemplen behöver (kap. 6 och 7);
+  - att all kod kan växa i ett `<script>` utan att tömmas, och skriver ut med `console.log` i stället för ett ensamt uttryck som `lag;`;
+  - att mängden kod i övningarna stämmer med grannkapitlen (nya rader i lösningarna: kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50, kap. 17 ≈ 60, kap. 18 ≈ 55);
+  - att det inte är fler övningar än att studenten kan göra alla;
+  - kap. 5: stegtabellen för kedjade metoder står i brödtexten. Enligt formatet för minikapitel kunde den flyttas till övningen *Spåra strängarna*. Författaren avgör.
+- **Läs Del I i följd** för att se om övergångar och ton håller ihop, särskilt kring minikapitlen.
+- **Kärn- och extraövningar.** Varje kapitels övningar ska delas i kärna och extra. En möjlig regel: läsövningarna (förutsäg, spåra, felet, förklara, Parsons) plus en övning som ändrar eller bygger är kärna, resten extra. En kärnövning får aldrig kräva en extraövning. I kap. 18 kan *Bygg vidare på bollen* bli extra.
+- **Inlämning 2** bygger på arrayer av objekt, delegering och timers (OUTLINE.md). Övningarna i kap. 17 och 18 undviker medvetet reaktionsspel och quiz med tidsgräns, så att de inte löser inlämningen. Håll det så.
+- **Märk avsnitt som bara tillämpar.** Avsnitt som inte tar upp något nytt utan visar hur det redan förklarade används tillsammans kunde märkas, till exempel med en etikett *Tillämpning* vid rubriken. Då ser studenten vilka avsnitt som lär ut något och vilka som övar. Exempel är *Lagvalet* (kap. 9), *Anmälan* (kap. 14), *Quizknapparna* (kap. 17), och *Rörelse med `setInterval`* och *Nedräkningen* (kap. 18). Det kan göras med en klass på rubriken (`## Nedräkningen {.tillampning}`) och CSS, eller med ett Lua-filter som i `filters/number-exercises.lua`, så att etiketten syns både i HTML och PDF. Bestäm formen och för in regeln i CLAUDE.md (*Practical examples*, *A worked example*) innan avsnitten märks.
 - **En ordlista svenska–engelska** (PEDAGOGIK §6) saknas. Felmeddelanden och MDN är på engelska (*call, argument, return value, method* …).
-- **Alla övningar ska göras.** Kapitlen ska ha så få övningar att studenten kan göra alla, utan undantag. Kap. 11 har därför två övningar under *Egna sidor*, och kap. 13 en. Se över antalet i de andra kapitlen när de granskas.
 - **Ett projektkapitel sist i Del I** med förslag på små projekt att öva på, för den som vill ha mer. Varje projekt anger vilka kapitel det förutsätter.
 - **Del I-sammanfattningen** är bara en kort text. Den kunde bli ett repetitionskapitel med blandade övningar från hela Del I (PEDAGOGIK §8).
 
-## Enhetlighet i Del I
+### Idéer för nästa upplaga
 
-Kap. 11, 13, 14 och 17 följer kapitelmallen i CLAUDE.md. Kap. 1, 2, 4, 9, 10, 13, 14, 15, 16 och 17 är slutgranskade. Kap. 6 skrevs före mallen och följer den bara delvis. Kap. 7 är granskat mot mallen. Minikapitlen (kap. 3, 5, 8, 12, 15 och 16) har ett eget, kortare format. De punkter nedan som också står under respektive kapitel samlas här, så att de kan göras i ett svep.
+Förslag, inga beslut.
 
-- **Scenarier.** Quizkvällen är inte ett genomgående exempel. Temat kan användas som vardagsexempel där det passar, vid sidan av andra scenarier som betyg, biljetter och moms, men varje kapitel eller övning som använder det ska förklara sammanhanget själv. Studenten ska inte behöva minnas quizet från ett tidigare kapitel. Det som återstår att rätta står under *Lösa hänvisningar till quizkvällen*.
-- **Rubriken *Ett löst exempel: …*** känns som en mall. Byt till bara exemplets namn (*Nedräkningen*, *Kiosken*), som i kap. 6. Gäller objektkapitlet, och hänvisningarna till rubriken i kapitlets övningar. Kap. 13, 14 och 17 är gjorda.
-- **Mängden kod att skriva** ska öka gradvis genom Del I. En uppskattning från lösningarna (nya rader som studenten skriver): kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50, kap. 17 ≈ 60 (varav hälften i *Ett quiz med flera frågor*), kap. 18 ≈ 55. Räkna efter i varje kapitel som granskas, och se till att övningarna under *Egna sidor* använder sidan och inte bara konsolen.
-- **Övningarnas element på övningssidan.** Övningssidan ska bara innehålla det som exemplen behöver. Element och CSS som bara övningar använder visas i övningen, så att sidan inte börjar som en vägg av kod (se *Practice page* i CLAUDE.md). Se över kap. 6 och 7. Kap. 10, 11, 13, 14, 17 och 18 är gjorda.
-- **Stegen för egna sidor står i kapitlet.** Avsnittet *Egna sidor* ska ge stegen på plats, i kortform (se kap. 10 och 11), i stället för att hänvisa till kap. 9. Gäller objektkapitlet. Gör det när kapitlet granskas. Kap. 14 och 17 är gjorda.
-- **Felövningarna** (*Vad säger felet?*) ska bara visa fel som hör till kapitlets ämne (se *Find-the-error exercises* i CLAUDE.md). Kap. 1–12 är gjorda. Kvar, när kapitlen granskas:
-  - Objektkapitlet: snutt B (`pong`) är ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt.
-- **`console.log` i stället för ett ensamt uttryck.** Kod som studenten skriver i `<script>` ska skriva ut med `console.log`, inte förlita sig på att konsolen visar värdet av en rad som `lag;` eller `"Anna Berg".split(" ");`. Det fungerar bara när raden skrivs direkt i konsolen, och studenten får inget veta om var raden ska skrivas. Kap. 14 är gjort. Se över de andra kapitlen när de granskas; uttryck som bara ska läsas, som i spår- och tabellövningar, kan stå i löptexten i stället för i ett kodblock.
-- **Läs i följd.** Läs kap. 4 → 5 → 6 → 7, 9 → 10 → 11 → 12 och 14 → 15 → 16 → 17 i ett svep för att se om övergångar och ton håller ihop, nu också med minikapitlen emellan. Kap. 4 är kortast (≈ 1 700 ord) efter kortningen.
-
-## Lösa hänvisningar till quizkvällen
-
-Genomgång av Del I och dess lösningar. Quizet introduceras bara i kap. 2, men flera kapitel öppnar som om berättelsen pågick. Stryk en punkt när den är åtgärdad.
-
-- **Kap. 12, övningen *Slå upp själv*:** "Ett quiz med 128 deltagare ska åka buss" hänger ihop i sig, men verkar vara en rest. Vilken grupp som helst fungerar bättre.
-
-Inga ändringar behövs där sammanhanget ges på plats (scenariot i kap. 2, öppningen i kap. 7, fristående övningar som i kap. 11), i hänvisningar som namnger övningen (kap. 6 och 17), eller i kod med lagobjekt och exempeltexter, som fungerar utan ett quiz.
-
-## Innehåll att se över i nästa iteration
-
-Medan brödtexten kortas noteras här var ett kapitel kunde ändras eller byggas ut. Det gås igenom i en egen iteration när kortningen är klar. Det är förslag, inga beslut.
-
-### Kap. 7 Att skriva egna funktioner
-
-- **Konsolen som verktyg.** Nu när skriptets funktioner nås från konsolen kunde en övning låta studenten anropa sina funktioner där med olika argument, som ett sätt att testa dem.
-
-### Kap. 10 Sant och falskt
-
-- **Truthy och falsy blir ett eget avsnitt** i stället för *Bra att veta*-rutan. Studenterna möter `if (namn)` och `if (!namn)` ofta i andras kod, så de ska kunna läsa det, även om boken själv fortsätter att skriva ut frågan (`namn === ""`) så länge värdet är en sträng från `.value`. Avsnittet tar upp vilka värden som är falsy, fällan att `0` är falsy (`if (!poäng)` underkänner 0 poäng) och att `" "` och `"0"` är truthy (så `trim()` behövs ändå). Det bör också få en *Stanna upp*-fråga och en läsövning med lösning. Senare, där `null` och `undefined` dyker upp i Del II (`getAttribute`, `localStorage`, `querySelector` som inte hittar något), kan kortformen användas och `??` introduceras.
-
-### Kap. 13 Loopar
-
-- **`do...while` och nästlade loopar** nämns inte längre alls. Studenterna möter dem i andras kod och på MDN.
-
-### Kap. 17 Händelser och många element
-
-- **Överlapp med `kap-handelser-djupet.qmd`.** Bubbling och delegering förklaras nu i Del I. Kapitlet i Del II har samma innehåll och behöver bara propageringens faser, `preventDefault` och `removeEventListener` (se OUTLINE.md).
-
-### Minikapitlen (kap. 3, 5, 8, 12, 15 och 16)
-
-- **Stegtabellen för kedjade metoder** står kvar i brödtexten i *Skapa och ändra strängar*. Enligt formatet för minikapitel och regeln om lösta exempel kunde den flyttas till övningen *Spåra strängarna*. Författaren avgör.
-- **Flyttal.** Rutan om att `0.1 + 0.2` ger `0.30000000000000004` är borttagen. Kommer det upp i en övning behöver lösningen förklara det.
-- **Övningarna från gamla kap. 7 som behövde händelser** är strukna: *Ordna raderna* (svaret i stora bokstäver), *Bygg vidare på momsräknaren*, *Temperaturomvandlare*, *Teckenräknare* och *Poängtavlan räknar rätt*. Ingen av dem har fått någon ny plats. Teckenräknaren passar i formulärkapitlet.
-
-### Kap. 18 Timers
-
-- **Kärn- och extraövningar.** Kapitlet har åtta övningar. *Bygg vidare på bollen* kan bli extra om kapitlet tar för lång tid.
-- **Inlämning 2** bygger på timers (OUTLINE.md). Övningarna undviker medvetet reaktionsspel och quiz med tidsgräns, så att de inte löser inlämningen.
+- **Kap. 7, konsolen som verktyg.** Skriptets funktioner nås från konsolen. En övning kunde låta studenten anropa sina funktioner där med olika argument, som ett sätt att testa dem.
+- **Kap. 10, truthy och falsy som eget avsnitt** i stället för *Bra att veta*-rutan. Studenterna möter `if (namn)` och `if (!namn)` i andras kod, så de ska kunna läsa det, även om boken skriver ut frågan (`namn === ""`) så länge värdet är en sträng från `.value`. Avsnittet tar upp vilka värden som är falsy, fällan att `0` är falsy (`if (!poäng)` underkänner 0 poäng) och att `" "` och `"0"` är truthy (så `trim()` behövs ändå), med en *Stanna upp*-fråga och en läsövning. I Del II, där `null` och `undefined` dyker upp (`getAttribute`, `localStorage`), kan kortformen användas och `??` introduceras.
+- **Flyttal.** Del I tar inte upp att `0.1 + 0.2` ger `0.30000000000000004`. Kommer det upp i en övning behöver lösningen förklara det.
 
 ## Del II–III
 
-- **`kap-animationer.qmd`** är resten av gamla *Tid och animationer* efter att timers bröts ut till kap. 18. Kapitlet har fått en ny öppning och sammanfattning, men är inte granskat mot mallen (brödtextens längd, *Stanna upp*, övningsordning, lösningar). Övningen *Trafikljus* bygger på avsnittet *Steg för steg med `setTimeout`*.
-
-- **`kap-arv.qmd`, rad 692, 697 och 719:** `if`-satser utan klamrar, mot bokens egen rekommendation.
+- **`kap-animationer.qmd`** kommer troligen inte med i första upplagan. Kapitlet är inte granskat mot mallen. Tas det bort hänvisar fortfarande `del1-sammanfattning.qmd` (rad 13) och kapitellistan i `_quarto.yml` till det.
+- **`kap-handelser-djupet.qmd`** överlappar kap. 17: bubbling och delegering förklaras redan i Del I. Kapitlet behöver bara propageringens faser, `preventDefault` och `removeEventListener`.
+- **`kap-objekt.qmd`** följer inte mallen fullt ut:
+  - rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*, och hänvisningen till den i övningarna ändras;
+  - i *Vad säger felet?* är snutt B (`pong`) ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt;
+  - avsnittet *Egna sidor* ska ge stegen på plats i kortform (som kap. 14 och 17) i stället för att hänvisa till kap. 9.
+- **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation.
 
 ## Material som väntar på ett kapitel
 
@@ -89,7 +58,8 @@ Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen d
 - ***Formulär och validering*** (Del II, Webbteknik 3), flyttat ur Del I i november 2026:
   - händelserna `input` och `change`, `<select>` och kryssrutor med `checked`. Avsnitten finns i `kap09-handelser.qmd` i commit `138d256`;
   - övningarna *Spegla texten* (`kap09-handelser.qmd`) och *Live-sökning* (`kap17-manga-element.qmd`), med lösningar, i samma commit;
-  - att `.value` läses i `keydown` innan det nya tecknet har kommit in i fältet, om formulärkapitlet tar upp tangenter i textfält.
+  - att `.value` läses i `keydown` innan det nya tecknet har kommit in i fältet, om formulärkapitlet tar upp tangenter i textfält;
+  - övningen *Teckenräknare* från gamla kap. 7 (före delningen i minikapitel).
 
 - ***Funktioner på djupet*** (Del III):
   - funktionsuttryck (`const f = function (…) { … }`) och skillnaden i hoisting mot deklarationer;
@@ -99,5 +69,5 @@ Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen d
   - kortslutning, att `&&` och `||` returnerar operander, och `värde || standard` med fallgropen `0 || 10`;
   - `??` och `?.`, som löser samma problem utan fallgropen;
   - `delete` och operatorn `in`, om de behövs.
-- **`Date` och klockan**, struket när *Tid och animationer* delades i december 2026 (se OUTLINE.md, *Öppna frågor*): rutan om `Date`-objektet, klockan med `getHours()` och `padStart`, och övningarna *Fördröjd hälsning*, *Digital klocka* (med stoppur) och *Nedräkning med input*. Allt finns i `kap-tid-animationer.qmd` i commit `6b9bfb8`.
+- **`Date` och klockan** (se OUTLINE.md, *Öppna frågor*): rutan om `Date`-objektet, klockan med `getHours()` och `padStart`, och övningarna *Fördröjd hälsning*, *Digital klocka* (med stoppur) och *Nedräkning med input*. Allt finns i `kap-tid-animationer.qmd` i commit `6b9bfb8`.
 - **Finns inte i Del I:** `switch`, `do...while` och nästlade loopar. Om ett senare kapitel behöver dem förklaras de där.

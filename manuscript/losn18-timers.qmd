@@ -10,8 +10,8 @@ Lösningar till övningarna i kapitel [-@sec-timers].
 
 **`setTimeout`**
 
-1. Först `stanna upp: C`, direkt. Sedan `stanna upp: B` efter en halv sekund och `stanna upp: A` efter en sekund. Båda timers startas nästan samtidigt, så det är tiden som avgör ordningen, inte vilken rad som står först. Allt är utskrivet efter en sekund.
-2. Ungefär en sekund. Den första timern startades vid första klicket och gömmer notisen tre sekunder senare, en sekund efter det andra klicket. Den andra timern gömmer en notis som redan är gömd.
+1. Ungefär en sekund. Den första timern startades vid första klicket och gömmer notisen tre sekunder senare, en sekund efter det andra klicket. Den andra timern gömmer en notis som redan är gömd.
+2. Först `stanna upp: C`, direkt. Sedan `stanna upp: B` efter en halv sekund och `stanna upp: A` efter en sekund. Båda timers startas nästan samtidigt, så det är tiden som avgör ordningen, inte vilken rad som står först. Allt är utskrivet efter en sekund.
 
 **`clearInterval`**
 
@@ -53,7 +53,7 @@ I C står raden `träffar++` före utskriften i koden, men den körs inte förr�
 
 1. **Symtom 1 hör till B.** Tiden är `10` millisekunder, inte `1000`. Nedräkningen är klar på en tjugondels sekund. Rätta till `}, 1000);`.
 2. **Symtom 2 hör till D.** Ingenting hindrar ett andra klick från att starta ett andra intervall, med en egen `klockSekunder`. De två intervallen skriver omväxlande till `klockText`, och `klockId` pekar bara på det senaste. Felet är en rad som saknas. Lägg till `clearInterval(klockId);` först i callbacken till *Starta*, eller inaktivera knappen medan klockan går, som i *Nedräkningen*.
-3. **Symtom 3 hör till C.** `ljusId` skapas med `const` inuti callbacken till *Tänd*, och finns bara där. Felmeddelandet är ungefär `ReferenceError: ljusId is not defined`. Det kommer först vid klicket på *Släck*, eftersom raden med `clearInterval(ljusId)` inte körs förrän då. Rätta genom att skapa variabeln utanför båda callbackarna, `let ljusId = 0;`, och bara tilldela den i *Tänd*: `ljusId = setInterval(…)`.
+3. **Symtom 3 hör till C.** `ljusId` skapas med `const` inuti callbacken till *Tänd*, och finns bara där. Felmeddelandet är ungefär `ReferenceError: ljusId is not defined`. Det kommer först vid klicket på *Släck*, eftersom raden med `clearInterval(ljusId)` inte körs förrän då. Rätta genom att skapa variabeln utanför båda callbackarna, `let ljusId;`, och bara tilldela den i *Tänd*: `ljusId = setInterval(…)`.
 4. **Symtom 4 hör till A.** `gömTips()` med parenteser anropar funktionen direkt, så tipset döljs på samma gång som det visas. Rätta till `setTimeout(gömTips, 5000);`.
 
 ## Övning – Förklara koden
@@ -96,7 +96,7 @@ const nedräkning = document.querySelector("#nedräkning");
 const startaKnapp = document.querySelector("#starta");
 const stoppaKnapp = document.querySelector("#stoppa");
 const nedräkningStart = document.querySelector("#nedräkning-start");
-let nedräkningId = 0;
+let nedräkningId;
 
 // 2. Lyssna efter klick på Starta
 startaKnapp.addEventListener("click", () => {
@@ -138,7 +138,7 @@ stoppaKnapp.addEventListener("click", () => {
 
 1. Kontrollen står före raden som inaktiverar *Starta*. Annars hade knappen förblivit inaktiverad efter ett ogiltigt starttal, eftersom inget intervall startar som kan aktivera den igen.
 2. `classList.toggle("snart", sekunderKvar <= 3)` lägger till klassen när det är högst tre sekunder kvar, och tar bort den annars. Raden behövs också när nedräkningen startar, så att talet inte är rött kvar från förra gången, och så att starttalet 3 blir rött direkt. När nedräkningen är klar tas klassen bort, så att *Kör!* inte blir rött.
-3. Ingenting händer. `nedräkningId` pekar på startvärdet `0`, och det är inget id. `clearInterval` gör ingenting när det inte finns något intervall med det id:t.
+3. Ingenting händer. `nedräkningId` har inget värde än, `undefined`, och då gör `clearInterval` ingenting.
 
 ## Övning – Bygg vidare på bollen
 
@@ -187,7 +187,7 @@ const tips = [
 const tipsText = document.querySelector("#tips");
 const pausKnapp = document.querySelector("#pausa");
 let tipsIndex = 0;
-let tipsId = 0;
+let tipsId;
 let pausad = false;
 
 function visaNästa() {

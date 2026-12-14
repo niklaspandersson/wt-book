@@ -35,7 +35,7 @@ Chapters must be listed explicitly under `book.chapters` in `_quarto.yml`. The o
 
 Project documents in the repository root:
 
-- [OUTLINE.md](OUTLINE.md) — chapter plan, draft course plans, and the background and status of the current iteration
+- [OUTLINE.md](OUTLINE.md) — chapter plan, draft course plans, and open questions about the structure
 - [PEDAGOGIK.md](PEDAGOGIK.md) — research summary that the book's pedagogy builds on
 - [ATT-GORA.md](ATT-GORA.md) — open items, and material waiting for a chapter that is not yet written
 - [INAKTUELLA-HANVISNINGAR.md](INAKTUELLA-HANVISNINGAR.md) — references between chapters that no longer hold
@@ -76,6 +76,7 @@ When in doubt, ask: *Would a first-year student from a humanities or social scie
   - *Practical examples* come after the content they apply, under or after its section. Since the features are already explained, they need little commentary: the code, a sentence on how the parts work together, and what is new in the combination. Don't re-explain line by line what the sections above have covered; leave that to the exercises. This also applies to worked examples, which may have their own heading after the sections they apply.
   - The motivating example in the chapter opening is the exception.
 - Exercises must avoid the "copy-paste trap"; students should reason and apply, not just transcribe
+- **No running story.** A theme such as the quiz night can recur as an everyday example next to others (grades, tickets, VAT), but every chapter and exercise that uses it sets up its own context. The student never needs to remember a scenario from an earlier chapter.
 - **Chapter openings.** Every chapter starts with a short **lead** directly under the chapter title, before the first section heading: two or three sentences that first say what the chapter is about and then place the subject in a wider context (why programs need it, with one or two everyday examples). Vary the wording of the first sentence between chapters ("Det här kapitlet handlar om…", "I det här kapitlet lär du dig…", "Här lär du dig…") so the leads don't read as a template. The model is the opening of MDN's [Conditionals](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Conditionals) article. It does not define terms or repeat the motivating example. After the lead come two things, in whichever order reads best:
   - a **motivating example** that shows why the chapter's subject matters. It can be a problem to solve, but also a familiar situation or a short demonstration of what the student will be able to do.
   - a **clear definition** of the main concept the chapter covers, where there is one, in a sentence or two. Define the concept, not the chapter's contents.

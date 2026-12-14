@@ -4,7 +4,7 @@ I det här kapitlet lär du dig att låta kod vänta. Mycket på en webbsida sty
 
 ## Nedräkningen som inte väntar
 
-Nedräkningen i kapitel [-@sec-loopar] visade alla tal på en gång: *10 9 8 7 6 5 4 3 2 1 Kör!* En riktig nedräkning visar ett tal i sekunden. Men en loop går inte att bromsa. Den kör sina varv så fort datorn hinner, och JavaScript har ingen rad som betyder "vänta en sekund här".
+Nedräkningen i kapitel [-@sec-loopar] visade alla tal på en gång: *10 9 8 7 6 5 4 3 2 1 Kör!* En riktig nedräkning visar ett tal i sekunden. Men en loop väntar inte av sig själv. Den kör sina varv så fort datorn hinner.
 
 I stället tar man hjälp av webbläsaren. En **timer** ber webbläsaren att köra en funktion senare: en gång, när en viss tid har gått, eller om och om igen med jämna mellanrum. Funktionen är en callback, precis som till `addEventListener`. Skillnaden är att det är tiden och inte ett klick som avgör när den körs.
 
@@ -57,7 +57,7 @@ I stället tar man hjälp av webbläsaren. En **timer** ber webbläsaren att kö
 setTimeout(funktion, millisekunder);
 ```
 
-Tiden anges i **millisekunder**, tusendels sekunder. En sekund är `1000` och en halv sekund `500`. Skriver du `3` när du menar tre sekunder körs funktionen nästan direkt.
+Tiden anges i **millisekunder**, tusendels sekunder. En sekund är `1000` och en halv sekund `500`. `3` betyder tre millisekunder, och då körs funktionen nästan direkt.
 
 ```javascript
 console.log("Före");
@@ -115,7 +115,9 @@ sparaKnapp.addEventListener("click", () => {
 ::: {.callout-note appearance="simple"}
 ## Stanna upp
 
-1. Vad skrivs ut, och i vilken ordning? Hur lång tid tar det innan allt är utskrivet?
+1. Klicka på *Spara*, vänta två sekunder och klicka igen. Hur länge syns notisen efter det andra klicket? Förutsäg först och prova sedan.
+
+2. Vad skrivs ut, och i vilken ordning? Hur lång tid tar det innan allt är utskrivet?
 
     ```javascript
     setTimeout(() => {
@@ -126,8 +128,6 @@ sparaKnapp.addEventListener("click", () => {
     }, 500);
     console.log("stanna upp: C");
     ```
-
-2. Klicka på *Spara*, vänta två sekunder och klicka igen. Hur länge syns notisen efter det andra klicket? Förutsäg först och prova sedan.
 :::
 
 ---
@@ -151,7 +151,7 @@ clearTimeout(avbrutenId);
 ```javascript
 const sparaKnapp = document.querySelector("#spara");
 const notis = document.querySelector("#notis");
-let notisId = 0;
+let notisId;
 
 function göm() {
     notis.hidden = true;
@@ -164,7 +164,7 @@ sparaKnapp.addEventListener("click", () => {
 });
 ```
 
-Nu syns notisen alltid tre sekunder efter det senaste klicket. `notisId` står utanför callbacken, så att id:t finns kvar till nästa klick. Startvärdet `0` är inget id, så vid det första klicket avbryter `clearTimeout` ingenting.
+Nu syns notisen alltid tre sekunder efter det senaste klicket. `notisId` står utanför callbacken, så att id:t finns kvar till nästa klick. Före det första klicket har `notisId` inget värde, `undefined`, och då avbryter `clearTimeout` ingenting.
 
 ---
 
@@ -204,7 +204,7 @@ Callbacken körs första gången efter en sekund, inte direkt. En spårtabell me
 | 2000 ms | 2 | 2 | 2 s |
 | 3000 ms | 3 | 3 | 3 s |
 
-`sekunderPåSidan` står utanför callbacken av samma skäl som `notisId`. Ett `let` inuti callbacken hade skapat en ny variabel med värdet 0 vid varje körning, och sidan hade visat *1 s* för alltid.
+`sekunderPåSidan` står utanför callbacken av samma skäl som `notisId` ovan. Ett `let` inuti callbacken hade skapat en ny variabel med värdet 0 vid varje körning, och sidan hade visat *1 s* för alltid.
 
 Ett intervall som aldrig stoppas fortsätter så länge sidan är öppen. Det passar för en klocka, men de flesta intervall ska sluta någon gång.
 
@@ -212,7 +212,7 @@ Ett intervall som aldrig stoppas fortsätter så länge sidan är öppen. Det pa
 
 ## `clearInterval`
 
-Också `setInterval` returnerar ett id, och `clearInterval` stoppar intervallet. Ofta stoppar intervallet sig självt, inifrån callbacken, när det är klart:
+Också `setInterval` returnerar ett id, och `clearInterval` stoppar intervallet. Ofta är det callbacken som stoppar intervallet. Vid varje körning kontrollerar den om arbetet är klart, och i så fall anropar den `clearInterval`:
 
 ```javascript
 let kvar = 3;
@@ -295,7 +295,11 @@ Med 20 millisekunder mellan körningarna flyttas bollen 50 gånger i sekunden, 4
 ::: {.callout-note}
 ## Bra att veta: jämnare animationer
 
-Rörelsen kan se lite ryckig ut, eftersom intervallet inte vet när skärmen ritas om. Webbläsaren har bättre verktyg för animationer: CSS-övergångar, där webbläsaren sköter hela rörelsen, och `requestAnimationFrame`, som anropar din funktion precis innan skärmen ritas om. De tas upp i kapitel [-@sec-animationer].
+Rörelsen kan se lite ryckig ut, eftersom intervallet inte vet när skärmen ritas om. Webbläsaren har bättre verktyg för animationer:
+
+- [CSS-övergångar](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions/Using_CSS_transitions) (*transitions*) passar när ett element ska glida från ett utseende till ett annat, till exempel när en klass läggs till. JavaScript byter bara klass, och webbläsaren sköter rörelsen.
+- [CSS-animationer](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations/Using_CSS_animations) (`@keyframes`) passar för en rörelse i flera steg eller en som upprepas, till exempel en knapp som pulserar. Hela animationen beskrivs i CSS.
+- [`requestAnimationFrame`](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame) passar när JavaScript måste räkna ut läget för varje bild, till exempel i ett spel där bollen studsar beroende på vad som händer. Funktionen anropas precis innan skärmen ritas om.
 :::
 
 ::: {.callout-note appearance="simple"}
@@ -331,7 +335,7 @@ Nu kan nedräkningen från kapitlets början visa ett tal i sekunden. *Starta* r
 const nedräkning = document.querySelector("#nedräkning");
 const startaKnapp = document.querySelector("#starta");
 const stoppaKnapp = document.querySelector("#stoppa");
-let nedräkningId = 0;
+let nedräkningId;
 
 // 2. Lyssna efter klick på Starta
 startaKnapp.addEventListener("click", () => {
@@ -377,7 +381,7 @@ Två saker är nya i kombinationen. `nedräkningId` står utanför callbackarna,
 - **`setTimeout(funktion, ms)`** anropar funktionen en gång, och **`setInterval(funktion, ms)`** anropar den om och om igen.
 - Programmet väntar inte på timern. Koden efter `setTimeout` körs direkt, och funktionen körs senare.
 - Båda returnerar ett **id**. **`clearTimeout(id)`** avbryter en `setTimeout`, och **`clearInterval(id)`** stoppar ett intervall.
-- Ett intervall stoppar ofta sig självt med en `if`-sats i callbacken. Utan den tar upprepningen aldrig slut.
+- Ofta stoppar callbacken intervallet med en `if`-sats som anropar `clearInterval` när arbetet är klart. Utan den tar upprepningen aldrig slut.
 - Variabler som ska finnas kvar mellan två körningar, eller mellan två klick, skapas utanför callbacken.
 - Två klick kan starta två timers. Avbryt den gamla innan du startar en ny, eller inaktivera knappen medan timern pågår.
 - Ett kort intervall som flyttar ett element lite åt gången ger en enkel animation.
@@ -522,7 +526,7 @@ släckLjusKnapp.addEventListener("click", () => {
 
 ```javascript
 // D – en klocka som räknar upp från 0 och kan stoppas
-let klockId = 0;
+let klockId;
 
 klockStart.addEventListener("click", () => {
     let klockSekunder = 0;
@@ -662,7 +666,7 @@ I den sista övningen skapar du en helt ny sida. Arbeta i samma ordning som i ti
 ::: {.callout-note}
 ## Övning – Tipsrutan
 
-Gör en sida som visar ett tips i taget, till exempel om hur man pluggar.
+Gör en sida som visar ett tips i taget, till exempel om hur man pluggar. Själva tipsen kan du gärna be en AI-tjänst hitta på, men koden skriver du själv.
 
 1. Lägg tipsen i en array med minst fyra strängar. Sidan visar det första tipset direkt.
 2. Var femte sekund visas nästa tips. Efter det sista börjar det om med det första.
