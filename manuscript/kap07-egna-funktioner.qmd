@@ -70,7 +70,8 @@ En funktion sträcker sig över flera rader, och du vill kunna gå tillbaka och 
 - Ett felmeddelande i konsolen anger raden där felet uppstod, till exempel `index.html:31`.
 - Ett returvärde syns inte av sig självt när anropet står i en fil. Vill du se vad en funktion returnerar skriver du ut det: `console.log(biljettpris(3));`.
 - När sidan har laddats kan du också anropa dina funktioner från konsolen, till exempel `biljettpris(3)`.
-- Töm `<script>`-elementet innan du börjar på ett nytt exempel eller en ny övning, så att gammal kod inte stör.
+- Skriv exemplen och övningarna efter varandra i `<script>`-elementet, så har du kvar allt du har provat. Exemplet i kapitlets början visar bara problemet och behöver inte skrivas in.
+- Rader som ger ett felmeddelande med flit provar du i konsolen. I skriptet stoppar felet resten av koden.
 :::
 
 ---
@@ -95,18 +96,11 @@ Definitionen består av fyra delar:
 - **Parenteserna** efter namnet är tomma här.
 - **Kroppen** är koden mellan klammerparenteserna `{` och `}`. Det är den som körs när funktionen anropas. Kroppen skrivs indragen, så att det syns vilka rader som hör till funktionen.
 
-En sådan definition kallas en **funktionsdeklaration** ([`function` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)). Funktionen hämtar själv de element den behöver. Den är inte beroende av några variabler utanför sig själv, och kan därför anropas var som helst i programmet:
+En sådan definition kallas en **funktionsdeklaration** ([`function` på MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/function)). Funktionen hämtar själv de element den behöver. Den är inte beroende av några variabler utanför sig själv, och kan därför anropas var som helst i programmet. Skriv anropen under definitionen:
 
 ```javascript
 const lag = { namn: "Röda stjärnor", poäng: 0 };
 const poängtavla = document.querySelector("#poäng");
-
-function visaRättSvar() {
-    const resultat = document.querySelector("#resultat");
-    resultat.textContent = "Rätt svar!";
-    resultat.classList.add("rätt");
-    document.querySelector("#ledtråd").hidden = true;
-}
 
 lag.poäng += 3;   // rätt svar på fråga 1
 visaRättSvar();
@@ -295,22 +289,22 @@ console.log(`Att betala: ${prisB} kr`);   // Att betala: undefined kr
 
 ## Vad som händer vid ett anrop
 
-Här har funktionen en egen variabel i kroppen, och den anropas två gånger:
+Här är samma uträkning som i `biljettpris`, men funktionen har en egen variabel i kroppen. Den får ett eget namn, `kostnad`, och anropas två gånger:
 
 ```javascript
-function biljettpris(antal) {
+function kostnad(antal) {
     const total = antal * 40;
     return total;
 }
 
-const röda = biljettpris(4);
-const blå = biljettpris(3);
+const röda = kostnad(4);
+const blå = kostnad(3);
 const intäkt = röda + blå;
 ```
 
 Tre saker gäller för varje anrop:
 
-1. **Programmet hoppar.** Vid `biljettpris(4)` hoppar JavaScript in i funktionen, kör kroppen och hoppar tillbaka till raden med anropet, som ersätts av returvärdet 160. Raderna körs inte i den ordning de står.
+1. **Programmet hoppar.** Vid `kostnad(4)` hoppar JavaScript in i funktionen, kör kroppen och hoppar tillbaka till raden med anropet, som ersätts av returvärdet 160. Raderna körs inte i den ordning de står.
 2. **Varje anrop börjar från början.** Vid det andra anropet minns funktionen ingenting av det första. Parametern `antal` får värdet 3, och `total` skapas på nytt.
 3. **Parametern och variablerna i kroppen finns bara under anropet.** När funktionen returnerar försvinner `antal` och `total`. Kvar finns bara returvärdena: `röda` pekar på 160 och `blå` på 120.
 
@@ -320,15 +314,9 @@ I övningen *Spåra exekveringen* följer du programmet rad för rad i en spårt
 
 ## Scope – var en variabel finns
 
-`antal` och `total` försvann när funktionen var klar. Använder du dem utanför funktionen får du ett felmeddelande:
+`antal` och `total` försvann när funktionen var klar. Använder du dem utanför funktionen får du ett felmeddelande. Prova i konsolen:
 
 ```javascript
-function biljettpris(antal) {
-    const total = antal * 40;
-    return total;
-}
-
-biljettpris(4);
 console.log(total);   // ReferenceError: total is not defined
 ```
 
@@ -339,7 +327,7 @@ JavaScript letar efter namnet `total` och hittar det inte. Det område i koden d
 ```javascript
 const inträde = 40;   // på översta nivån
 
-function biljettpris(antal) {
+function lagkostnad(antal) {
     return antal * inträde;   // funktionen kan läsa inträde
 }
 ```
@@ -399,13 +387,9 @@ Abstraktionen fungerar bara om namnet stämmer. Ett missvisande namn är värre 
 
 ## Kvällens kassa
 
-Tre lag med 4, 3 och 5 personer har betalat inträde till quizkvällen. Sidan ska visa vad kassan har tagit in, i stycket med id `resultat`.
+Tre lag med 4, 3 och 5 personer har betalat inträde till quizkvällen. Sidan ska visa vad kassan har tagit in, i stycket med id `resultat`. Programmet använder `biljettpris` från avsnittet om `return`.
 
 ```javascript
-function biljettpris(antal) {
-    return antal * 40;
-}
-
 function kassatext(summa) {
     return `Kvällens intäkt: ${summa} kr`;
 }
@@ -418,10 +402,10 @@ const antalGula = 5;
 const resultat = document.querySelector("#resultat");
 
 // 2. Bearbeta: räkna ihop vad lagen har betalat
-const summa = biljettpris(antalRöda) + biljettpris(antalBlå) + biljettpris(antalGula);
+const kassa = biljettpris(antalRöda) + biljettpris(antalBlå) + biljettpris(antalGula);
 
 // 3. Visa
-resultat.textContent = kassatext(summa);   // Kvällens intäkt: 480 kr
+resultat.textContent = kassatext(kassa);   // Kvällens intäkt: 480 kr
 ```
 
 Båda funktionerna returnerar sina resultat, så det är programmet som bestämmer var de används: `biljettpris` anropas tre gånger i samma uträkning, och texten från `kassatext` hamnar i elementet. Höjs inträdet ändrar du en rad, i `biljettpris`.
@@ -495,12 +479,12 @@ En spårtabell visar vad som händer rad för rad. Så här ser den ut för prog
 
 | Rad | Vad som händer | Namn och värden |
 |---|---|---|
-| 1–4 | Funktionen läses in, men körs inte | `biljettpris` → funktionen |
-| 6 | `biljettpris(4)` anropas. JavaScript hoppar in i funktionen | `antal` → 4 |
+| 1–4 | Funktionen läses in, men körs inte | `kostnad` → funktionen |
+| 6 | `kostnad(4)` anropas. JavaScript hoppar in i funktionen | `antal` → 4 |
 | 2 | `total` räknas ut | `antal` → 4, `total` → 160 |
 | 3 | `return` skickar tillbaka 160. `antal` och `total` försvinner | – |
 | 6 | Anropet har ersatts av 160 | `röda` → 160 |
-| 7 | `biljettpris(3)` anropas. En *ny* omgång börjar | `röda` → 160, `antal` → 3 |
+| 7 | `kostnad(3)` anropas. En *ny* omgång börjar | `röda` → 160, `antal` → 3 |
 | 2–3 | `total` blir 120 och returneras. `antal` och `total` försvinner igen | `röda` → 160 |
 | 7 | Anropet har ersatts av 120 | `röda` → 160, `blå` → 120 |
 | 8 | Summan räknas ut | `röda` → 160, `blå` → 120, `intäkt` → 280 |
@@ -568,16 +552,11 @@ console.log(vuxna + barn);
 
 Förklara med egna ord varför felet uppstår. Använd ordet *scope*. Skriv sedan om koden så att den fungerar. Det finns mer än ett sätt.
 
-**Del B.** Övningssidan har element med id `lagnamn` och `poäng`. Den här koden ger inget felmeddelande alls, men sidan visar `Poäng: undefined`:
+**Del B.** Koden använder funktionen `visaLag` från avsnittet *Flera parametrar*. Den ger inget felmeddelande alls, men sidan visar `Poäng: undefined`:
 
 ```javascript
-function visaLag(namn, poäng) {
-    document.querySelector("#lagnamn").textContent = `Lag: ${namn}`;
-    document.querySelector("#poäng").textContent = `Poäng: ${poäng}`;
-}
-
-const lag = { namn: "Gula gänget", poäng: 7 };
-visaLag(lag.namn);
+const gula = { namn: "Gula gänget", poäng: 7 };
+visaLag(gula.namn);
 ```
 
 Varför? Rätta anropet.
@@ -604,15 +583,15 @@ function visaLedare(lag1, lag2) {
 ::: {.callout-note}
 ## Övning – Ordna raderna
 
-Du vill ha en funktion `poängtext` som returnerar en text som `Röda stjärnor: 12 poäng`, och sedan visa den texten i elementet med id `resultat`. Välj ut och ordna raderna. Två av raderna ska inte användas.
+Du vill ha en funktion `lagtext` som returnerar en text som `Röda stjärnor: 12 poäng`, och sedan visa den texten i elementet med id `resultat`. Välj ut och ordna raderna. Två av raderna ska inte användas.
 
 ```javascript
 }
-function poängtext(namn, poäng) {
-document.querySelector("#resultat").textContent = poängtext("Röda stjärnor", 12);
+function lagtext(namn, poäng) {
+document.querySelector("#resultat").textContent = lagtext("Röda stjärnor", 12);
     return `${namn}: ${poäng} poäng`;
     console.log(`${namn}: ${poäng} poäng`);
-function poängtext("namn", "poäng") {
+function lagtext("namn", "poäng") {
 ```
 
 1. Vilka två rader använde du inte? Vad är fel med dem? Ger de ett felmeddelande, eller händer det bara fel saker?
@@ -625,12 +604,12 @@ function poängtext("namn", "poäng") {
 Inträdet till quizkvällen kostar 40 kronor per person. Programmet nedan räknar ut vad ett lag ska betala och visar summan på sidan.
 
 ```javascript
-function biljettpris(antal) {
+function lagpris(antal) {
     return antal * 40;
 }
 
 function visaPris(antal) {
-    document.querySelector("#resultat").textContent = `Att betala: ${biljettpris(antal)} kr`;
+    document.querySelector("#resultat").textContent = `Att betala: ${lagpris(antal)} kr`;
 }
 
 visaPris(3);
@@ -643,7 +622,7 @@ Svara på frågorna innan du ändrar något i koden.
 1. Beskriv utsidan av var och en av de två funktionerna. Vad måste den som anropar dem veta?
 2. Inträdet höjs till 50 kronor. Vilken rad ändrar du? Behöver något av anropen ändras?
 3. Arrangörerna vill att sidan ska visa `3 biljetter: 150 kr`. Kan du ändra det genom att bara ändra *insidan* av en funktion? Vilken?
-4. Arrangörerna vill kunna ta olika pris olika kvällar. Därför ska `biljettpris` få priset per person som ett andra argument: `biljettpris(antal, prisPerPerson)`. Varför är det en ändring av funktionens *utsida*, till skillnad från ändringarna i fråga 2 och 3? Vilka rader i programmet måste ändras? Tänk på att `visaPris` också måste få veta priset per person från någon.
+4. Arrangörerna vill kunna ta olika pris olika kvällar. Därför ska `lagpris` få priset per person som ett andra argument: `lagpris(antal, prisPerPerson)`. Varför är det en ändring av funktionens *utsida*, till skillnad från ändringarna i fråga 2 och 3? Vilka rader i programmet måste ändras? Tänk på att `visaPris` också måste få veta priset per person från någon.
 :::
 
 ::: {.callout-note}
@@ -652,7 +631,7 @@ Svara på frågorna innan du ändrar något i koden.
 Skriv två funktioner:
 
 1. `resultattext(poäng, maxPoäng)` – *returnerar* en text som `15 av 20 poäng`.
-2. `visaResultat(namn, poäng, maxPoäng)` – anropar `resultattext` och uppdaterar sidan: stycket med id `lagnamn` ska visa namnet och stycket med id `resultat` texten från `resultattext`.
+2. `visaSlutresultat(namn, poäng, maxPoäng)` – anropar `resultattext` och uppdaterar sidan: stycket med id `lagnamn` ska visa namnet och stycket med id `resultat` texten från `resultattext`.
 
-Testa med tre anrop efter varandra: `visaResultat("Röda stjärnor", 15, 20)`, `visaResultat("Blå bläckfiskar", 9, 20)` och `visaResultat("Gula gänget", 18, 20)`. Bara det sista anropet syns på sidan. Varför? Hur kan du kontrollera att de två första anropen ändå kördes?
+Testa med tre anrop efter varandra: `visaSlutresultat("Röda stjärnor", 15, 20)`, `visaSlutresultat("Blå bläckfiskar", 9, 20)` och `visaSlutresultat("Gula gänget", 18, 20)`. Bara det sista anropet syns på sidan. Varför? Hur kan du kontrollera att de två första anropen ändå kördes?
 :::

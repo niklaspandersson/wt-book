@@ -108,7 +108,7 @@ Sätt 1 är oftast bättre, eftersom resultatet då kan användas vidare – vis
 **Del B.** Anropet skickar bara ett argument. `namn` får `"Gula gänget"`, men `poäng` får inget argument och får därför värdet `undefined`. Rättat anrop:
 
 ```javascript
-visaLag(lag.namn, lag.poäng);
+visaLag(gula.namn, gula.poäng);
 ```
 
 ## Övning – Förklara koden
@@ -128,42 +128,42 @@ visaLag(lag.namn, lag.poäng);
 ## Övning – Ordna raderna
 
 ```javascript
-function poängtext(namn, poäng) {
+function lagtext(namn, poäng) {
     return `${namn}: ${poäng} poäng`;
 }
-document.querySelector("#resultat").textContent = poängtext("Röda stjärnor", 12);
+document.querySelector("#resultat").textContent = lagtext("Röda stjärnor", 12);
 ```
 
 1. Raderna som inte används:
-   - `function poängtext("namn", "poäng") {` – parametrar ska vara *namn*, inte strängar. Det ger ett `SyntaxError` direkt, och inget i filen körs.
+   - `function lagtext("namn", "poäng") {` – parametrar ska vara *namn*, inte strängar. Det ger ett `SyntaxError` direkt, och inget i filen körs.
    - `` console.log(`${namn}: ${poäng} poäng`); `` – den ger inget felmeddelande, men gör fel sak: texten skrivs ut i stället för att returneras.
 2. Med `console.log` i stället för `return` skrivs `Röda stjärnor: 12 poäng` ut i konsolen, men elementet på sidan blir *tomt*. Funktionen returnerar ingenting, så anropet ersätts av `undefined`, och det är det värdet som tilldelas `textContent`. Många gissar att det ska stå *undefined* på sidan, men `textContent` behandlar `undefined` som "ingen text" och tömmer elementet. (Hade `undefined` slagits ihop med en annan text, som i `` `Att betala: ${prisB} kr` ``, hade ordet *undefined* däremot synts.)
 
 ## Övning – Byt insidan
 
-1. `biljettpris` tar emot ett antal personer och *returnerar* vad de ska betala. `visaPris` tar emot ett antal personer och *visar* priset på sidan, men returnerar ingenting. Den som anropar behöver bara veta funktionernas namn och att de vill ha ett antal personer.
+1. `lagpris` tar emot ett antal personer och *returnerar* vad de ska betala. `visaPris` tar emot ett antal personer och *visar* priset på sidan, men returnerar ingenting. Den som anropar behöver bara veta funktionernas namn och att de vill ha ett antal personer.
 2. Raden `return antal * 40;` ändras till `return antal * 50;`. Inget anrop behöver ändras – utsidan är densamma.
 3. Ja, insidan av `visaPris`:
 
     ```javascript
     function visaPris(antal) {
-        document.querySelector("#resultat").textContent = `${antal} biljetter: ${biljettpris(antal)} kr`;
+        document.querySelector("#resultat").textContent = `${antal} biljetter: ${lagpris(antal)} kr`;
     }
     ```
 
-    Anropen och `biljettpris` är orörda. Det är `visaPris` som bestämmer hur texten ser ut.
+    Anropen och `lagpris` är orörda. Det är `visaPris` som bestämmer hur texten ser ut.
 
-4. Parametrarna hör till funktionens utsida: de är en del av det den som anropar måste känna till. När `biljettpris` får en parameter till måste varje anrop av den skicka med ett pris till – annars får `prisPerPerson` värdet `undefined`, och priset blir `NaN`. I fråga 2 och 3 ändrades bara vad som händer inne i kroppen, och anropen kunde se likadana ut.
+4. Parametrarna hör till funktionens utsida: de är en del av det den som anropar måste känna till. När `lagpris` får en parameter till måste varje anrop av den skicka med ett pris till – annars får `prisPerPerson` värdet `undefined`, och priset blir `NaN`. I fråga 2 och 3 ändrades bara vad som händer inne i kroppen, och anropen kunde se likadana ut.
 
     Raderna som måste ändras:
 
     ```javascript
-    function biljettpris(antal, prisPerPerson) {          // ny parameter
+    function lagpris(antal, prisPerPerson) {          // ny parameter
         return antal * prisPerPerson;                      // använder den
     }
 
     function visaPris(antal, prisPerPerson) {             // ny parameter här också
-        document.querySelector("#resultat").textContent = `Att betala: ${biljettpris(antal, prisPerPerson)} kr`;
+        document.querySelector("#resultat").textContent = `Att betala: ${lagpris(antal, prisPerPerson)} kr`;
     }
 
     visaPris(3, 40);   // alla anrop måste skicka med priset
@@ -171,7 +171,7 @@ document.querySelector("#resultat").textContent = poängtext("Röda stjärnor", 
     visaPris(2, 40);
     ```
 
-    `visaPris` anropar `biljettpris`, så den måste själv få veta priset för att kunna skicka det vidare. Ändringen sprider sig utåt: först `biljettpris`, sedan anropet inne i `visaPris`, sedan `visaPris`s utsida och till sist alla tre anrop längst ned – sex rader, mot en enda i fråga 2. Det är därför det lönar sig att tänka igenom en funktions utsida noga innan den används på många ställen.
+    `visaPris` anropar `lagpris`, så den måste själv få veta priset för att kunna skicka det vidare. Ändringen sprider sig utåt: först `lagpris`, sedan anropet inne i `visaPris`, sedan `visaPris`s utsida och till sist alla tre anrop längst ned – sex rader, mot en enda i fråga 2. Det är därför det lönar sig att tänka igenom en funktions utsida noga innan den används på många ställen.
 
 ## Övning – Funktioner som uppdaterar sidan
 
@@ -180,16 +180,16 @@ function resultattext(poäng, maxPoäng) {
     return `${poäng} av ${maxPoäng} poäng`;
 }
 
-function visaResultat(namn, poäng, maxPoäng) {
+function visaSlutresultat(namn, poäng, maxPoäng) {
     document.querySelector("#lagnamn").textContent = namn;
     document.querySelector("#resultat").textContent = resultattext(poäng, maxPoäng);
 }
 
-visaResultat("Röda stjärnor", 15, 20);
-visaResultat("Blå bläckfiskar", 9, 20);
-visaResultat("Gula gänget", 18, 20);
+visaSlutresultat("Röda stjärnor", 15, 20);
+visaSlutresultat("Blå bläckfiskar", 9, 20);
+visaSlutresultat("Gula gänget", 18, 20);
 ```
 
 Bara resultatet för Gula gänget syns, eftersom varje anrop skriver över det förra – i samma två element. Anropen körs så snabbt efter varandra att du aldrig hinner se de två första.
 
-För att kontrollera att de kördes kan du lägga till en rad med `console.log` i `visaResultat`, till exempel `console.log("visaResultat anropades med", namn);`. Då ser du tre utskrifter i konsolen. Du kan också anropa `resultattext` direkt och skriva ut returvärdet: `console.log(resultattext(15, 20));`.
+För att kontrollera att de kördes kan du lägga till en rad med `console.log` i `visaSlutresultat`, till exempel `console.log("visaSlutresultat anropades med", namn);`. Då ser du tre utskrifter i konsolen. Du kan också anropa `resultattext` direkt och skriva ut returvärdet: `console.log(resultattext(15, 20));`.

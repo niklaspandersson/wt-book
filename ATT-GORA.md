@@ -16,15 +16,13 @@
 
 ## Del I
 
-Kap. 1, 2, 4 och 9–18 är slutgranskade mot CLAUDE.md.
+Kap. 1, 2, 4 och 9–18 är slutgranskade mot CLAUDE.md. Kap. 3, 5, 7 och 8 är genomgångna och stämmer med dem.
 
-- **Slutgranska kap. 3, 5, 6, 7 och 8** på samma sätt som de övriga. Kontrollera särskilt:
-  - kapitelinledningen: lead, motiverande exempel och definition (kap. 5–8; minikapitlen har bara lead och definition);
-  - att övningssidan bara innehåller det exemplen behöver (kap. 6 och 7);
-  - att all kod kan växa i ett `<script>` utan att tömmas, och skriver ut med `console.log` i stället för ett ensamt uttryck som `lag;`;
-  - att mängden kod i övningarna stämmer med grannkapitlen (nya rader i lösningarna: kap. 9 ≈ 20, kap. 10 ≈ 40, kap. 11 ≈ 50, kap. 13 ≈ 40, kap. 14 ≈ 50, kap. 17 ≈ 60, kap. 18 ≈ 55);
-  - att det inte är fler övningar än att studenten kan göra alla;
-  - kap. 5: stegtabellen för kedjade metoder står i brödtexten. Enligt formatet för minikapitel kunde den flyttas till övningen *Spåra strängarna*. Författaren avgör.
+- **Kap. 6 följer äldre konventioner** och behöver en slutgranskning:
+  - koden kan inte växa i ett `<script>`: `rubrik`, `ledtråd`, `lag`, `element` och andra deklareras flera gånger, och flera exempel använder element som inte finns på övningssidan (`#lag-röda`, `#fråga-3`, `.kort`, `#stapel`) utan att säga att de bara ska läsas. Kapitlet saknar rutan *Så provar du koden*;
+  - tolv övningar, mot sju–nio i de andra kapitlen. *Ordna raderna* och *Facit som döljs* använder samma HTML, och *`.style` vs `classList`* upprepar avsnittets råd;
+  - *Egna sidor* saknar de korta stegen som kap. 10–18 har.
+- **Kap. 5, stegtabellen** för kedjade metoder står i brödtexten. Enligt formatet för minikapitel kunde den flyttas till övningen *Spåra strängarna*. Författaren avgör.
 - **Läs Del I i följd** för att se om övergångar och ton håller ihop, särskilt kring minikapitlen.
 - **Kärn- och extraövningar.** Varje kapitels övningar ska delas i kärna och extra. En möjlig regel: läsövningarna (förutsäg, spåra, felet, förklara, Parsons) plus en övning som ändrar eller bygger är kärna, resten extra. En kärnövning får aldrig kräva en extraövning. I kap. 18 kan *Bygg vidare på bollen* bli extra.
 - **Inlämning 2** bygger på arrayer av objekt, delegering och timers (OUTLINE.md). Övningarna i kap. 17 och 18 undviker medvetet reaktionsspel och quiz med tidsgräns, så att de inte löser inlämningen. Håll det så.
