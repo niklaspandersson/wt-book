@@ -2,7 +2,7 @@
 
 Öppna punkter för boken. Inaktuella hänvisningar mellan kapitel står i [INAKTUELLA-HANVISNINGAR.md](INAKTUELLA-HANVISNINGAR.md). Stryk en punkt när den är åtgärdad.
 
-## Före kursstart
+## Före nästa kursstart, webbteknik 2
 
 - **Kontrollera i en riktig webbläsare.** Lösningarna är testkörda med Node.js och jsdom, men följande går inte att testa där:
   - övning 1.6: Chromes spärr mot inklistring i konsolen (`allow pasting`);
@@ -37,13 +37,17 @@ Förslag, inga beslut.
 
 ## Del II–III
 
+Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Föreslagen omstrukturering av Del II–IV*). Skriv dem i kursens ordning, vecka 2–4 först. Kursen startar 18 januari 2027.
+
 - **`kap-animationer.qmd`** kommer troligen inte med i första upplagan. Kapitlet är inte granskat mot mallen. Tas det bort hänvisar fortfarande `del1-sammanfattning.qmd` (rad 13) och kapitellistan i `_quarto.yml` till det.
-- **`kap-handelser-djupet.qmd`** överlappar kap. 17: bubbling och delegering förklaras redan i Del I. Kapitlet behöver bara propageringens faser, `preventDefault` och `removeEventListener`.
-- **`kap-objekt.qmd`** följer inte mallen fullt ut:
-  - rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*, och hänvisningen till den i övningarna ändras;
-  - i *Vad säger felet?* är snutt B (`pong`) ett stavfel, och A (`lag[2]` utanför arrayen) upprepar kap. 14. Byt mot fel som hör till objekt;
-  - avsnittet *Egna sidor* ska ge stegen på plats i kortform (som kap. 14 och 17) i stället för att hänvisa till kap. 9.
-- **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation.
+- **`kap-handelser-djupet.qmd` upplöses.** Bubbling och delegering finns i kap. 17. `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta. Ta bort kapitlet ur `_quarto.yml` när det är gjort.
+- **`kap-objekt.qmd` delas upp.** Dataavsnitten (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, referenser) blir *Objekt som data* (vecka 3), tillsammans med `?.`, `??` och `map`. *Egna metoder* med `this` flyttar till *Klasser* (vecka 5). Vid omskrivningen gäller också de gamla anmärkningarna: rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*; i *Vad säger felet?* är snutt B (`pong`) ett stavfel och A (`lag[2]`) upprepar kap. 14; *Egna sidor* ska ge stegen på plats i kortform.
+- **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation. Rätta när kapitlet går upp i *Klasser*.
+- **Övningar i Del II–III.** Merparten av övningarna i Webbteknik 3 ligger i laborationerna. Kapitlen behöver främst läsövningarna (förutsäg, spåra, felet, förklara, Parsons) och lämnar skrivandet åt laborationerna. Bestäm om kapitlen ändå ska ha lösningsfiler som Del I, och för in regeln i CLAUDE.md.
+
+## Kurssidan för Webbteknik 3
+
+Kurssidan (repot `coursesite`, monterat i `/workspaces/coursesite`) och boken uppdateras parallellt. Veckoplanen bestäms av kurssidans `public/schedule.json` (se OUTLINE.md). Öppna punkter för laborationerna och kurssidan står i kurssidans `ATT-GORA.md`.
 
 ## Material som väntar på ett kapitel
 
@@ -58,10 +62,10 @@ Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen d
 - ***Funktioner på djupet*** (Del III):
   - funktionsuttryck (`const f = function (…) { … }`) och skillnaden i hoisting mot deklarationer;
   - standardvärden för parametrar (förklaras redan i en mening i `kap-oop.qmd`);
-  - att en metod skriven som pilfunktion saknar eget `this` (kapitlet *Objekt* säger det i en mening).
+  - att en metod skriven som pilfunktion saknar eget `this` (kapitlet *Objekt* säger det i en mening; flyttar med metoderna till *Klasser*).
 - ***Felhantering och robusthet***, eller fetch- och API-kapitlen:
   - kortslutning, att `&&` och `||` returnerar operander, och `värde || standard` med fallgropen `0 || 10`;
-  - `??` och `?.`, som löser samma problem utan fallgropen;
+  - `??` och `?.` tas upp i *Objekt som data* (Webbteknik 3, vecka 3). Kortslutningen ovan kan jämföras med `??` där;
   - `delete` och operatorn `in`, om de behövs.
 - **`Date` och klockan** (se OUTLINE.md, *Öppna frågor*): rutan om `Date`-objektet, klockan med `getHours()` och `padStart`, och övningarna *Fördröjd hälsning*, *Digital klocka* (med stoppur) och *Nedräkning med input*. Allt finns i `kap-tid-animationer.qmd` i commit `6b9bfb8`.
 - **Finns inte i Del I:** `switch`, `do...while` och nästlade loopar. Om ett senare kapitel behöver dem förklaras de där.

@@ -42,6 +42,10 @@ Project documents in the repository root:
 
 Keep these documents current: strike items when they are done, and do not keep logs of finished work. Git history records what changed.
 
+Claude's memory and session history live inside the dev container and are lost when it is rebuilt. Record decisions, plans and review results that should outlast the session in these documents, not in memory.
+
+The course site for Webbteknik 3 (repository `coursesite`, mounted at `/workspaces/coursesite`) is updated in parallel with the book. Its week plan (`public/schedule.json`) decides which chapters belong to which week, and its own `ATT-GORA.md` holds the open items for the labs.
+
 ## Content Plan
 
 See [OUTLINE.md](OUTLINE.md) for the full chapter plan. The book is organized into four parts:

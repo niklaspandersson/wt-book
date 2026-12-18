@@ -25,7 +25,7 @@
 
 * [X] Kap. ?? – DOM-traversering *(parentElement, children, siblings, closest, dataset)*
 * [X] Kap. ?? – Skapa och ändra element *(createElement, append, remove, insertAdjacentHTML, flytta element, cloneNode)*
-* [X] Kap. ?? – Händelser på djupet *(propagering, delegation, preventDefault, removeEventListener)*
+* [X] Kap. ?? – Händelser på djupet *(propagering, delegation, preventDefault, removeEventListener; upplöses, se Föreslagen omstrukturering)*
 * [X] Kap. ?? – Drag and drop *(draggable, DataTransfer, dragstart/dragover/drop, sortering, tillgänglighet)*
 * [X] Kap. ?? – Javascript och media: bilder, ljud och video
 * [X] Kap. ?? – Animationer *(CSS-transitions och `@keyframes`, steg med `setTimeout`, `transitionend`, `requestAnimationFrame`, tidsbaserad animering, easing; inte granskat mot mallen, troligen inte med i första upplagan)*
@@ -41,14 +41,14 @@
 **Del III – Fördjupning: språket på djupet**
 *(tematisk, ordning öppen)*
 
-* [X] Kap. ?? – Objekt *(granskat: repetition, arrayer av objekt, referenser med pilbild, objekt som argument, nästlade objekt, hakparentesnotation och for...in, egna metoder med this, kiosken som löst exempel; Object.keys/values/entries flyttade till destructuring-kapitlet)*
+* [X] Kap. ?? – Objekt *(granskat: repetition, arrayer av objekt, referenser med pilbild, objekt som argument, nästlade objekt, hakparentesnotation och for...in, egna metoder med this, kiosken som löst exempel; Object.keys/values/entries flyttade till destructuring-kapitlet; delas upp: dataavsnitten blir *Objekt som data*, metoderna och this flyttar till *Klasser*)*
 * [X] Kap. ?? – Moduler: att organisera sin kodbas
 * [X] Kap. ?? – Objektorienterad programmering (klasser, inkapsling, komposition)
 * [X] Kap. ?? – Destructuring och spread
 * [X] Kap. ?? – Arv och polymorfism
 * Kap. ?? – Funktioner på djupet: closures och higher-order-funktioner
 * Kap. ?? – Asynkron programmering: promises och async/await
-* Kap. ?? – Funktionell arraytransformation: map, filter och find
+* Kap. ?? – Funktionell arraytransformation: map, filter och find *(map i Objekt som data, find och filter i ett eget kort kapitel vid formulären)*
 * Kap. ?? – Felhantering och robusthet
 
 **Del IV – Hantverk och arbetsmetodik**
@@ -66,7 +66,7 @@
 
 # Kursplaner (utkast)
 
-> **Utkast.** Veckoplanen för Webbteknik 2 är beslutad, men minikapitlens innehåll och placering kan justeras. Planen för Webbteknik 3 är ett förslag. Kapitelnamnen i Del II–IV är föreslagna och finns ännu inte i `_quarto.yml`.
+> **Utkast.** Veckoplanen för Webbteknik 2 är beslutad, men minikapitlens innehåll och placering kan justeras. Veckoplanen för Webbteknik 3 är beslutad och finns på kurssidan. Kapitelnamnen i Del II–IV är föreslagna och finns ännu inte i `_quarto.yml`.
 
 Boken ska användas i två kurser vid Linnéuniversitetet: **Webbteknik 2** (1ME322) och **Webbteknik 3** (1ME323). Båda är 7,5 hp och går på halvfart, tio veckor à 20 timmar.
 
@@ -107,30 +107,39 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 ## Webbteknik 3
 
-**Förutsättningar:** inga lov. Vecka 5 och vecka 10 är examinationsveckor. Kursplanens moment: strukturering av kod och data i objekt, DOM-manipulering, XML och JSON, asynkron kommunikation (AJAX), API-programmering, optimering (SEO, WPO, analys av användning), lokal webbserver.
+**Veckoplanen finns på kurssidan.** Kurssidans `public/schedule.json` (repot `1me323/coursesite`, publicerat på [medieteknik.lnu.se/wt3](https://medieteknik.lnu.se/wt3)) bestämmer veckornas innehåll, laborationer, läsanvisningar och deadlines. Här står bara vilka kapitel i boken som hör till varje vecka och varför ordningen ser ut som den gör. Ändras planen, ändra `schedule.json` först och sedan tabellen nedan.
 
-| Vecka | Kapitel | Inlämning |
-|---|---|---|
-| 1 | Moduler (med lokal webbserver), Git och GitHub | |
-| 2 | Objekt, JSON och webblagring (med XML som jämförelse) | |
-| 3 | Skapa och ta bort element, Händelser och DOM-trädet | |
-| 4 | Asynkron JavaScript och fetch (med `try`/`catch`) | **Uppgift 1** |
-| 5 | Examination | |
-| 6 | Klasser, Arraymetoder (`find`, `filter`, `map`) | |
-| 7 | Formulär och validering | |
-| 8 | HTTP, REST och webb-API:er | **Uppgift 2**, slutuppgiften delas ut |
-| 9 | Optimering, SEO och webbprestanda | |
-| 10 | Examination | **Slutuppgift** |
+**Förutsättningar:** inga lov. Vecka 9 är eget arbete med slutuppgiften och vecka 10 examination. Merparten av övningarna ligger i kursens laborationer, inte i bokens *Övningar*. Kapitlen behöver därför främst läsövningar (förutsäg, spåra, felet, Parsons), medan laborationerna står för att skriva kod. Kursplanens moment: strukturering av kod och data i objekt, DOM-manipulering, XML och JSON, asynkron kommunikation (AJAX), API-programmering, optimering (SEO, WPO, analys av användning), lokal webbserver.
 
-Tolv kapitel på åtta undervisningsveckor. JSON kommer före fetch, så att `JSON.parse` och `JSON.stringify` kan läras med `localStorage` utan nätverk och utan asynkron kod – en ny idé i taget. Fetch får en egen vecka eftersom det är kursens svåraste moment. I vecka 4 visar studenterna hämtad data med `for...of` och `createElement`; arraymetoderna kommer i vecka 6 och används på API-data i vecka 8. Vecka 7 har bara ett kapitel och är kursens enda utrymme för mer innehåll.
+| Vecka | Tema | Kapitel | Deadline |
+|---|---|---|---|
+| 1 | Strukturering av kod | Moduler (med lokal webbserver), Git och GitHub | |
+| 2 | DOM-manipulation | Skapa och ta bort element, DOM-trädet | |
+| 3 | Strukturering av data | Objekt som data, JSON och webblagring | **1:** uppgift 1 |
+| 4 | Asynkron kommunikation | Asynkron JavaScript och fetch | **2:** uppgift 2 |
+| 5 | Objektorienterad programmering | Klasser | |
+| 6 | Formulär, sökning och validering | Formulär och validering, Söka och filtrera | |
+| 7 | API och webbtjänster | HTTP, REST och webb-API:er | **3:** uppgift 3 |
+| 8 | Optimering och SEO | Optimering, SEO och webbprestanda (+ revert och reset i Git-kapitlet) | |
+| 9 | Eget arbete med slutuppgiften | | |
+| 10 | Examination | | **4** |
+
+**Ordningen och uppgifterna:**
+
+- *DOM före data.* Uppgift 1 (deadline vecka 3) kräver att navigering och kort genereras med JavaScript från data, så att skapa element kommer i vecka 2. Att lagra en lista i `localStorage` och att visa hämtad data förutsätter också att sidan kan byggas från data.
+- *JSON före fetch.* `JSON.parse` och `JSON.stringify` lärs med `localStorage`, utan nätverk och utan asynkron kod – en ny idé i taget. Uppgift 2 (kundvagn i `localStorage`, deadline vecka 4) behöver det i vecka 3.
+- *`map` och `??`/`?.` i vecka 3,* tillsammans med objekt och egenskaper som de oftast används med. *`find` och `filter` i vecka 6,* där formulär för sökning och filtrering ger dem en naturlig tillämpning (ett sökfält, en `<select>` vars `value` är ett id). Uppgift 2 kommer före `find`; att hitta en vara i kundvagnen görs med en `for...of`-loop från Webbteknik 2.
+- *Fetch får en egen vecka* eftersom det är kursens svåraste moment, med `try`/`catch` som felhantering. `throw` och egna fel kommer i vecka 6, där valideringen i en klass behöver dem.
+- *`this` hör till klasserna,* inte till objektkapitlet. Metoder i objektlitteraler är ett kort steg på vägen till klasser.
+- *Uppgift 3* (turneringsgeneratorn: moduler, fetch av JSON, en klass med privata fält och getters, `map`, `??`) har allt den behöver efter vecka 5.
 
 **Kursplanens moment och kapitlen:**
 
 | Moment | Kapitel |
 |---|---|
-| Strukturering av kod och data i objekt | Objekt, Klasser, Moduler |
-| DOM-manipulering | Skapa och ta bort element, Händelser och DOM-trädet |
-| XML och JSON | JSON och webblagring (XML som avsnitt: samma data i båda formaten, `DOMParser`) |
+| Strukturering av kod och data i objekt | Moduler, Objekt som data, Klasser |
+| DOM-manipulering | Skapa och ta bort element, DOM-trädet |
+| XML och JSON | JSON och webblagring (XML som avsnitt) |
 | Asynkron kommunikation, AJAX | Asynkron JavaScript och fetch |
 | API-programmering | HTTP, REST och webb-API:er |
 | Optimering, SEO, WPO, analys av användning | Optimering, SEO och webbprestanda |
@@ -138,38 +147,40 @@ Tolv kapitel på åtta undervisningsveckor. JSON kommer före fetch, så att `JS
 
 **Jämfört med förra kursomgången (2025/26):**
 
-- *Kvar:* moduler, Git (med revert/reset), objekt med metoder och `this`, `localStorage`, JSON och XML-översikt, fetch och async/await, klasser med privata fält och getters/setters, `find`/`filter`/`map`, `??` och `?.`, formulär, `try`/`catch`, `URLSearchParams`, kartintegration med Leaflet, SEO och Lighthouse.
-- *Flyttat till Webbteknik 2:* pilfunktioner och ternäroperatorn.
-- *Nytt från Webbteknik 2:* DOM-trädet och traversering, händelsebubbling och delegering. Att skapa element fanns i båda kurserna förra året och samlas nu här.
+- *Kvar:* moduler, Git (med revert/reset), objekt, `localStorage`, JSON och XML-översikt, fetch och async/await, klasser med `this`, privata fält och getters/setters, `find`/`filter`/`map`, `??` och `?.`, formulär, `try`/`catch`, `URLSearchParams`, kartintegration med Leaflet, SEO och Lighthouse.
+- *Flyttat till Webbteknik 2:* pilfunktioner och ternäroperatorn (laboration 3a och 2e utgår), grunderna om objekt och arrayer av objekt, händelsebubbling och delegering.
+- *Nytt från Webbteknik 2:* DOM-trädet och traversering (`closest`, `dataset`), att skapa och ta bort element, formulärens händelser (`input`, `change`).
 
 ## Föreslagen omstrukturering av Del II–IV
 
-| Föreslaget kapitel | Del | Bygger på | Arbete | Kurs |
+| Föreslaget kapitel | Vecka | Del | Bygger på | Arbete |
 |---|---|---|---|---|
-| Skapa och ta bort element | II | `kap-skapa-element.qmd` | Omskrivning | WT3 |
-| Händelser och DOM-trädet | II | `kap-handelser-djupet.qmd` + `kap-dom-traversering.qmd` | Sammanslagning | WT3 |
-| Formulär och validering | II | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`; material från Del I i ATT-GORA.md) | WT3 |
-| JSON och webblagring | II | – | Nytt (med XML-avsnitt) | WT3 |
-| Asynkron JavaScript och fetch | II | – | Nytt (med felhantering) | WT3 |
-| HTTP, REST och webb-API:er | II | – | Nytt (`URLSearchParams`, `??` och `?.` för saknade värden, Leaflet som exempel på ett bibliotek, `textContent` för data utifrån) | WT3 |
-| Optimering, SEO och webbprestanda | II | – | Nytt (Lighthouse) | WT3 |
-| Objekt | III | `kap-objekt.qmd` | Granskat | WT3 |
-| Moduler | III | `kap-moduler.qmd` | Omskrivning | WT3 |
-| Klasser | III | `kap-oop.qmd` + `kap-arv.qmd` | Sammanslagning (arv som avsnitt) | WT3 |
-| Arraymetoder: find, filter och map | III | – | Nytt | WT3 |
-| Git och GitHub | IV | – | Nytt (revert/reset, GitHub Pages för webbpublicering) | WT3 |
+| Moduler | 1 | III | `kap-moduler.qmd` | Omskrivning |
+| Git och GitHub | 1, 8 | IV | – | Nytt (GitHub Pages; revert och reset som eget avsnitt till vecka 8) |
+| Skapa och ta bort element | 2 | II | `kap-skapa-element.qmd` | Omskrivning (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
+| DOM-trädet | 2 | II | `kap-dom-traversering.qmd` | Omskrivning (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
+| Objekt som data | 3 | III | `kap-objekt.qmd` (dataavsnitten) | Omskrivning (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, `?.` och `??`, referenser, `map`) |
+| JSON och webblagring | 3 | II | – | Nytt (med XML-avsnitt; `JSON.parse` ger alltid ett nytt objekt) |
+| Asynkron JavaScript och fetch | 4 | II | – | Nytt (med `try`/`catch`) |
+| Klasser | 5 | III | `kap-oop.qmd` + `kap-arv.qmd` + metoderna och `this` ur `kap-objekt.qmd` | Sammanslagning (arv som avsnitt) |
+| Formulär och validering | 6 | II | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`, `throw`; material från Del I i ATT-GORA.md) |
+| Söka och filtrera: `find` och `filter` | 6 | III | – | Nytt, kort kapitel före formulärkapitlet (eller avsnitt i det) |
+| HTTP, REST och webb-API:er | 7 | II | – | Nytt (`URLSearchParams`, Leaflet som exempel på ett bibliotek, `textContent` för data utifrån) |
+| Optimering, SEO och webbprestanda | 8 | II | – | Nytt (Lighthouse) |
+
+`kap-handelser-djupet.qmd` upplöses: bubbling och delegering finns i kap. 17, `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta.
 
 **Utanför kurserna**, kvar som valfria kapitel eller fördelade som avsnitt:
 
 - Media (bilder, ljud och video) och Drag and drop – valfria kapitel. *Animationer* (`kap-animationer.qmd`) kommer troligen inte med i första upplagan.
 - Destructuring och spread – blir korta avsnitt där det behövs, till exempel när data plockas ur ett API-svar.
 - Closures och higher-order-funktioner – används inte i kurserna.
-- Säkerhet och felhantering – blir avsnitt i fetch- och API-kapitlen.
+- Säkerhet och felhantering – blir avsnitt i fetch-, formulär- och API-kapitlen.
 - Webb-API:er: en översikt – går upp i HTTP-kapitlet.
 
 ## Öppna frågor
 
-1. **Ljud och drag and drop** fanns i Webbteknik 2 förra året men ryms inte i någon av kurserna nu. Ska något av dem tillbaka? Webbteknik 3 har utrymme i vecka 7, men inget av dem står i kursplanen.
+1. **Ljud och drag and drop** fanns i Webbteknik 2 förra året men ryms inte i någon av kurserna nu. Ska något av dem tillbaka? Webbteknik 3 har inget utrymme kvar, och inget av dem står i kursplanen.
 2. **Felsökning** står i kursplanen för Webbteknik 2, men felsökningskapitlet i Del IV är inte skrivet. Tills vidare täcks det av övningarna *Vad säger felet?* och av vecka 9.
 3. **`Date`** fanns i Webbteknik 2 förra året (klockan), men finns inte i Del I. Ska det in i *Timers*, till exempel som en *Bra att veta*-ruta och en övning, eller vänta till ett senare kapitel? Materialet står i ATT-GORA.md.
 4. **Kursplanen för Webbteknik 3** anger W3Schools och MDN som kurslitteratur. Boken behöver läggas till vid nästa revidering.
