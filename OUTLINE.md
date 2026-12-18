@@ -148,7 +148,7 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 **Jämfört med förra kursomgången (2025/26):**
 
 - *Kvar:* moduler, Git (med revert/reset), objekt, `localStorage`, JSON och XML-översikt, fetch och async/await, klasser med `this`, privata fält och getters/setters, `find`/`filter`/`map`, `??` och `?.`, formulär, `try`/`catch`, `URLSearchParams`, kartintegration med Leaflet, SEO och Lighthouse.
-- *Flyttat till Webbteknik 2:* pilfunktioner och ternäroperatorn (laboration 3a och 2e utgår), grunderna om objekt och arrayer av objekt, händelsebubbling och delegering.
+- *Flyttat till Webbteknik 2:* pilfunktioner och ternäroperatorn (laborationerna om dem, nu ex a och ex b på kurssidan, står inte längre i schemat), grunderna om objekt och arrayer av objekt, händelsebubbling och delegering.
 - *Nytt från Webbteknik 2:* DOM-trädet och traversering (`closest`, `dataset`), att skapa och ta bort element, formulärens händelser (`input`, `change`).
 
 ## Föreslagen omstrukturering av Del II–IV
