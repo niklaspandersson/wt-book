@@ -10,8 +10,6 @@ De två spåren är oskiljaktiga i praktiken: du behöver språket för att kunn
 
 ## Vad kommer härnäst?
 
-**Del II — Webben som plattform** fortsätter det andra spåret: att röra sig i DOM-trädet (kapitel [-@sec-dom-traversering]), att skapa och ta bort element (kapitel [-@sec-skapa-element]), händelser på djupet (kapitel [-@sec-events-deep]), drag and drop (kapitel [-@sec-drag-and-drop]), bilder, ljud och video (kapitel [-@sec-media]) och animationer (kapitel [-@sec-animationer]).
+**Del II — Datadrivna webbsidor** bygger vidare på båda spåren. Sidorna du bygger växer, och koden delas upp i flera filer med moduler (kapitel [-@sec-moduler]). I stället för att ändra element som redan finns i HTML-koden skapar du dem med JavaScript utifrån data (kapitel [-@sec-skapa-element]) och rör dig i DOM-trädet mellan dem (kapitel [-@sec-dom-traversering]). Kapitlen i Del II bygger på varandra i samma ordning som i Del I.
 
-**Del III — JavaScript på djupet** fortsätter det första spåret: objekt på djupet (kapitel [-@sec-objekt]), moduler (kapitel [-@sec-moduler]), objektorienterad programmering och arv (kapitel [-@sec-oop] och [-@sec-arv]) och destructuring (kapitel [-@sec-destructuring]).
-
-Till skillnad från Del I, där kapitlen byggde på varandra i en bestämd ordning, är kapitlen i Del II och Del III mer fristående. Du behöver inte läsa dem från början till slut — välj det som intresserar dig eller som din kurs kräver. Om ett kapitel förutsätter kunskap utöver det du lärt dig i Del I anges det tydligt i kapitlets inledning.
+**Del III — Fördjupning** samlar kapitel som du kan läsa när du behöver dem, till exempel om bilder, ljud och video (kapitel [-@sec-media]) och drag and drop (kapitel [-@sec-drag-and-drop]).

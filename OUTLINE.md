@@ -1,4 +1,4 @@
-**Del I – Grunden: det du behöver för att komma igång**
+**Del I – Interaktiva webbsidor** (Webbteknik 2)
 *(kronologisk progression; alla kapitel skrivna, kap. 3 och 5–8 återstår att slutgranska, se ATT-GORA.md)*
 
 * [X] Kap. 1 – JavaScript och webbläsaren *(webbens tre språk, vad är programmering, programmeringsspråk och syntax, konsolen, uttryck och satser, felmeddelanden, en första titt på script-elementet)*
@@ -20,42 +20,34 @@
 * [X] Kap. 17 – Händelser och många element *(`querySelectorAll`, lyssnare i en loop, bubbling, `e.target` och `e.currentTarget`, delegering, quizknapparna som löst exempel)*
 * [X] Kap. 18 – Timers *(`setTimeout`, `clearTimeout`, `setInterval`, `clearInterval`, en enkel animation med `setInterval`, nedräkningen som löst exempel)*
 
-**Del II – Fördjupning: webben som plattform**
-*(tematisk, ordning öppen)*
+**Del II – Datadrivna webbsidor** (Webbteknik 3)
+*(kronologisk progression i kursens ordning, som Del I; kapitelplanen står i tabellen under* Webbteknik 3*)*
 
-* [X] Kap. ?? – DOM-traversering *(parentElement, children, siblings, closest, dataset)*
-* [X] Kap. ?? – Skapa och ändra element *(createElement, append, remove, insertAdjacentHTML, flytta element, cloneNode)*
-* [X] Kap. ?? – Händelser på djupet *(propagering, delegation, preventDefault, removeEventListener; upplöses, se Föreslagen omstrukturering)*
-* [X] Kap. ?? – Drag and drop *(draggable, DataTransfer, dragstart/dragover/drop, sortering, tillgänglighet)*
-* [X] Kap. ?? – Javascript och media: bilder, ljud och video
-* [X] Kap. ?? – Animationer *(CSS-transitions och `@keyframes`, steg med `setTimeout`, `transitionend`, `requestAnimationFrame`, tidsbaserad animering, easing; inte granskat mot mallen, troligen inte med i första upplagan)*
-* Kap. ?? – Formulär och användarinmatning *(form-element, `input`/`change`, `<select>`, kryssrutor och `checked`, submit och `preventDefault`, validering; material från Del I väntar i ATT-GORA.md)*
+* [ ] Moduler *(`kap-moduler.qmd`, omskrivning för vecka 1)*
+* [ ] Skapa och ta bort element *(`kap-skapa-element.qmd`, omskrivning för vecka 2)*
+* [ ] DOM-trädet *(`kap-dom-traversering.qmd`, omskrivning för vecka 2)*
+* Objekt som data *(vecka 3)*
+* JSON och webblagring *(vecka 3)*
+* Asynkron JavaScript och fetch *(vecka 4)*
+* Klasser *(vecka 5)*
+* Söka och filtrera: `find` och `filter` *(vecka 6)*
+* Formulär och validering *(vecka 6)*
+* HTTP, REST och webb-API:er *(vecka 7)*
+* Optimering, SEO och webbprestanda *(vecka 8)*
 
-* Kap. ?? – Webblagring: localStorage och sessionStorage
-* Kap. ?? – Fetch, JSON och datautbyte
-* Kap. ?? – HTTP på djupet: REST, webb-API:er och query-parametrar
-* Kap. ?? – Webb-API:er: en översikt
-* Kap. ?? – Säkerhet på webben
-* Kap. ?? – Optimering, SEO och webbprestanda
+**Del III – Fördjupning**
+*(fristående kapitel utanför kurserna, och kapitel som väntar på att gå upp i Del II)*
 
-**Del III – Fördjupning: språket på djupet**
-*(tematisk, ordning öppen)*
-
-* [X] Kap. ?? – Objekt *(granskat: repetition, arrayer av objekt, referenser med pilbild, objekt som argument, nästlade objekt, hakparentesnotation och for...in, egna metoder med this, kiosken som löst exempel; Object.keys/values/entries flyttade till destructuring-kapitlet; delas upp: dataavsnitten blir *Objekt som data*, metoderna och this flyttar till *Klasser*)*
-* [X] Kap. ?? – Moduler: att organisera sin kodbas
-* [X] Kap. ?? – Objektorienterad programmering (klasser, inkapsling, komposition)
-* [X] Kap. ?? – Destructuring och spread
-* [X] Kap. ?? – Arv och polymorfism
-* Kap. ?? – Funktioner på djupet: closures och higher-order-funktioner
-* Kap. ?? – Asynkron programmering: promises och async/await
-* Kap. ?? – Funktionell arraytransformation: map, filter och find *(map i Objekt som data, find och filter i ett eget kort kapitel vid formulären)*
-* Kap. ?? – Felhantering och robusthet
-
-**Del IV – Hantverk och arbetsmetodik**
-*(tematisk)*
-
-* Kap. ?? – Versionshantering med Git och GitHub
-* Kap. ?? – Felsökning och debugging
+* [X] Objekt *(delas upp: dataavsnitten blir* Objekt som data*, metoderna och `this` flyttar till* Klasser*)*
+* [X] Objektorienterad programmering och Arv och polymorfism *(går upp i* Klasser*)*
+* [X] Destructuring och spread *(blir korta avsnitt där det behövs)*
+* [X] Händelser på djupet *(upplöses, se nedan)*
+* [X] Drag and drop
+* [X] Javascript och media: bilder, ljud och video
+* [X] Animationer *(inte granskat mot mallen, troligen inte med i första upplagan)*
+* Funktioner på djupet: closures och higher-order-funktioner
+* Versionshantering med Git och GitHub *(inte till VT27: kursen läser Pro Git, kapitel 1–2)*
+* Felsökning och debugging
 
 **Lösningar** – lösningsförslag till alla övningar och Stanna upp-frågor i Del I (`losn01-…` till `losn18-…`, med inledningen `losningar.qmd`), som en egen del efter Del III. Konventionerna står i CLAUDE.md.
 
@@ -66,7 +58,9 @@
 
 # Kursplaner (utkast)
 
-> **Utkast.** Veckoplanen för Webbteknik 2 är beslutad, men minikapitlens innehåll och placering kan justeras. Veckoplanen för Webbteknik 3 är beslutad och finns på kurssidan. Kapitelnamnen i Del II–IV är föreslagna och finns ännu inte i `_quarto.yml`.
+> **Utkast.** Veckoplanen för Webbteknik 2 är beslutad, men minikapitlens innehåll och placering kan justeras. Veckoplanen för Webbteknik 3 är beslutad och finns på kurssidan. Kapitelnamnen i Del II är föreslagna; bara de skrivna kapitlen finns i `_quarto.yml`.
+
+Boken följer kurserna: Del I är Webbteknik 2 och Del II Webbteknik 3, i kursernas ordning. Kursernas veckoteman ger delarna en egen logik, så att boken går att läsa i följd även utanför kurserna. Del III samlar det som inte hör till någon av kurserna.
 
 Boken ska användas i två kurser vid Linnéuniversitetet: **Webbteknik 2** (1ME322) och **Webbteknik 3** (1ME323). Båda är 7,5 hp och går på halvfart, tio veckor à 20 timmar.
 
@@ -113,14 +107,14 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 | Vecka | Tema | Kapitel | Deadline |
 |---|---|---|---|
-| 1 | Strukturering av kod | Moduler (med lokal webbserver), Git och GitHub | |
+| 1 | Strukturering av kod | Moduler (med lokal webbserver); Git läses i Pro Git | |
 | 2 | DOM-manipulation | Skapa och ta bort element, DOM-trädet | |
 | 3 | Strukturering av data | Objekt som data, JSON och webblagring | **1:** uppgift 1 |
 | 4 | Asynkron kommunikation | Asynkron JavaScript och fetch | **2:** uppgift 2 |
 | 5 | Objektorienterad programmering | Klasser | |
 | 6 | Formulär, sökning och validering | Formulär och validering, Söka och filtrera | |
 | 7 | API och webbtjänster | HTTP, REST och webb-API:er | **3:** uppgift 3 |
-| 8 | Optimering och SEO | Optimering, SEO och webbprestanda (+ revert och reset i Git-kapitlet) | |
+| 8 | Optimering och SEO | Optimering, SEO och webbprestanda; revert och reset läses i Pro Git | |
 | 9 | Eget arbete med slutuppgiften | | |
 | 10 | Examination | | **4** |
 
@@ -151,22 +145,21 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 - *Flyttat till Webbteknik 2:* pilfunktioner och ternäroperatorn (laborationerna om dem, nu ex a och ex b på kurssidan, står inte längre i schemat), grunderna om objekt och arrayer av objekt, händelsebubbling och delegering.
 - *Nytt från Webbteknik 2:* DOM-trädet och traversering (`closest`, `dataset`), att skapa och ta bort element, formulärens händelser (`input`, `change`).
 
-## Föreslagen omstrukturering av Del II–IV
+## Kapitlen i Del II
 
-| Föreslaget kapitel | Vecka | Del | Bygger på | Arbete |
-|---|---|---|---|---|
-| Moduler | 1 | III | `kap-moduler.qmd` | Omskrivning |
-| Git och GitHub | 1, 8 | IV | – | Nytt (GitHub Pages; revert och reset som eget avsnitt till vecka 8) |
-| Skapa och ta bort element | 2 | II | `kap-skapa-element.qmd` | Omskrivning (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
-| DOM-trädet | 2 | II | `kap-dom-traversering.qmd` | Omskrivning (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
-| Objekt som data | 3 | III | `kap-objekt.qmd` (dataavsnitten) | Omskrivning (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, `?.` och `??`, referenser, `map`) |
-| JSON och webblagring | 3 | II | – | Nytt (med XML-avsnitt; `JSON.parse` ger alltid ett nytt objekt) |
-| Asynkron JavaScript och fetch | 4 | II | – | Nytt (med `try`/`catch`) |
-| Klasser | 5 | III | `kap-oop.qmd` + `kap-arv.qmd` + metoderna och `this` ur `kap-objekt.qmd` | Sammanslagning (arv som avsnitt) |
-| Formulär och validering | 6 | II | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`, `throw`; material från Del I i ATT-GORA.md) |
-| Söka och filtrera: `find` och `filter` | 6 | III | – | Nytt, kort kapitel före formulärkapitlet (eller avsnitt i det) |
-| HTTP, REST och webb-API:er | 7 | II | – | Nytt (`URLSearchParams`, Leaflet som exempel på ett bibliotek, `textContent` för data utifrån) |
-| Optimering, SEO och webbprestanda | 8 | II | – | Nytt (Lighthouse) |
+| Föreslaget kapitel | Vecka | Bygger på | Arbete |
+|---|---|---|---|
+| Moduler | 1 | `kap-moduler.qmd` | Omskrivning (inleder Del II: skriptfiler, `type="module"`, Live Server, engelska namn) |
+| Skapa och ta bort element | 2 | `kap-skapa-element.qmd` | Omskrivning (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
+| DOM-trädet | 2 | `kap-dom-traversering.qmd` | Omskrivning (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
+| Objekt som data | 3 | `kap-objekt.qmd` (dataavsnitten) | Omskrivning (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, `?.` och `??`, referenser, `map`) |
+| JSON och webblagring | 3 | – | Nytt (med XML-avsnitt; `JSON.parse` ger alltid ett nytt objekt) |
+| Asynkron JavaScript och fetch | 4 | – | Nytt (med `try`/`catch`) |
+| Klasser | 5 | `kap-oop.qmd` + `kap-arv.qmd` + metoderna och `this` ur `kap-objekt.qmd` | Sammanslagning (arv som avsnitt) |
+| Formulär och validering | 6 | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`, `throw`; material från Del I i ATT-GORA.md) |
+| Söka och filtrera: `find` och `filter` | 6 | – | Nytt, kort kapitel före formulärkapitlet (eller avsnitt i det) |
+| HTTP, REST och webb-API:er | 7 | – | Nytt (`URLSearchParams`, Leaflet som exempel på ett bibliotek, `textContent` för data utifrån) |
+| Optimering, SEO och webbprestanda | 8 | – | Nytt (Lighthouse) |
 
 `kap-handelser-djupet.qmd` upplöses: bubbling och delegering finns i kap. 17, `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta.
 
@@ -175,12 +168,13 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 - Media (bilder, ljud och video) och Drag and drop – valfria kapitel. *Animationer* (`kap-animationer.qmd`) kommer troligen inte med i första upplagan.
 - Destructuring och spread – blir korta avsnitt där det behövs, till exempel när data plockas ur ett API-svar.
 - Closures och higher-order-funktioner – används inte i kurserna.
+- Git och GitHub – kursen läser Pro Git VT27. Ett kapitel kan skrivas till en senare kursomgång.
 - Säkerhet och felhantering – blir avsnitt i fetch-, formulär- och API-kapitlen.
 - Webb-API:er: en översikt – går upp i HTTP-kapitlet.
 
 ## Öppna frågor
 
 1. **Ljud och drag and drop** fanns i Webbteknik 2 förra året men ryms inte i någon av kurserna nu. Ska något av dem tillbaka? Webbteknik 3 har inget utrymme kvar, och inget av dem står i kursplanen.
-2. **Felsökning** står i kursplanen för Webbteknik 2, men felsökningskapitlet i Del IV är inte skrivet. Tills vidare täcks det av övningarna *Vad säger felet?* och av vecka 9.
+2. **Felsökning** står i kursplanen för Webbteknik 2, men felsökningskapitlet i Del III är inte skrivet. Tills vidare täcks det av övningarna *Vad säger felet?* och av vecka 9.
 3. **`Date`** fanns i Webbteknik 2 förra året (klockan), men finns inte i Del I. Ska det in i *Timers*, till exempel som en *Bra att veta*-ruta och en övning, eller vänta till ett senare kapitel? Materialet står i ATT-GORA.md.
 4. **Kursplanen för Webbteknik 3** anger W3Schools och MDN som kurslitteratur. Boken behöver läggas till vid nästa revidering.

@@ -2,9 +2,11 @@
 
 Hänvisningar från ett kapitel till ett annat som inte längre stämmer, efter att det kapitel som hänvisas till har kortats eller gjorts om. Kapitel kortas utan hänsyn till vad andra kapitel hänvisar till. Hänvisningarna rättas i stället när det hänvisande kapitlet ses över. Stryk en punkt när den är åtgärdad.
 
-Alla kvarvarande hänvisningar står i kapitel i Del II–III och gäller Del I.
+Alla kvarvarande hänvisningar står i kapitel i Del II–III. De flesta gäller Del I.
 
 ## `kap-objekt.qmd`
+
+- **Rad 20, 286 och 472.** Kapitlet sägs inleda Del III, nästlade strukturer kommer "i Del II", och moduler kommer "i nästa kapitel". Delarna är omorganiserade efter kurserna: Moduler inleder Del II och kapitlet ligger i Del III i väntan på att gå upp i *Objekt som data*.
 
 - **Rad 200.** "samma sak som du såg med funktioner i kapitel 5, där två namn kunde peka på samma funktion". Exemplet finns inte längre i kap. 7 (`sec-funktioner`).
 - **Rad 354.** "I kapitel 3 såg du att en metod är en funktion som ligger i ett objekt. Sedan dess har du anropat många: `"hej".toUpperCase()` …". `toUpperCase` kommer i kap. 5, inte kap. 4 (`sec-anropa-funktioner`). Ingen åtgärd krävs om "sedan dess" får stå kvar.

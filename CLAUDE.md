@@ -26,7 +26,7 @@ Build output lands in `manuscript/_book/`.
 
 - `manuscript/_quarto.yml` — book configuration (title, author, chapter list, output formats)
 - `manuscript/kapNN-*.qmd` (Del I) and `manuscript/kap-*.qmd` (Del II–III) — chapter files in Quarto Markdown
-- `manuscript/losnNN-*.qmd` — solutions to the exercises in Del I, with the introduction `losningar.qmd`
+- `manuscript/losnNN-*.qmd` — solutions to the exercises in Del I (and `losn-*.qmd` for Del II), with the introduction `losningar.qmd`
 - `manuscript/filters/number-exercises.lua` — numbers the exercises and solutions
 - `manuscript/references.bib` — BibTeX bibliography
 - `manuscript/_book/` — generated output (gitignored)
@@ -48,12 +48,11 @@ The course site for Webbteknik 3 (repository `coursesite`, mounted at `/workspac
 
 ## Content Plan
 
-See [OUTLINE.md](OUTLINE.md) for the full chapter plan. The book is organized into four parts:
+See [OUTLINE.md](OUTLINE.md) for the full chapter plan. The book follows the two courses: Del I is Webbteknik 2 and Del II is Webbteknik 3, each in the course's order. The courses' weekly themes give each part its own logic, so the book also reads in sequence outside the courses. The part names are working names.
 
 - **Del I** (Ch. 1–18): Foundational JavaScript — values and variables, using functions (calls, arguments, return values, methods), the DOM, writing your own functions, events (including the event object), booleans, conditional statements, loops, arrays (including arrays of objects), events on many elements (bubbling and delegation), and timers (`setTimeout`, `setInterval`), with mini chapters on numbers, text, the keyboard, and the mouse in between (ch. 3, 5, 8, 12, 15 and 16). Form events (`input`, `change`) are left to the forms chapter in Del II. Del I is sized to fit the course Webbteknik 2: teach the basics well and show students where to look up the rest, rather than covering every method. Web chapters (6 and 9) come early so later language chapters can use interactive examples. Language features are introduced only in language chapters, and web chapters only use what has already been explained.
-- **Del II**: The web as a platform — DOM traversal, creating elements, events in depth, drag and drop, media, animations; planned: forms, storage, Fetch/JSON, HTTP/REST, security, performance
-- **Del III**: The language in depth — objects, modules, OOP, destructuring, inheritance; planned: closures, async/await, functional array transforms, error handling
-- **Del IV**: Craft and methodology — Git/GitHub, debugging
+- **Del II – Datadrivna webbsidor** (Webbteknik 3, in the order of the course site's `public/schedule.json`): modules, creating and removing elements, the DOM tree; planned: objects as data, JSON and web storage, async JavaScript and fetch, classes, `find`/`filter`, forms and validation, HTTP/REST, optimisation and SEO. Chapters build on each other in order, like Del I, and refer only back.
+- **Del III – Fördjupning**: chapters outside the courses (drag and drop, media, animations) and existing chapters waiting to be merged into Del II (objects, OOP, inheritance, destructuring, events in depth). Git is read in Pro Git for now; a Git chapter and a debugging chapter may come later.
 
 Plus two appendices on HTML and CSS reference.
 
@@ -123,6 +122,18 @@ Del I also has mini chapters: short, reference-like chapters about a single tool
 - **No practice page** of its own. Short expressions are tried in the console. Code that spans several lines, such as event listeners, goes in the `<script>` element of a new empty page (`index.html` in a new folder `kapNN`, worded as in ordinary chapters), and accumulates as in ordinary chapters.
 - **No *Stanna upp* box, summary or AI box** (an exception to the AI box rule under *Writing Conventions*).
 - **Exercises:** 3–4, usually predict and one that modifies or writes code. Add find the error only when the topic has pitfalls of its own (see *Exercises* above); a single such pitfall can be a question in another exercise. They have solutions like other exercises.
+
+## Chapter conventions (Del II)
+
+Del II follows the Del I template (lead, motivating example and definition, *Stanna upp* boxes, worked example, summary, AI box, exercises), with these differences:
+
+- **Readers have done Del I.** Everything in Del I may be used without explanation; refer back with "(kapitel N)" only when the student needs to look something up. The rest of *Target Audience* still applies.
+- **Scripts.** From the modules chapter on, code lives in separate files loaded as modules (`<script type="module" src="main.js"></script>`), and pages are opened with Live Server, as in the course labs. The modules chapter explains this; later chapters do not.
+- **Practice page.** Each chapter has its own folder with `index.html` and `main.js` (plus other modules where the chapter needs them), set up in *En sida att öva på* as in Del I. The rules about one growing script, unique names and never emptying the script apply as in Del I.
+- **English names.** Variables, functions, classes, ids, CSS class names and file names are in English from the modules chapter on (`score`, `createCard`, `#product-list`). Comments, text shown on the page and logged strings stay in Swedish. Del I keeps its Swedish names. The modules chapter says once why the convention changes.
+- **The labs do the writing.** Most of the course's writing practice is in the labs on the course site. Chapter exercises are mainly reading exercises (predict, trace, find the error, explain, Parsons), plus one or two that modify or write. Before writing a chapter, read the labs for its week: the chapter prepares for them but does not solve them, so choose other contexts and data than the labs use.
+- **Solutions** as in Del I: every exercise and *Stanna upp* question has a solution in a `losn-….qmd` file linked with `losningar-till:`.
+- **Data in the DOM.** Data (from the user, a file or an API) is never put into an HTML string. `innerHTML` may build a structure from HTML written in the code, including deeper structures, and the data is added afterwards with `textContent` (or `dataset`, attributes) on the elements inside it. `createElement` is the other way to build. `innerHTML = ""` empties an element.
 
 ## Prose density (always applies)
 

@@ -10,7 +10,7 @@ book:
     center: "Version: lokalt bygge"
   chapters:
     - index.qmd
-    - part: "Del I - Grunden"
+    - part: "Del I - Interaktiva webbsidor"
       chapters:
         - kap01-om-javascript.qmd
         - kap02-variabler.qmd
@@ -31,22 +31,21 @@ book:
         - kap17-manga-element.qmd
         - kap18-timers.qmd
         - del1-sammanfattning.qmd
-    - part: "Del II - Webben som plattform"
+    - part: "Del II - Datadrivna webbsidor"
       chapters:
-        - kap-dom-traversering.qmd
+        - kap-moduler.qmd
         - kap-skapa-element.qmd
+        - kap-dom-traversering.qmd
+    - part: "Del III - Fördjupning"
+      chapters:
+        - kap-objekt.qmd
+        - kap-oop.qmd
+        - kap-arv.qmd
+        - kap-destructuring.qmd
         - kap-handelser-djupet.qmd
         - kap-drag-and-drop.qmd
         - kap-media.qmd
         - kap-animationer.qmd
-
-    - part: "Del III - Javascript på djupet"
-      chapters:
-        - kap-objekt.qmd
-        - kap-moduler.qmd
-        - kap-oop.qmd
-        - kap-arv.qmd
-        - kap-destructuring.qmd
     - part: losningar.qmd
       chapters:
         - losn01-om-javascript.qmd

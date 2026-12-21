@@ -35,15 +35,41 @@ Förslag, inga beslut.
 - **Kap. 10, truthy och falsy som eget avsnitt** i stället för *Bra att veta*-rutan. Studenterna möter `if (namn)` och `if (!namn)` i andras kod, så de ska kunna läsa det, även om boken skriver ut frågan (`namn === ""`) så länge värdet är en sträng från `.value`. Avsnittet tar upp vilka värden som är falsy, fällan att `0` är falsy (`if (!poäng)` underkänner 0 poäng) och att `" "` och `"0"` är truthy (så `trim()` behövs ändå), med en *Stanna upp*-fråga och en läsövning. I Del II, där `null` och `undefined` dyker upp (`getAttribute`, `localStorage`), kan kortformen användas och `??` introduceras.
 - **Flyttal.** Del I tar inte upp att `0.1 + 0.2` ger `0.30000000000000004`. Kommer det upp i en övning behöver lösningen förklara det.
 
-## Del II–III
+## Del II: vecka 1 och 2
 
-Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Föreslagen omstrukturering av Del II–IV*). Skriv dem i kursens ordning, vecka 2–4 först. Kursen startar 18 januari 2027.
+Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Kapitlen i Del II*). Konventionerna för Del II står i CLAUDE.md. Kursen startar 18 januari 2027. Git läses i Pro Git VT27, så inget Git-kapitel skrivs nu. Gå igenom laboration 1a, 2a och 2b på kurssidan innan respektive kapitel skrivs, så att boken förbereder för dem utan att lösa dem: välj andra sammanhang än laborationernas (inte matematikfunktioner som i 1a, inte butiken i 2b).
 
-- **`kap-animationer.qmd`** kommer troligen inte med i första upplagan. Kapitlet är inte granskat mot mallen. Tas det bort hänvisar fortfarande `del1-sammanfattning.qmd` (rad 13) och kapitellistan i `_quarto.yml` till det.
+1. **Moduler** (`kap-moduler.qmd`, vecka 1).
+   - Ny öppning enligt mallen i stället för scenariot *En fil som växer*.
+   - Nytt avsnitt om `<script src>` före `type="module"`: Del I har aldrig använt en separat skriptfil.
+   - Vad en modul ändrar: eget scope, körs en gång, väntar tills sidan är inläst (behöver inte stå sist i `<body>`). Fallgropen att funktionerna inte längre nås från konsolen, som studenterna vant sig vid i Del I.
+   - Live Server och varför `file://` inte fungerar. Laboration 1a låter studenten förutsäga felet, så kapitlet förklarar orsaken utan att återge just den uppgiften.
+   - Namngivna exporter och `import` med `./` och `.js`, default-export, båda på samma rad, `as` och `* as`.
+   - Felmeddelandena: glömd `.js` (404), glömt `type="module"`, import av ett namn som inte exporteras, CORS-felet för `file://`.
+   - Bytet till engelska namn: ett kort stycke om varför (konventionen, MDN, andras kod).
+   - Korta eller flytta till *Bra att veta*: re-export, cirkulära beroenden, katalogstrukturen, principen om ett enda ansvar. Strikt läge förklaras i en mening på plats (se INAKTUELLA-HANVISNINGAR.md).
+2. **Skapa och ta bort element** (`kap-skapa-element.qmd`, vecka 2).
+   - Ett kort avsnitt om DOM-trädet (förälder, barn, syskon) flyttar hit från `kap-dom-traversering.qmd`, eftersom `append`, `before` och `after` behöver orden.
+   - Regeln för data (CLAUDE.md, *Data in the DOM*): data sätts aldrig in i en HTML-sträng. En struktur kan byggas med `createElement` eller med `innerHTML` och en HTML-sträng som står i koden, och datan läggs sedan in med `textContent` i elementen i den. `innerHTML = ""` tömmer ett element. Bygger på säkerhetsvarningen i kap. 6. Båda sätten att bygga tas upp, och kapitlet visar när det ena är enklare än det andra.
+   - Huvudlinjen: `createElement` (elementet finns men syns inte förrän det läggs till), `append`, `prepend`, `before`, `after`, att ett element bara kan finnas på ett ställe (att lägga till det igen flyttar det), `remove`, en funktion som bygger och returnerar ett element, att rita ut en array av objekt med `for...of` och tömma först. Laboration 2c och uppgift 1 bygger på de två sista.
+   - Stryk eller flytta till *Bra att veta*: `innerHTML +=` (tar bort lyssnarna; blir en felet-övning i stället), `cloneNode`, `replaceWith`, `appendChild`/`removeChild`, `Array.from` med sortering. Rutan om `submit` och `preventDefault` flyttar till formulärkapitlet. Övningen *Produktfilter* kräver `filter` (vecka 6) och stryks.
+   - `insertAdjacentHTML` får stå kvar om det behövs för att lägga en egen HTML-struktur på en viss plats, med samma regel för data.
+   - Laboration 2a säger att `innerHTML` bara används för HTML som du själv skrivit i koden. Det stämmer med regeln, men laborationen visar bara `createElement`. Kontrollera att boken och laborationen inte verkar säga emot varandra.
+   - Felet-övningar: ett element som skapas utanför loopen (bara ett element flyttas runt), ett glömt `append`, `innerHTML +=` som tar bort lyssnare.
+3. **DOM-trädet** (`kap-dom-traversering.qmd`, vecka 2).
+   - `parentElement`, `children`, första och sista barnet, syskon och `null` vid ändarna; varianterna utan *Element* i en mening; `querySelector` på ett element.
+   - `closest` (börjar med elementet självt, letar bara uppåt, ger `null`), `dataset` (alltid strängar, camelCase, att skriva skapar attributet, attributselektorer i CSS).
+   - Delegering med `e.target.closest(…)` som bygger på kap. 17, och delegering för element som skapats med kod.
+   - Stryk eller korta: rutan om HTMLCollection och NodeList, *Navigera en hel syskonlista*, *Välja rätt verktyg*, ett av de två praktiska exemplen.
+4. **Efteråt:** peka läsanvisningarna för vecka 1–2 i kurssidans `schedule.json` på bokens kapitel i stället för MDN och javascript.info (Pro Git står kvar), och kontrollera att laborationerna och boken använder samma ord (förälder, barn, syskon) och samma regel för `innerHTML`.
+
+## Del II: senare veckor och Del III
+
+- **`kap-animationer.qmd`** kommer troligen inte med i första upplagan. Kapitlet är inte granskat mot mallen. Tas det bort, ta bort det ur kapitellistan i `_quarto.yml`.
 - **`kap-handelser-djupet.qmd` upplöses.** Bubbling och delegering finns i kap. 17. `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta. Ta bort kapitlet ur `_quarto.yml` när det är gjort.
 - **`kap-objekt.qmd` delas upp.** Dataavsnitten (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, referenser) blir *Objekt som data* (vecka 3), tillsammans med `?.`, `??` och `map`. *Egna metoder* med `this` flyttar till *Klasser* (vecka 5). Vid omskrivningen gäller också de gamla anmärkningarna: rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*; i *Vad säger felet?* är snutt B (`pong`) ett stavfel och A (`lag[2]`) upprepar kap. 14; *Egna sidor* ska ge stegen på plats i kortform.
+- **Delarnas namn** (*Interaktiva webbsidor*, *Datadrivna webbsidor*, *Fördjupning*) är arbetsnamn. Bestäm dem innan boken publiceras för kursen.
 - **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation. Rätta när kapitlet går upp i *Klasser*.
-- **Övningar i Del II–III.** Merparten av övningarna i Webbteknik 3 ligger i laborationerna. Kapitlen behöver främst läsövningarna (förutsäg, spåra, felet, förklara, Parsons) och lämnar skrivandet åt laborationerna. Bestäm om kapitlen ändå ska ha lösningsfiler som Del I, och för in regeln i CLAUDE.md.
 
 ## Kurssidan för Webbteknik 3
 
