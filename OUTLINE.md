@@ -23,7 +23,7 @@
 **Del II – Datadrivna webbsidor** (Webbteknik 3)
 *(kronologisk progression i kursens ordning, som Del I; kapitelplanen står i tabellen under* Webbteknik 3*)*
 
-* [ ] Moduler *(`kap-moduler.qmd`, omskrivning för vecka 1)*
+* [X] Moduler *(skriptfiler, `type="module"`, Live Server, `export`/`import`, eget scope, default-export, `as` och `* as`, körordning, felmeddelanden, evenemangstipset som löst exempel; engelska namn från och med detta kapitel)*
 * [ ] Skapa och ta bort element *(`kap-skapa-element.qmd`, omskrivning för vecka 2)*
 * [ ] DOM-trädet *(`kap-dom-traversering.qmd`, omskrivning för vecka 2)*
 * Objekt som data *(vecka 3)*

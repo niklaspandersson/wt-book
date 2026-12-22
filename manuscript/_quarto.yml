@@ -66,6 +66,7 @@ book:
         - losn16-musen.qmd
         - losn17-manga-element.qmd
         - losn18-timers.qmd
+        - losn-moduler.qmd
     - references.qmd
 
 bibliography: references.bib

@@ -1,0 +1,149 @@
+---
+losningar-till: kap-moduler.qmd
+---
+
+# Kapitel 19: Moduler {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-moduler].
+
+## Stanna upp-frågorna
+
+**`type="module"`**
+
+1. Bara `från filen`. När `<script>`-elementet har `src` körs filen, och koden mellan taggarna struntar webbläsaren i.
+2. Ja, rubriken ändras. Modulen körs först när hela HTML-koden är inläst, så `<h1>` finns redan. Utan `type="module"` körs skriptet så fort webbläsaren når det i `<head>`, innan `<h1>` finns. Då returnerar `querySelector` `null`, och raden ger felet `Cannot set properties of null (setting 'textContent')`.
+3. Adressen börjar med `file://`, och webbläsaren läser inte in moduler därifrån. Konsolen visar ett fel om *CORS policy*. Öppna sidan med Live Server i stället, så börjar adressen med `http://127.0.0.1:5500/`.
+
+**`export` och `import`**
+
+1. Sätt `export` framför deklarationen: `export const currency = "kr";`. Sedan läggs namnet till i importraden: `import { formatPrice, formatTitle, currency } from "./format.js";`.
+2. Nej. Webbläsaren hittar `format.js` genom importraden i `main.js`. HTML-filen behöver bara läsa in den modul som allt börjar i.
+3. `import { roomLabel } from "./helpers/labels.js";`
+
+**I vilken ordning körs modulerna?**
+
+1. De två första. En default-export importeras utan klammerparenteser, och namnet väljer den som importerar. Den tredje raden letar efter en namngiven export som heter `welcome`, och någon sådan finns inte. Den ger felet `does not provide an export named 'welcome'`.
+2. `undefined`. `format` är ett objekt med en egenskap för varje export, och `currency` exporteras inte. Att läsa en egenskap som inte finns ger `undefined`, inget fel.
+
+## Övning – Vad importeras?
+
+- **A:** `Sal 4`. `roomLabel` kan använda `prefix`, eftersom funktionen ligger i samma modul.
+- **B:** Ingenting skrivs ut, inte ens `B: början`. `prefix` exporteras inte, så importraden ger felet `The requested module './labels.js' does not provide an export named 'prefix'`, och ingen kod i modulen körs.
+- **C:** `undefined` och sedan `Sal 12`. `prefix` finns inte i objektet `labels`, eftersom den inte exporteras, men det är inget fel att läsa en egenskap som saknas.
+- **D:** Ingenting skrivs ut. `labels.js` har ingen default-export, och felet blir `does not provide an export named 'default'`.
+
+## Övning – I vilken ordning?
+
+1. Utskriften:
+
+    ```
+    menu
+    prices
+    order: 2 rätter
+    main
+    beställt: soppa, 85 kr
+    ```
+
+    Webbläsaren läser importerna i `main.js` i ordning. `menu.js` har inga importer och körs först. Sedan står `order.js` på tur, men den importerar `menu.js` och `prices.js`. `menu.js` har redan körts, så `prices.js` körs, och sedan `order.js`. `main.js` körs sist.
+2. En gång. En modul körs bara en gång, fast både `main.js` och `order.js` importerar den.
+3. Nej. Nu står `order.js` först, men den importerar själv `menu.js` före `prices.js`. Därför körs `menu.js` först ändå, och resten i samma ordning som förut.
+4. Ingenting. `order.js` importerar `priceOf`, som inte längre finns. Felet `The requested module './prices.js' does not provide an export named 'priceOf'` upptäcks innan någon modul körs, så inte ens `menu` skrivs ut.
+
+## Övning – Från felmeddelande till orsak
+
+- **A → 4.** `greet` är en default-export, men importeras med klammerparenteser. Rätta till `import greet from "./helpers.js";`, eller gör om den till en namngiven export genom att ta bort `default`.
+- **B → 1.** `type="module"` saknas. Rätta till `<script type="module" src="main.js"></script>`.
+- **C → 2.** Filändelsen saknas, så webbläsaren letar efter en fil som heter `helpers`. Rätta till `"./helpers.js"`.
+- **D → 5.** Konsolen når inte namnen i en modul. Koden är rätt. Prova funktionen med `console.log(greet("Ada"));` i `main.js` i stället.
+- **E → 3.** Sökvägen börjar inte med `./`. Rätta till `"./helpers.js"`.
+
+Det finns inget fel i koden i projekt D.
+
+## Övning – Förklara koden
+
+1. Sidan räknar hur många gånger någon har klickat på knappen och visar antalet röster.
+2. Nej. `count` exporteras inte, så den finns inte i `main.js`. Raden skulle ge `ReferenceError: count is not defined`. Fördelen är att antalet bara kan ändras på det sätt som `votes.js` erbjuder, en röst i taget med `addVote`. Ingen annan del av programmet kan av misstag ändra det.
+
+## Övning – Ordna raderna
+
+```javascript
+// greetings.js
+export const siteName = "Bokcirkeln";
+
+export default function welcomeText(name) {
+    return `Välkommen till ${siteName}, ${name}!`;
+}
+```
+
+```javascript
+// main.js
+import welcomeText, { siteName } from "./greetings.js";
+
+const siteHeading = document.querySelector("#site-name");
+const welcome = document.querySelector("#welcome");
+
+siteHeading.textContent = siteName;
+welcome.textContent = welcomeText("Ada");
+```
+
+`siteName` kan också stå efter funktionen, eftersom den bara används när funktionen anropas. I `main.js` kan raderna som visar texterna komma i vilken ordning som helst, så länge de står efter raden som hämtar elementet de använder.
+
+- `import { welcomeText } from "./greetings.js";` letar efter en namngiven export `welcomeText`, men den är en default-export. Raden ger felet `does not provide an export named 'welcomeText'`. Den importerar inte heller `siteName`.
+- `function welcomeText(name) {` utan `export default` gör funktionen privat. Då har `greetings.js` ingen default-export, och importen i `main.js` ger felet `does not provide an export named 'default'`.
+- `import welcomeText, { siteName } from "greetings.js";` saknar `./`, och ger felet `Failed to resolve module specifier "greetings.js"`.
+
+## Övning – Dela upp sidan
+
+1. Ett förslag:
+
+    ```javascript
+    // text.js
+    function cleanName(text) {
+        return text.trim();
+    }
+
+    export function greetingFor(text) {
+        const name = cleanName(text);
+        if (name === "") {
+            return "Hej på dig!";
+        }
+        return `Hej ${name}!`;
+    }
+    ```
+
+    ```javascript
+    // main.js
+    import { greetingFor } from "./text.js";
+
+    const nameInput = document.querySelector("#visitor-name");
+    const greetButton = document.querySelector("#greet");
+    const greetingText = document.querySelector("#greeting");
+
+    greetButton.addEventListener("click", () => {
+        greetingText.textContent = greetingFor(nameInput.value);
+    });
+    ```
+
+    I `index.html` blir `<script>`-elementet tomt, med `type="module"` och `src`:
+
+    ```html
+    <script type="module" src="main.js"></script>
+    ```
+
+2. `cleanName`. `main.js` anropar den aldrig, men `greetingFor` gör det, och de ligger i samma modul.
+3. I `welcome.html`, efter stycket:
+
+    ```html
+    <script type="module" src="welcome.js"></script>
+    ```
+
+    ```javascript
+    // welcome.js
+    import { greetingFor } from "./text.js";
+
+    const welcomeText = document.querySelector("#welcome-text");
+    welcomeText.textContent = greetingFor("  Kim ");
+    ```
+
+    Stycket visar `Hej Kim!`.
+4. En fil, `text.js`. Båda sidorna använder samma `greetingFor`, så ändringen gäller på båda.

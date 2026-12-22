@@ -23,10 +23,6 @@ Alla kvarvarande hänvisningar står i kapitel i Del II–III. De flesta gäller
 
 - **Rad 363.** "I kapitel [-@sec-arrayer] såg du att `querySelectorAll` ger en NodeList". Det står i kap. 17. Byt till `sec-manga-element`.
 
-## `kap-moduler.qmd`
-
-- **Rad 78.** Strikt läge beskrivs som något "som vi kort berört i tidigare kapitel". Inget kapitel tar upp det. Stryk hänvisningen och förklara strikt läge på plats.
-
 ## `kap-media.qmd`
 
 - **Rad 646–659, 763 och 778.** Använder `setTimeout`, `setInterval` och `clearInterval` utan hänvisning. Stämmer, eftersom kap. 18 kommer före. En hänvisning till `sec-timers` kan läggas till när kapitlet ses över.

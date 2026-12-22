@@ -39,15 +39,7 @@ Förslag, inga beslut.
 
 Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Kapitlen i Del II*). Konventionerna för Del II står i CLAUDE.md. Kursen startar 18 januari 2027. Git läses i Pro Git VT27, så inget Git-kapitel skrivs nu. Gå igenom laboration 1a, 2a och 2b på kurssidan innan respektive kapitel skrivs, så att boken förbereder för dem utan att lösa dem: välj andra sammanhang än laborationernas (inte matematikfunktioner som i 1a, inte butiken i 2b).
 
-1. **Moduler** (`kap-moduler.qmd`, vecka 1).
-   - Ny öppning enligt mallen i stället för scenariot *En fil som växer*.
-   - Nytt avsnitt om `<script src>` före `type="module"`: Del I har aldrig använt en separat skriptfil.
-   - Vad en modul ändrar: eget scope, körs en gång, väntar tills sidan är inläst (behöver inte stå sist i `<body>`). Fallgropen att funktionerna inte längre nås från konsolen, som studenterna vant sig vid i Del I.
-   - Live Server och varför `file://` inte fungerar. Laboration 1a låter studenten förutsäga felet, så kapitlet förklarar orsaken utan att återge just den uppgiften.
-   - Namngivna exporter och `import` med `./` och `.js`, default-export, båda på samma rad, `as` och `* as`.
-   - Felmeddelandena: glömd `.js` (404), glömt `type="module"`, import av ett namn som inte exporteras, CORS-felet för `file://`.
-   - Bytet till engelska namn: ett kort stycke om varför (konventionen, MDN, andras kod).
-   - Korta eller flytta till *Bra att veta*: re-export, cirkulära beroenden, katalogstrukturen, principen om ett enda ansvar. Strikt läge förklaras i en mening på plats (se INAKTUELLA-HANVISNINGAR.md).
+1. **Moduler** (`kap-moduler.qmd`, vecka 1) är omskrivet, med lösningar i `losn-moduler.qmd`. Utskrifterna och felmeddelandena för import och körordning är testkörda med Deno (V8, samma formulering som Chrome). Kontrollera i en riktig webbläsare: CORS-felet för `file://` i Chrome, att Live Server visar adressen `http://127.0.0.1:5500/`, och felet för ett `<script>` utan `type="module"` som innehåller `import`.
 2. **Skapa och ta bort element** (`kap-skapa-element.qmd`, vecka 2).
    - Ett kort avsnitt om DOM-trädet (förälder, barn, syskon) flyttar hit från `kap-dom-traversering.qmd`, eftersom `append`, `before` och `after` behöver orden.
    - Regeln för data (CLAUDE.md, *Data in the DOM*): data sätts aldrig in i en HTML-sträng. En struktur kan byggas med `createElement` eller med `innerHTML` och en HTML-sträng som står i koden, och datan läggs sedan in med `textContent` i elementen i den. `innerHTML = ""` tömmer ett element. Bygger på säkerhetsvarningen i kap. 6. Båda sätten att bygga tas upp, och kapitlet visar när det ena är enklare än det andra.
