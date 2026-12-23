@@ -24,8 +24,8 @@
 *(kronologisk progression i kursens ordning, som Del I; kapitelplanen står i tabellen under* Webbteknik 3*)*
 
 * [X] Moduler *(skriptfiler, `type="module"`, Live Server, `export`/`import`, eget scope, default-export, `as` och `* as`, körordning, felmeddelanden, evenemangstipset som löst exempel; engelska namn från och med detta kapitel)*
-* [ ] Skapa och ta bort element *(`kap-skapa-element.qmd`, omskrivning för vecka 2)*
-* [ ] DOM-trädet *(`kap-dom-traversering.qmd`, omskrivning för vecka 2)*
+* [X] Skapa och ta bort element *(förälder, barn och syskon, `createElement`, `append`/`prepend`/`before`/`after`, flytta element, `remove`, strukturer med `createElement` eller `innerHTML`, regeln för data, `querySelector` på ett element, funktioner som returnerar element, rita ut en array, låtönskningarna som löst exempel)*
+* [X] Hitta rätt element: `closest` och `dataset` *(`parentElement`, `children`, syskon, `closest`, `dataset`, delegering med `closest` och för skapade element, omröstningen som löst exempel)*
 * Objekt som data *(vecka 3)*
 * JSON och webblagring *(vecka 3)*
 * Asynkron JavaScript och fetch *(vecka 4)*
@@ -108,7 +108,7 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 | Vecka | Tema | Kapitel | Deadline |
 |---|---|---|---|
 | 1 | Strukturering av kod | Moduler (med lokal webbserver); Git läses i Pro Git | |
-| 2 | DOM-manipulation | Skapa och ta bort element, DOM-trädet | |
+| 2 | DOM-manipulation | Skapa och ta bort element, Hitta rätt element: `closest` och `dataset` | |
 | 3 | Strukturering av data | Objekt som data, JSON och webblagring | **1:** uppgift 1 |
 | 4 | Asynkron kommunikation | Asynkron JavaScript och fetch | **2:** uppgift 2 |
 | 5 | Objektorienterad programmering | Klasser | |
@@ -132,7 +132,7 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 | Moment | Kapitel |
 |---|---|
 | Strukturering av kod och data i objekt | Moduler, Objekt som data, Klasser |
-| DOM-manipulering | Skapa och ta bort element, DOM-trädet |
+| DOM-manipulering | Skapa och ta bort element, Hitta rätt element: `closest` och `dataset` |
 | XML och JSON | JSON och webblagring (XML som avsnitt) |
 | Asynkron kommunikation, AJAX | Asynkron JavaScript och fetch |
 | API-programmering | HTTP, REST och webb-API:er |
@@ -150,8 +150,8 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 | Föreslaget kapitel | Vecka | Bygger på | Arbete |
 |---|---|---|---|
 | Moduler | 1 | `kap-moduler.qmd` | Omskrivning (inleder Del II: skriptfiler, `type="module"`, Live Server, engelska namn) |
-| Skapa och ta bort element | 2 | `kap-skapa-element.qmd` | Omskrivning (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
-| DOM-trädet | 2 | `kap-dom-traversering.qmd` | Omskrivning (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
+| Skapa och ta bort element | 2 | `kap-skapa-element.qmd` | Klart (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
+| Hitta rätt element: `closest` och `dataset` | 2 | `kap-dom-traversering.qmd` | Klart (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
 | Objekt som data | 3 | `kap-objekt.qmd` (dataavsnitten) | Omskrivning (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, `?.` och `??`, referenser, `map`) |
 | JSON och webblagring | 3 | – | Nytt (med XML-avsnitt; `JSON.parse` ger alltid ett nytt objekt) |
 | Asynkron JavaScript och fetch | 4 | – | Nytt (med `try`/`catch`) |

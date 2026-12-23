@@ -67,6 +67,8 @@ book:
         - losn17-manga-element.qmd
         - losn18-timers.qmd
         - losn-moduler.qmd
+        - losn-skapa-element.qmd
+        - losn-dom-traversering.qmd
     - references.qmd
 
 bibliography: references.bib

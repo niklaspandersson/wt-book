@@ -1,600 +1,655 @@
-# DOM-traversering {#sec-dom-traversering}
+# Hitta rätt element: `closest` och `dataset` {#sec-dom-traversering}
 
-## En kommentar som inte vet var den hör hemma
+Det här kapitlet handlar om att gå från ett element till ett annat i DOM-trädet, och om att spara egna uppgifter på elementen. Det behövs på alla sidor där samma sorts innehåll upprepas: inlägg med en gillaknapp, rader i en tabell eller mejl i en inkorg. Ett klick ska påverka just det inlägg, den rad eller det mejl som knappen hör till.
 
-Föreställ dig att du bygger en kommentarsektion. Varje kommentar visas i en `<div>` med användarnamn, text och en "Gilla"-knapp:
+## Vilket avsnitt gäller klicket?
 
-```html
-<div class="kommentar">
-    <p class="författare">Anna</p>
-    <p class="text">Bra inlägg!</p>
-    <button class="gilla-knapp">Gilla (0)</button>
-</div>
+En podcast visar sina avsnitt på en sida. Varje avsnitt har en rubrik, en beskrivning och en knapp *Spara*. När någon klickar ger `e.target` knappen, och alla knapparna ser likadana ut. Vilket avsnitt gäller det? Svaret finns i närheten: rubriken står i samma ruta som knappen.
 
-<div class="kommentar">
-    <p class="författare">Björn</p>
-    <p class="text">Håller med Anna.</p>
-    <button class="gilla-knapp">Gilla (0)</button>
-</div>
-```
-
-Du registrerar en klicklyssnare på varje knapp. Användaren klickar — och nu vill du uppdatera just *den* kommentarens gillatal. Men `e.target` ger dig knappen. Hur kommer du från knappen till den omgivande `<div>`? Och hur hittar du `<p class="författare">` som ligger *bredvid* knappen, inte inuti den?
-
-Med `querySelector` skulle du behöva ett unikt id på varje kommentar — och med dynamiskt innehåll är det opraktiskt. Det du behöver är att *navigera* i DOM-trädet: gå uppåt till föräldern, sidledes till syskonen, eller nedåt till barnen.
-
-Det kallas **DOM-traversering** — att röra sig genom trädstrukturen, från ett element till dess grannar. Det är ett grundläggande verktyg i interaktiv webbutveckling.
+Att gå från ett element till ett annat genom deras plats i trädet kallas **DOM-traversering** (*DOM traversal*). Du går uppåt till föräldern, nedåt till barnen eller åt sidan till syskonen. Från knappen går vägen upp till rutan och därifrån ned till rubriken.
 
 ---
 
-## DOM:en som ett träd
+## En sida att öva på
 
-I kapitel [-@sec-dom-intro] beskrev vi DOM:en som en trädstruktur: `<html>` är roten, och inuti den finns grenar av element. Nu behöver vi förstå den strukturen mer i detalj.
-
-Betrakta följande HTML:
+Skapa en ny mapp, `kap21`, och spara den här koden som `index.html`:
 
 ```html
-<body>
-    <header>
-        <h1>Min blogg</h1>
-        <nav>
-            <a href="/">Hem</a>
-            <a href="/om">Om</a>
-        </nav>
-    </header>
-    <main>
-        <article>
-            <h2>Första inlägget</h2>
-            <p>Här är texten.</p>
-        </article>
-    </main>
-</body>
-```
-
-Webbläsaren bygger ett träd av detta. Varje element blir en **nod** i trädet, och relationerna mellan noderna beskrivs med familjetermer:
-
-- `<body>` är **förälder** (*parent*) till `<header>` och `<main>`.
-- `<header>` och `<main>` är **barn** (*children*) till `<body>`.
-- `<header>` och `<main>` är **syskon** (*siblings*) — de delar samma förälder.
-- `<h1>` och `<nav>` är barn till `<header>`, och syskon till varandra.
-- `<a href="/">` och `<a href="/om">` är barn till `<nav>`.
-
-Varje element i DOM:en har egenskaper som pekar på dess familjemedlemmar. Det är dessa egenskaper som gör traversering möjlig.
-
-::: {.callout-note}
-## Noder och element
-
-DOM-trädet innehåller inte bara element — det innehåller också textnoder, kommentarer och andra nodtyper. Det finns två uppsättningar traverseringsegenskaper: en som inkluderar *alla* noder (`parentNode`, `childNodes`, `nextSibling`) och en som bara inkluderar *element* (`parentElement`, `children`, `nextElementSibling`). I praktiken vill man nästan alltid navigera mellan element, inte textnoder. Därför använder vi genomgående de elementbaserade egenskaperna i det här kapitlet.
-:::
-
----
-
-## Uppåt: `parentElement`
-
-Den enklaste rörelsen i DOM-trädet är uppåt — från ett barn till dess förälder. Egenskapen `parentElement` ger det element som det aktuella elementet ligger inuti:
-
-```javascript
-const rubrik = document.querySelector("h2");
-console.log(rubrik.parentElement);          // <article>
-console.log(rubrik.parentElement.parentElement);  // <main>
-```
-
-Varje element har exakt en förälder (utom `<html>`, som är roten). Du kan kedja `parentElement` för att klättra flera nivåer uppåt, men det blir snabbt opraktiskt — vi ska strax se ett bättre alternativ med `closest`.
-
-### Tillbaka till kommentarssektionen
-
-Nu kan vi lösa problemet från kapitlets inledning. Knappen ligger inuti en `<div class="kommentar">`, så vi klättrar ett steg uppåt:
-
-```javascript
-const knappar = document.querySelectorAll(".gilla-knapp");
-
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const kommentar = e.target.parentElement;
-        const författare = kommentar.querySelector(".författare");
-        console.log(`Gillade ${författare.textContent}s kommentar`);
-    });
-}
-```
-
-`e.target.parentElement` ger oss den `<div>` som knappen tillhör. Därifrån kan vi använda `querySelector` *på det elementet* — inte på `document` — för att hitta författarnamnet inom just den kommentaren. Det är en viktig teknik: `querySelector` kan anropas på *vilket element som helst*, inte bara på `document`, och söker då bara bland det elementets ättlingar.
-
-::: {.callout-note}
-## `querySelector` på element
-
-Du har hittills alltid skrivit `document.querySelector(...)`. Men `querySelector` finns på alla element, och söker då bara inom det elementets underträd:
-
-```javascript
-const artikel = document.querySelector("article");
-const rubrik = artikel.querySelector("h2");  // söker bara inuti <article>
-```
-
-Det är ovärderligt när sidan har upprepade strukturer — som en lista med kommentarer eller produktkort. Istället för unika id:n på varje del kan du navigera till rätt container och söka därifrån.
-:::
-
----
-
-## Uppåt med `closest`
-
-`parentElement` tar dig ett steg uppåt. Men ibland vet du inte exakt hur många steg det är till det element du letar efter — kanske ligger knappen inuti en `<span>` inuti en `<div>` inuti kommentaren. Då är `closest` det rätta verktyget.
-
-`closest` söker *uppåt* i DOM-trädet och returnerar det första element som matchar en CSS-selektor — inklusive elementet självt:
-
-```javascript
-const knapp = document.querySelector(".gilla-knapp");
-const kommentar = knapp.closest(".kommentar");
-```
-
-`closest(".kommentar")` startar vid knappen och klättrar uppåt, nod för nod, tills den hittar ett element med klassen `kommentar`. Det spelar ingen roll hur många nivåer det är emellan.
-
-Om ingen matchning hittas returnerar `closest` värdet `null` — precis som `querySelector`.
-
-### Ett robust mönster
-
-Med `closest` blir kommentarsexemplet robust oavsett hur HTML:en är strukturerad:
-
-```javascript
-const knappar = document.querySelectorAll(".gilla-knapp");
-
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const kommentar = e.target.closest(".kommentar");
-        const författare = kommentar.querySelector(".författare");
-        console.log(`Gillade ${författare.textContent}s kommentar`);
-    });
-}
-```
-
-Mönstret `e.target.closest(selektor)` är ovärdeligt för att skriva robusta händelsehanterare. Det är stabilt, läsbart och fungerar oavsett om HTML-strukturen ändras i framtiden.
-
-::: {.callout-note}
-## MDN: Element.closest()
-
-En fullständig referens finns på [developer.mozilla.org/en-US/docs/Web/API/Element/closest](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest).
-:::
-
----
-
-## Nedåt: `children`
-
-Egenskapen `children` ger en samling av alla direkta barn-element:
-
-```javascript
-const nav = document.querySelector("nav");
-console.log(nav.children);          // HTMLCollection med <a>-elementen
-console.log(nav.children.length);   // 2
-console.log(nav.children[0]);       // <a href="/">Hem</a>
-console.log(nav.children[1]);       // <a href="/om">Om</a>
-```
-
-`children` returnerar en **HTMLCollection** — en samling som liknar en array. Du kan komma åt element med index och läsa `length`, men den saknar arraymetoder som `push` och `pop`. Du kan iterera med `for...of`:
-
-```javascript
-for (const länk of nav.children) {
-    console.log(länk.textContent);
-}
-```
-
-::: {.callout-note}
-## HTMLCollection vs. NodeList
-
-`children` returnerar en HTMLCollection, medan `querySelectorAll` returnerar en NodeList. Båda liknar arrayer men är det inte. De viktigaste skillnaderna:
-
-- En **HTMLCollection** är *levande* — den uppdateras automatiskt om DOM:en ändras.
-- En **NodeList** från `querySelectorAll` är *statisk* — den speglar DOM:en vid det ögonblick den skapades.
-
-I de flesta fall märker du ingen skillnad. Men om du lägger till eller tar bort element medan du itererar kan det levande beteendet ge oväntade resultat. Vi återkommer till detta i nästa kapitel.
-:::
-
-### `firstElementChild` och `lastElementChild`
-
-Två snabbvägar som sparar skrivande:
-
-```javascript
-const lista = document.querySelector("ul");
-
-console.log(lista.firstElementChild);  // första <li>
-console.log(lista.lastElementChild);   // sista <li>
-```
-
-De är ekvivalenta med `children[0]` respektive `children[children.length - 1]`, men tydligare i sin avsikt.
-
----
-
-## Sidledes: syskonegenskaper
-
-Ibland behöver du inte gå uppåt eller nedåt utan *sidledes* — till nästa eller föregående element på samma nivå.
-
-### `nextElementSibling` och `previousElementSibling`
-
-```html
-<ul>
-    <li>Steg 1: Planera</li>
-    <li>Steg 2: Koda</li>
-    <li>Steg 3: Testa</li>
-</ul>
-```
-
-```javascript
-const steg2 = document.querySelectorAll("li")[1];
-
-console.log(steg2.previousElementSibling.textContent);  // "Steg 1: Planera"
-console.log(steg2.nextElementSibling.textContent);       // "Steg 3: Testa"
-```
-
-`nextElementSibling` ger nästa syskon, `previousElementSibling` ger det föregående. Om det inte finns något syskon i den riktningen returneras `null`:
-
-```javascript
-const steg1 = document.querySelector("li");
-console.log(steg1.previousElementSibling);  // null — det finns inget före
-```
-
-### Navigera en hel syskonlista
-
-Du kan använda syskonegenskaperna i en loop för att gå igenom alla syskon:
-
-```javascript
-let aktuellt = lista.firstElementChild;
-
-while (aktuellt !== null) {
-    console.log(aktuellt.textContent);
-    aktuellt = aktuellt.nextElementSibling;
-}
-```
-
-I praktiken är `children` eller `querySelectorAll` oftast smidigare för att gå igenom alla element på samma nivå. Syskonegenskaperna är mest användbara när du redan har ett element och vill nå dess *närmaste* granne.
-
----
-
-## Data i HTML: `dataset`
-
-I övningen *Färgväljare med knappar* i kapitel [-@sec-arrayer] bar varje knapp sin färg i attributet `value`. Det fungerar för knappar och formulärfält, men inte för till exempel ett `<li>`-element, och ett element kan bara ha ett `value`. För att lägga egna uppgifter på vilket element som helst finns `data-`-attribut. De är en central del av att arbeta med DOM-traversering i praktiken.
-
-HTML låter dig lägga till egna attribut på element, så länge de börjar med `data-`:
-
-```html
-<ul id="produktlista">
-    <li data-id="101" data-pris="299" data-kategori="elektronik">Trådlös mus</li>
-    <li data-id="102" data-pris="1299" data-kategori="elektronik">Tangentbord</li>
-    <li data-id="103" data-pris="49" data-kategori="tillbehör">Musmatta</li>
-</ul>
-```
-
-I JavaScript når du dessa via `element.dataset`, som är ett objekt med en egenskap för varje `data-`-attribut:
-
-```javascript
-const produkt = document.querySelector("li");
-
-console.log(produkt.dataset.id);        // "101"
-console.log(produkt.dataset.pris);      // "299"
-console.log(produkt.dataset.kategori);  // "elektronik"
-```
-
-Notera att värdena alltid är **strängar**. Om du behöver ett tal måste du konvertera:
-
-```javascript
-const pris = Number(produkt.dataset.pris);
-console.log(pris + 100);   // 399
-```
-
-### Namnkonventioner
-
-Attributnamn med bindestreck konverteras till camelCase i `dataset`:
-
-```html
-<div data-produkt-namn="Mus" data-i-lager="true"></div>
-```
-
-```javascript
-const div = document.querySelector("div");
-console.log(div.dataset.produktNamn);  // "Mus"
-console.log(div.dataset.iLager);       // "true"
-```
-
-Mönstret är detsamma som för CSS-egenskaper i `.style`: bindestreck blir camelCase.
-
-### Kombinera `dataset` med traversering
-
-Den verkliga kraften visar sig när du kombinerar `dataset` med traversering. Här är ett exempel med en produktlista där varje produkt har en "Lägg i kundvagn"-knapp:
-
-```html
-<div class="produkt" data-id="101" data-pris="299">
-    <h3>Trådlös mus</h3>
-    <p>299 kr</p>
-    <button class="köp-knapp">Lägg i kundvagn</button>
-</div>
-
-<div class="produkt" data-id="102" data-pris="1299">
-    <h3>Tangentbord</h3>
-    <p>1 299 kr</p>
-    <button class="köp-knapp">Lägg i kundvagn</button>
-</div>
-```
-
-```javascript
-const knappar = document.querySelectorAll(".köp-knapp");
-
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const produkt = e.target.closest(".produkt");
-        const id = produkt.dataset.id;
-        const pris = Number(produkt.dataset.pris);
-        const namn = produkt.querySelector("h3").textContent;
-
-        console.log(`Lade till ${namn} (id: ${id}) för ${pris} kr`);
-    });
-}
-```
-
-Mönstret är: klickhändelse → `closest` uppåt till containern → `dataset` för metadata → `querySelector` nedåt för visuell data. Det är ett kraftfullt och återanvändbart mönster som du kommer att använda ofta.
-
-::: {.callout-note}
-## MDN: Using data attributes
-
-En fullständig referens finns på [developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes](https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes).
-:::
-
----
-
-## Praktiskt exempel: aktiv meny
-
-Låt oss bygga en vanlig interaktion: en navigationsmeny där det klickade alternativet markeras som aktivt. Det här exemplet knyter ihop traversering, `classList` och händelser.
-
-```html
-<nav>
-    <ul id="meny">
-        <li><a href="#hem" class="aktiv">Hem</a></li>
-        <li><a href="#nyheter">Nyheter</a></li>
-        <li><a href="#om">Om oss</a></li>
-        <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-</nav>
-<main id="innehåll">
-    <p>Välkommen till startsidan.</p>
-</main>
-```
-
-```javascript
-const meny = document.querySelector("#meny");
-const länkar = meny.querySelectorAll("a");
-
-for (const länk of länkar) {
-    länk.addEventListener("click", (e) => {
-        // Ta bort "aktiv" från alla länkar
-        for (const l of länkar) {
-            l.classList.remove("aktiv");
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Hitta rätt element</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 40rem;
+            margin: 2rem auto;
         }
+        .episode {
+            border: 1px solid #ccc;
+            margin: 0.5rem 0;
+            padding: 0 1rem 1rem;
+        }
+        .active {
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Podden om allt</h1>
 
-        // Lägg till "aktiv" på den klickade länken
-        e.target.classList.add("aktiv");
-    });
-}
+    <section id="episodes">
+        <article class="episode">
+            <h3>Månens baksida</h3>
+            <p>Vad finns där vi aldrig ser?</p>
+            <button class="save">Spara</button>
+        </article>
+        <article class="episode">
+            <h3>Valarnas sång</h3>
+            <p>Så låter det under ytan.</p>
+            <button class="save">Spara</button>
+        </article>
+        <article class="episode">
+            <h3>Vikingarnas mat</h3>
+            <p>Gröt, fisk och mer gröt.</p>
+            <button class="save">Spara</button>
+        </article>
+    </section>
+    <p id="message">Inget sparat än.</p>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
 ```
 
-Mönstret — "ta bort klassen från alla, lägg till på den klickade" — är ett standardmönster för exklusiva val. Du såg det i övningen *Färgväljare med knappar* i kapitel [-@sec-arrayer], och nu ser du hur traversering gör det möjligt att hitta rätt element utan unika id:n.
+Spara den här raden som `main.js` i samma mapp, och öppna sidan med Live Server:
+
+```javascript
+console.log("main.js körs!");
+```
+
+::: {.callout-note}
+## Så provar du koden i det här kapitlet
+
+- Skriv koden efter varandra i `main.js`, så har du kvar allt du har provat.
+- Avsnitten arbetar med podcastens avsnitt på sidan. Övningarna visar den HTML som de behöver. Lägg in den i `<body>`, ovanför `<script>`-elementet.
+- Ha fliken *Elements* i utvecklarverktygen till hands. Där ser du trädet som koden går i.
+:::
 
 ---
 
-## Praktiskt exempel: expanderbara sektioner
+## Föräldrar, barn och syskon
 
-Här är ett lite mer komplett exempel som visar traversering i aktion — expanderbara FAQ-sektioner:
+Varje element har egenskaper som ger elementen närmast i trädet:
+
+| Egenskap | Ger |
+|---|---|
+| [`parentElement`](https://developer.mozilla.org/en-US/docs/Web/API/Node/parentElement) | föräldern |
+| [`children`](https://developer.mozilla.org/en-US/docs/Web/API/Element/children) | alla barn, som en samling |
+| [`firstElementChild`](https://developer.mozilla.org/en-US/docs/Web/API/Element/firstElementChild), `lastElementChild` | det första och det sista barnet |
+| [`nextElementSibling`](https://developer.mozilla.org/en-US/docs/Web/API/Element/nextElementSibling), `previousElementSibling` | syskonet efter och syskonet före |
+
+```javascript
+const episodeSection = document.querySelector("#episodes");
+console.log(episodeSection.children.length);   // 3
+
+const firstEpisode = episodeSection.firstElementChild;
+console.log(firstEpisode.firstElementChild.textContent);   // "Månens baksida"
+
+const secondEpisode = firstEpisode.nextElementSibling;
+console.log(secondEpisode.children[0].textContent);        // "Valarnas sång"
+console.log(secondEpisode.parentElement.id);               // "episodes"
+```
+
+`children` fungerar som listan från `querySelectorAll`: den har `length`, index och går att gå igenom med `for...of`. Den innehåller bara barnen, inte barnens barn. `episodeSection` har tre barn, trots att det finns tolv element inuti den.
+
+Finns det inget element åt det hållet får du `null`. Det första avsnittet har inget syskon före sig:
+
+```javascript
+console.log(firstEpisode.previousElementSibling);   // null
+```
+
+I andras kod ser du också `parentNode`, `childNodes` och `nextSibling`, utan *Element* i namnet. De två sista räknar med texten mellan taggarna, också radbrytningar, så använd varianterna med *Element*.
+
+### Upp och sedan ned
+
+Från en knapp når du rubriken bredvid genom att gå upp till föräldern och söka därifrån med `querySelector`:
+
+```javascript
+const firstSaveButton = document.querySelector(".save");
+const firstBox = firstSaveButton.parentElement;
+console.log(firstBox.querySelector("h3").textContent);   // "Månens baksida"
+```
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
 
 ```html
-<div class="faq">
-    <div class="faq-item">
-        <h3 class="faq-fråga">Hur återställer jag mitt lösenord?</h3>
-        <div class="faq-svar" hidden>
-            <p>Klicka på "Glömt lösenord" på inloggningssidan.</p>
-        </div>
+<ul id="days">
+    <li>Måndag</li>
+    <li id="tuesday">Tisdag <strong>(inställt)</strong></li>
+    <li>Onsdag</li>
+</ul>
+```
+
+`tuesday` pekar på det andra `<li>`-elementet. Vad ger uttrycken?
+
+1. `tuesday.parentElement.id`
+2. `tuesday.nextElementSibling.nextElementSibling`
+3. `tuesday.children.length`
+4. `tuesday.parentElement.children.length`
+:::
+
+---
+
+## `closest`
+
+`parentElement` går precis ett steg. Läggs knappen i en `<div>` för att den ska gå att placera med CSS är föräldern plötsligt den `<div>`:en, och koden hittar inte längre rubriken.
+
+Metoden [`closest`](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest) söker uppåt tills den hittar ett element som matchar en CSS-selektor:
+
+```javascript
+const closestEpisode = firstSaveButton.closest(".episode");
+console.log(closestEpisode.querySelector("h3").textContent);   // "Månens baksida"
+```
+
+Det spelar ingen roll hur många nivåer det är mellan knappen och avsnittet. Sökningen följer tre regler:
+
+- Den börjar med elementet självt. `firstSaveButton.closest("button")` ger knappen.
+- Den går bara uppåt, från förälder till förälder. `firstSaveButton.closest("h3")` ger `null`, eftersom rubriken är ett syskon till knappen.
+- Hittar den inget returnerar den `null`.
+
+`querySelector` söker nedåt i trädet och `closest` uppåt. Tillsammans tar de dig från en del av ett avsnitt till en annan.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+```html
+<section class="day">
+    <h2>Fredag</h2>
+    <div class="concert">
+        <p>Trio Norr <span class="time">19.00</span></p>
     </div>
-    <div class="faq-item">
-        <h3 class="faq-fråga">Kan jag ändra min e-postadress?</h3>
-        <div class="faq-svar" hidden>
-            <p>Ja, under Inställningar > Konto.</p>
-        </div>
-    </div>
-    <div class="faq-item">
-        <h3 class="faq-fråga">Hur avbryter jag min prenumeration?</h3>
-        <div class="faq-svar" hidden>
-            <p>Kontakta kundtjänst via formuläret.</p>
-        </div>
-    </div>
-</div>
+</section>
+```
+
+`time` pekar på `<span>`-elementet. Vad ger uttrycken?
+
+1. `time.closest(".concert")`
+2. `time.closest(".time")`
+3. `time.closest("h2")`
+4. `time.closest(".day").querySelector("h2").textContent`
+:::
+
+---
+
+## Egna uppgifter på element med `dataset`
+
+Koden behöver ofta veta saker om ett element som inte syns på sidan, till exempel vilket id avsnittet har i en array. Sådant kan sparas i attribut som du själv hittar på namnet till, så länge de börjar med `data-`. Ge de tre avsnitten i `index.html` var sitt id och en längd i minuter:
+
+```html
+<article class="episode" data-id="moon" data-minutes="42">
+```
+
+```html
+<article class="episode" data-id="whales" data-minutes="35">
+```
+
+```html
+<article class="episode" data-id="vikings" data-minutes="50">
+```
+
+I JavaScript finns de i egenskapen [`dataset`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset), utan `data-`:
+
+```javascript
+console.log(firstEpisode.dataset.id);        // "moon"
+console.log(firstEpisode.dataset.minutes);   // "42"
+```
+
+### Värdena är alltid strängar
+
+Ett attribut är text, så `dataset` ger alltid en sträng. Ska du räkna med värdet gör du om det till ett tal med `Number`:
+
+```javascript
+console.log(firstEpisode.dataset.minutes + 5);           // "425"
+console.log(Number(firstEpisode.dataset.minutes) + 5);   // 47
+```
+
+### Bindestreck blir camelCase
+
+Har attributet flera ord skrivs de med bindestreck i HTML och med camelCase i JavaScript, som för `style`: `data-release-year` blir `dataset.releaseYear`. Ett attribut som inte finns ger `undefined`.
+
+### Skriva till `dataset`
+
+En tilldelning ändrar attributet, eller skapar det om det saknas:
+
+```javascript
+firstEpisode.dataset.releaseYear = 2026;   // data-release-year="2026"
+```
+
+Attributen går att använda i CSS-selektorer, både i CSS-koden och i `querySelector`. Hakparenteser betyder *har attributet*:
+
+```javascript
+const whaleEpisode = document.querySelector('[data-id="whales"]');
+console.log(whaleEpisode.dataset.minutes);   // "35"
+```
+
+Selektorn innehåller citattecken, så strängen skrivs här med enkla citattecken runt.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+```html
+<li id="seat" data-row="4" data-seat-number="12">Plats 12</li>
+```
+
+`seat` pekar på elementet.
+
+1. Hur läser du platsens nummer med `dataset`?
+2. Vad ger `seat.dataset.row + 1`?
+3. Hur ser start-taggen ut i fliken *Elements* efter `seat.dataset.booked = true;`? Vilken typ har `seat.dataset.booked` sedan?
+:::
+
+---
+
+## Delegering med `closest`
+
+Med delegering (kapitel [-@sec-manga-element]) tar en enda lyssnare hand om klicken på alla knapparna. Där avgjorde `e.target.classList.contains(…)` om klicket gällde. Men `e.target` är det *innersta* elementet som klickades. Innehåller knappen en ikon eller ett ord i `<strong>` blir det `e.target`, och det elementet har inte knappens klass.
+
+`closest` löser det, eftersom sökningen börjar i elementet självt och går uppåt:
+
+```javascript
+const message = document.querySelector("#message");
+
+episodeSection.addEventListener("click", (e) => {
+    const saveButton = e.target.closest(".save");
+    if (saveButton === null) {
+        return;
+    }
+
+    const episode = saveButton.closest(".episode");
+    const title = episode.querySelector("h3").textContent;
+    message.textContent = `Sparat: ${title} (${episode.dataset.minutes} min)`;
+});
+```
+
+Det första anropet till `closest` svarar på frågan *gällde klicket en sparaknapp?* Klickade någon på knappen, eller på något inuti den, är `saveButton` knappen. Klickade någon på en rubrik är den `null`, och callbacken avbryts. Det andra anropet går från knappen till avsnittet.
+
+### Element som skapas senare
+
+Lyssnaren sitter på `#episodes`, inte på knapparna. Därför tar den också hand om knappar som läggs till efteråt:
+
+```javascript
+function createEpisode(data) {
+    const episode = document.createElement("article");
+    episode.classList.add("episode");
+    episode.dataset.id = data.id;
+    episode.dataset.minutes = data.minutes;
+    episode.innerHTML = `
+        <h3></h3>
+        <p></p>
+        <button class="save"><strong>+</strong> Spara</button>
+    `;
+    episode.querySelector("h3").textContent = data.title;
+    episode.querySelector("p").textContent = data.description;
+    return episode;
+}
+
+episodeSection.append(createEpisode({
+    id: "volcanoes",
+    title: "Under vulkanen",
+    description: "Att bo granne med lava.",
+    minutes: 38
+}));
+```
+
+Hade lyssnarna i stället registrerats i en loop över knapparna hade den nya knappen inte fått någon, eftersom den inte fanns när loopen kördes.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Vad är `e.target` när du klickar på plustecknet i den nya knappen? Vad blir `saveButton`?
+2. Vad visar sidan om du klickar på beskrivningen *Att bo granne med lava.*? Varför?
+3. Skulle knappen fungera om villkoret i stället var `e.target.classList.contains("save")`? Var på knappen i så fall?
+:::
+
+---
+
+## Omröstningen
+
+Lyssnarna får rösta om vad nästa avsnitt ska handla om. Ämnena ligger i en array, och varje element på sidan får ämnets id i `dataset`. När någon röstar är det id:t som leder från elementet tillbaka till rätt objekt i arrayen.
+
+```html
+<section id="poll">
+    <h2>Rösta om nästa ämne</h2>
+    <ul id="topic-list"></ul>
+</section>
 ```
 
 ```javascript
-const frågor = document.querySelectorAll(".faq-fråga");
-
-for (const fråga of frågor) {
-    fråga.addEventListener("click", (e) => {
-        const item = e.target.closest(".faq-item");
-        const svar = item.querySelector(".faq-svar");
-        svar.hidden = !svar.hidden;
-    });
-}
+// topics.js
+export const topics = [
+    { id: "bees", title: "Bin", votes: 0 },
+    { id: "trains", title: "Nattåg", votes: 0 },
+    { id: "dreams", title: "Drömmar", votes: 0 }
+];
 ```
 
-Tre rader i callbacken gör allt: `closest` hittar den omgivande FAQ-posten, `querySelector` hittar svaret inom den posten, och `hidden` togglas. Det spelar ingen roll hur många FAQ-poster sidan har — samma kod fungerar för alla.
+Importraden står överst i `main.js`, och resten sist:
 
----
+```javascript
+import { topics } from "./topics.js";
+```
 
-## Välja rätt verktyg
+```javascript
+function createTopicItem(topic) {
+    const item = document.createElement("li");
+    item.dataset.id = topic.id;
+    item.innerHTML = `
+        <span class="topic-title"></span>,
+        röster: <span class="votes"></span>
+        <button class="vote">Rösta</button>
+    `;
+    item.querySelector(".topic-title").textContent = topic.title;
+    item.querySelector(".votes").textContent = topic.votes;
+    return item;
+}
 
-Med alla sätt att hitta element — `querySelector`, `closest`, `parentElement`, `children`, syskonegenskaper — kan det vara svårt att veta vad man ska välja. Här är en vägledning:
+function findTopic(id) {
+    for (const topic of topics) {
+        if (topic.id === id) {
+            return topic;
+        }
+    }
+    return null;
+}
 
-| Du vill...                                      | Använd                        |
-|-------------------------------------------------|-------------------------------|
-| Hitta ett element var som helst på sidan        | `document.querySelector()`    |
-| Hitta ett element inuti en känd container       | `container.querySelector()`   |
-| Gå uppåt till närmaste matchande förfader       | `element.closest(selektor)`   |
-| Gå ett steg uppåt                               | `element.parentElement`       |
-| Komma åt alla direkta barn                      | `element.children`            |
-| Komma åt första/sista barnet                    | `firstElementChild` / `lastElementChild` |
-| Gå till nästa/föregående syskon                 | `nextElementSibling` / `previousElementSibling` |
-| Läsa egen data lagrad i HTML                    | `element.dataset`             |
+// 1. Hämta
+const topicList = document.querySelector("#topic-list");
+for (const topic of topics) {
+    topicList.append(createTopicItem(topic));
+}
 
-I de flesta fall räcker `querySelector` och `closest`. Använd de andra egenskaperna när du behöver navigera relativt från ett element du redan har — till exempel i en händelsehanterare.
+// 2. Lyssna
+topicList.addEventListener("click", (e) => {
+    const voteButton = e.target.closest(".vote");
+    if (voteButton === null) {
+        return;
+    }
+
+    // 3. Läs vilket ämne klicket gäller
+    const item = voteButton.closest("li");
+    const topic = findTopic(item.dataset.id);
+
+    // 4. Bearbeta: ändra datan
+    topic.votes++;
+
+    // 5. Visa
+    item.querySelector(".votes").textContent = topic.votes;
+});
+```
+
+Antalet röster finns i arrayen, och sidan visar det. Koden behöver aldrig läsa siffran från sidan för att räkna vidare. Här ändras bara ett tal, så det räcker att uppdatera ett element i stället för att rita ut hela listan igen.
 
 ---
 
 ## Sammanfattning
 
-DOM-traversering handlar om att navigera mellan element i trädstrukturen — uppåt, nedåt och sidledes — utan att vara beroende av unika id:n eller globala sökningar.
-
-- **`parentElement`** ger det direkta förälderelementet.
-- **`closest(selektor)`** söker uppåt och returnerar det första elementet som matchar selektorn. Returnerar `null` om ingen matchning hittas.
-- **`children`** ger en HTMLCollection av alla direkta barn-element.
-- **`firstElementChild`** och **`lastElementChild`** ger det första respektive sista barnet.
-- **`nextElementSibling`** och **`previousElementSibling`** ger nästa respektive föregående syskon.
-- **`dataset`** ger tillgång till `data-`-attribut som ett objekt med camelCase-nycklar.
-- **`querySelector`** kan anropas på *vilket element som helst*, inte bara `document`, och söker då inom det elementets underträd.
-- Mönstret **`e.target.closest(selektor)`** i händelsehanterare är ett av de mest använda i modern JavaScript.
-
-I nästa kapitel tar vi steget från att *hitta och ändra* befintliga element till att *skapa nya* — och ta bort dem. Med traversering och elementgenerering har du verktygen att bygga helt dynamiska gränssnitt som förändras i takt med data och användarens handlingar.
+- **`parentElement`**, **`children`**, **`firstElementChild`**, **`lastElementChild`**, **`nextElementSibling`** och **`previousElementSibling`** ger elementen närmast i trädet. Finns inget element åt det hållet får du `null`, eller en tom samling från `children`.
+- **`closest(selektor)`** söker uppåt, från elementet självt, och ger det första som matchar eller `null`. **`querySelector`** på ett element söker nedåt, inuti elementet.
+- Attribut som börjar med **`data-`** sparar egna uppgifter på ett element. De läses och ändras med **`dataset`**, och värdena är alltid strängar.
+- Vid delegering svarar **`e.target.closest(selektor)`** på om klicket gällde en viss sorts element, också när användaren klickade på något inuti det.
+- En delegerad lyssnare tar också hand om element som skapas senare.
+- Ett id i `dataset` kopplar ett element på sidan till rätt objekt i en array.
 
 ::: {.callout-tip}
 ## AI som studieverktyg
 
-DOM-traversering är som att ge vägbeskrivningar: från *här*, gå upp till föräldern, sedan till nästa syskon. Det tränas bäst som en lek.
+**Vägbeskrivningar.** Öva på att hitta i trädet:
 
-**Vägbeskrivningsleken:**
+> *"Skriv en HTML-struktur med ett tiotal element i flera nivåer, alla med id. Välj ett startelement och ett mål. Jag skriver ett uttryck som går från start till mål med `parentElement`, `children` och syskonegenskaperna, utan `querySelector`. Rätta mig och ge mig en ny väg, lite svårare varje gång."*
 
-> *"Skriv en HTML-struktur med ett tiotal nästlade element, alla med id. Välj sedan ett startelement och ett mål, och be mig skriva ett traverseringsuttryck som går från start till mål utan `querySelector` – till exempel `start.parentElement.nextElementSibling`. Rätta mitt uttryck och ge mig en ny runda. Gör uppgifterna gradvis svårare."*
+Kontrollera svaren i webbläsaren. AI-verktyg blandar ibland ihop syskon och barn.
 
-Byt sedan roller: du väljer start och mål, och AI:n skriver uttrycket. Kontrollera svaren i webbläsaren – det är inte ovanligt att AI:n blandar ihop syskon och barn.
+**Uppåt, nedåt eller ingenting?**
 
-**Rita trädet:**
+> *"Visa mig en bit HTML med ett startelement och ge mig åtta anrop, en blandning av `closest` och `querySelector` på det elementet. Några ska ge `null`. Jag säger vad varje anrop ger. Fråga mig varför när jag svarar fel, innan du förklarar."*
 
-> *"Givet den här HTML-koden: [klistra in]. Rita DOM-trädet i text, med indrag för varje nivå. Markera vilka noder som är textnoder."*
+**Klarar koden en ändring?**
 
-Textnoderna är ofta det som förklarar varför `childNodes` och `children` ger olika resultat.
+> *"Här är min HTML och min lyssnare: [klistra in koden]. Föreslå tre små ändringar i HTML-koden, till exempel en extra `<div>` eller en ikon i knappen. Fråga mig för varje ändring om koden fortfarande fungerar. Rätta mitt svar, men skriv inte om koden."*
 :::
 
 ---
 
 ## Övningar
 
-::: {.callout-note}
-## Övning – Navigera DOM-trädet
+Gör läsövningarna utan att köra koden först, och kontrollera sedan på övningssidan.
 
-Givet följande HTML:
+::: {.callout-note}
+## Övning – Hitta i huset
 
 ```html
-<main>
-    <section id="intro">
-        <h2>Välkommen</h2>
-        <p>Första stycket.</p>
-        <p>Andra stycket.</p>
-    </section>
-    <section id="innehåll">
-        <h2>Artiklar</h2>
-        <ul>
-            <li>Artikel A</li>
-            <li>Artikel B</li>
-            <li>Artikel C</li>
-        </ul>
-    </section>
-</main>
-```
-
-Utan att köra koden — förutsäg vad följande uttryck ger:
-
-1. `document.querySelector("#intro").children.length`
-2. `document.querySelector("#intro").firstElementChild.textContent`
-3. `document.querySelector("#intro").lastElementChild.textContent`
-4. `document.querySelector("li").parentElement.parentElement.id`
-5. `document.querySelectorAll("li")[1].previousElementSibling.textContent`
-6. `document.querySelector("#innehåll").previousElementSibling.id`
-
-Kontrollera sedan dina svar genom att skriva uttrycken i webbläsarens konsol.
-:::
-
-::: {.callout-note}
-## Övning – Markera förälder vid klick
-
-Skapa en HTML-sida med en lista (`<ul>`) med minst sex `<li>`-element. Varje `<li>` ska innehålla en `<span>` med en text och en `<button>` med texten "Markera".
-
-Skriv JavaScript som:
-
-1. Registrerar en klicklyssnare på varje knapp.
-2. Vid klick: navigerar från knappen till dess förälder-`<li>` med `parentElement`.
-3. Togglar en CSS-klass `markerad` på det `<li>`-elementet.
-
-Definiera klassen `.markerad` med en valfri bakgrundsfärg i CSS.
-:::
-
-::: {.callout-note}
-## Övning – FAQ med `closest`
-
-Bygg en FAQ-sektion med minst fem frågor. Strukturera varje fråga som i exemplet med expanderbara sektioner (en `<div>` med en rubrik och ett dolt svar). Skriv JavaScript som:
-
-1. Lyssnar på klick på rubrikerna.
-2. Använder `closest` för att hitta den omgivande FAQ-posten.
-3. Togglar synligheten på svaret.
-
-Utöka sedan: se till att bara *en* fråga kan vara öppen åt gången. När en ny fråga öppnas ska den föregående stängas.
-
-*Tips:* Gå igenom alla svar och dölj dem innan du visar det nya.
-:::
-
-::: {.callout-note}
-## Övning – Produktkort med `dataset`
-
-Skapa en HTML-sida med minst fyra produktkort. Varje kort är en `<div>` med klassen `produkt`, `data-`-attribut för `id`, `pris` och `kategori`, samt en "Lägg i kundvagn"-knapp.
-
-Skriv JavaScript som:
-
-1. Lyssnar på klick på alla knappar.
-2. Använder `closest` för att hitta produktkortet.
-3. Läser produktens `dataset`-värden.
-4. Lägger till produkten i en array `kundvagn` (som objekt med id, namn och pris).
-5. Visar kundvagnens innehåll och totalpris i ett `<div>`-element på sidan.
-
-Tänk på att `dataset`-värden är strängar — konvertera priser till tal innan du räknar.
-:::
-
-::: {.callout-note}
-## Övning – Syskonnavigation
-
-Skapa en sida med ett bildgalleri: en `<div>` som innehåller flera `<img>`-element (eller `<div>`-element med bakgrundsfärger om du inte har bilder). Lägg till två knappar: "Föregående" och "Nästa".
-
-Skriv JavaScript som håller reda på vilken bild som är markerad (med en CSS-klass `aktiv`). När användaren klickar "Nästa" ska klassen flyttas till `nextElementSibling`. När användaren klickar "Föregående" ska den flyttas till `previousElementSibling`.
-
-Se till att navigeringen stannar vid första respektive sista bilden (kontrollera om syskonet är `null`).
-:::
-
-::: {.callout-note}
-## Övning – Traverseringskedja
-
-Utan att köra koden — gå igenom följande HTML och JavaScript och ange vad som skrivs ut:
-
-```html
-<div id="wrapper">
-    <section>
-        <h2>Rubrik</h2>
-        <p>Text <strong>med fetstil</strong> i sig.</p>
-        <ul>
-            <li data-poäng="10">Fråga 1</li>
-            <li data-poäng="20">Fråga 2</li>
-            <li data-poäng="30">Fråga 3</li>
-        </ul>
-    </section>
-</div>
+<section id="house">
+    <h2>Huset</h2>
+    <div id="upstairs">
+        <p id="bedroom">Sovrum</p>
+        <p id="bathroom">Badrum</p>
+    </div>
+    <div id="downstairs">
+        <p id="kitchen">Kök</p>
+        <p id="hall">Hall <em id="closet">med garderob</em></p>
+    </div>
+</section>
 ```
 
 ```javascript
-const stark = document.querySelector("strong");
-console.log(stark.parentElement.tagName);
-
-const lista = stark.parentElement.nextElementSibling;
-console.log(lista.children.length);
-
-const andraPunkten = lista.children[1];
-console.log(andraPunkten.dataset.poäng);
-console.log(andraPunkten.previousElementSibling.textContent);
-
-const section = lista.closest("section");
-console.log(section.firstElementChild.textContent);
+const bathroom = document.querySelector("#bathroom");
+const closet = document.querySelector("#closet");
 ```
 
-Kontrollera dina svar i webbläsarens konsol.
+1. Rita trädet, med `<section>` överst.
+2. Vad ger uttrycken? Några ger `null`.
+
+    a. `bathroom.previousElementSibling.id`
+    b. `bathroom.nextElementSibling`
+    c. `bathroom.parentElement.nextElementSibling.id`
+    d. `closet.parentElement.parentElement.children.length`
+    e. `closet.closest("p").id`
+    f. `closet.closest("#kitchen")`
+    g. `closet.closest("section").firstElementChild.textContent`
+3. Skriv ett uttryck som går från `bathroom` till köket utan att använda `document`.
+:::
+
+::: {.callout-note}
+## Övning – Spåra klicket
+
+```html
+<section id="trace">
+    <h2>Biljetter</h2>
+    <ul id="tickets">
+        <li data-price="80" data-ticket-type="child">
+            Barn <button class="pick"><strong>Välj</strong> biljett</button>
+        </li>
+        <li data-price="140" data-ticket-type="adult">
+            Vuxen <button class="pick"><strong>Välj</strong> biljett</button>
+        </li>
+    </ul>
+</section>
+```
+
+```javascript
+let ticketSum = 0;
+
+document.querySelector("#tickets").addEventListener("click", (e) => {
+    const pickButton = e.target.closest(".pick");
+    if (pickButton === null) {
+        console.log("biljett: ingen knapp");
+        return;
+    }
+    const ticket = pickButton.closest("li");
+    ticketSum += Number(ticket.dataset.price);
+    console.log(`biljett: ${ticket.dataset.ticketType}, summa ${ticketSum}`);
+});
+```
+
+En besökare klickar i tur och ordning på ordet *Välj* i barnbiljettens knapp, på ordet *Vuxen* och på ordet *biljett* i vuxenbiljettens knapp.
+
+1. Gör en tabell med en rad för varje klick och kolumnerna `e.target`, `pickButton`, `ticket`, `ticketSum` och *Utskrift*.
+2. Vad hade skrivits ut efter de tre klicken om `Number` saknades? `ticketSum` börjar fortfarande på `0`.
+:::
+
+::: {.callout-note}
+## Övning – Vad gick snett?
+
+```html
+<section id="debug">
+    <h2>Felsök</h2>
+    <ul id="rooms">
+        <li data-floor="1" data-room-name="Björken">Björken</li>
+        <li data-floor="2" data-room-name="Eken">Eken</li>
+    </ul>
+    <div class="note">
+        <h3>Handla</h3>
+        <div class="tools"><button id="mark-note">Markera</button></div>
+    </div>
+</section>
+```
+
+Varje snutt gör fel. Beskriv felet, om det ger ett felmeddelande eller inte, och rätta snutten. Prova en i taget, och rätta den innan du lägger in nästa.
+
+**A.** Ska skriva ut namnet på rummet före Björken, om det finns något.
+
+```javascript
+const birch = document.querySelector("#rooms").firstElementChild;
+console.log(`rum före: ${birch.previousElementSibling.textContent}`);
+```
+
+**B.** Ska skriva ut `våningen ovanför: 3`.
+
+```javascript
+const oak = document.querySelector("#rooms").lastElementChild;
+console.log(`våningen ovanför: ${oak.dataset.floor + 1}`);
+```
+
+**C.** Ska skriva ut `rum: Eken`.
+
+```javascript
+console.log(`rum: ${oak.dataset.roomname}`);
+```
+
+**D.** Ska ge hela lappen, med rubrik och allt, gul bakgrund.
+
+```javascript
+const markButton = document.querySelector("#mark-note");
+markButton.addEventListener("click", () => {
+    markButton.parentElement.classList.add("active");
+});
+```
+
+**E.** Ska skriva ut lappens rubrik.
+
+```javascript
+const noteBox = markButton.closest("note");
+console.log(`lapp: ${noteBox.querySelector("h3").textContent}`);
+```
+:::
+
+::: {.callout-note}
+## Övning – Förklara koden
+
+```html
+<section id="faq">
+    <h2>Vanliga frågor</h2>
+    <button class="question">När kommer nya avsnitt?</button>
+    <p hidden>Varje torsdag.</p>
+    <button class="question">Kostar det något?</button>
+    <p hidden>Nej, allt är gratis.</p>
+</section>
+```
+
+```javascript
+document.querySelector("#faq").addEventListener("click", (e) => {
+    const question = e.target.closest(".question");
+    if (question !== null) {
+        const answer = question.nextElementSibling;
+        answer.hidden = !answer.hidden;
+    }
+});
+```
+
+1. Beskriv med en mening vad koden gör för den som besöker sidan.
+2. Någon lägger till en bild mellan den första frågan och dess svar. Vad händer vid ett klick på den frågan?
+3. Ändra HTML-koden och lyssnaren så att den klarar att något läggs till mellan frågan och svaret.
+:::
+
+::: {.callout-note}
+## Övning – Ordna raderna
+
+På en anslagstavla har varje lapp en knapp *Riv ned*. Ett klick ska ta bort hela lappen, och `#removed-note` ska visa vems lapp det var, till exempel `Omars lapp är borta`.
+
+```html
+<section id="board">
+    <h2>Anslagstavlan</h2>
+    <div id="flyers">
+        <div class="flyer" data-owner="Omar">
+            <p>Cykel säljes</p>
+            <div><button class="tear"><em>Riv</em> ned</button></div>
+        </div>
+        <div class="flyer" data-owner="Siri">
+            <p>Katt bortsprungen</p>
+            <div><button class="tear"><em>Riv</em> ned</button></div>
+        </div>
+    </div>
+    <p id="removed-note"></p>
+</section>
+```
+
+Ordna raderna. Tre rader ska inte användas.
+
+```javascript
+    const flyer = tearButton.closest(".flyer");
+    removedNote.textContent = `${flyer.dataset.owner}s lapp är borta`;
+});
+const removedNote = document.querySelector("#removed-note");
+    if (tearButton !== null) {
+    const flyer = tearButton.parentElement;
+    }
+    const tearButton = e.target.closest(".tear");
+document.querySelector("#flyers").addEventListener("click", (e) => {
+    const tearButton = e.target.querySelector(".tear");
+    flyer.remove();
+    removedNote.textContent = `${flyer.dataOwner}s lapp är borta`;
+```
+
+(Indraget inuti `if`-satsen är borttaget, så att det inte avslöjar ordningen.)
+
+1. Beskriv för var och en av de tre raderna vad som hade hänt om du använt den.
+2. Går det att byta plats på `flyer.remove();` och raden som visar texten? Varför, eller varför inte?
+:::
+
+::: {.callout-note}
+## Övning – Bygg vidare på omröstningen
+
+Utgå från koden i avsnittet *Omröstningen* och ändra i den.
+
+1. Lägg till en knapp *Ångra* i varje ämne, som tar bort en röst. Antalet får aldrig bli mindre än noll. Använd samma lyssnare för båda knapparna.
+2. Det ämne som har flest röster ska ha klassen `active`. Skriv en funktion `markLeader()` som går igenom ämnena, hittar det största antalet röster, och sedan går igenom listans element och ger klassen till det som leder. Vad ska hända vid lika många röster, och innan någon har röstat?
+3. Lägg till ett textfält och en knapp där lyssnarna föreslår ett eget ämne. Det nya ämnet ska få en plats i både arrayen och listan. Det behöver ett id som inget annat ämne har. Hur gör du det? Behövs någon ny lyssnare för att det ska gå att rösta på det?
+:::
+
+### Egna sidor
+
+::: {.callout-note}
+## Övning – Receptet steg för steg
+
+Gör en ny sida som visar ett recept, ett steg i taget. Stegen ligger i en array i en egen modul, `recipe.js`, med minst fem objekt. Varje steg har en text och hur många minuter det tar.
+
+1. Skapa ett `<li>`-element för varje steg, med antalet minuter i `dataset`, och lägg dem i en `<ol>`. Det första steget får klassen `active`. Ge klassen ett utseende i CSS, så att det syns vilket steg man är på.
+2. Knapparna *Nästa* och *Föregående* flyttar klassen till syskonet efter eller före. Vad ska hända på det sista och det första steget?
+3. Ett klick på ett steg i listan ska göra det till det aktiva.
+4. Visa hur många minuter som återstår, från det aktiva steget till slutet av receptet. Använd `nextElementSibling` i en loop.
+
+Planera först: hur tar koden reda på vilket steg som är aktivt? Behövs en variabel, eller går det att fråga sidan?
 :::

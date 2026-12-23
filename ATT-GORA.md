@@ -37,23 +37,10 @@ Förslag, inga beslut.
 
 ## Del II: vecka 1 och 2
 
-Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Kapitlen i Del II*). Konventionerna för Del II står i CLAUDE.md. Kursen startar 18 januari 2027. Git läses i Pro Git VT27, så inget Git-kapitel skrivs nu. Gå igenom laboration 1a, 2a och 2b på kurssidan innan respektive kapitel skrivs, så att boken förbereder för dem utan att lösa dem: välj andra sammanhang än laborationernas (inte matematikfunktioner som i 1a, inte butiken i 2b).
+Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Kapitlen i Del II*). Konventionerna för Del II står i CLAUDE.md. Kursen startar 18 januari 2027. Git läses i Pro Git VT27, så inget Git-kapitel skrivs nu.
 
 1. **Moduler** (`kap-moduler.qmd`, vecka 1) är omskrivet, med lösningar i `losn-moduler.qmd`. Utskrifterna och felmeddelandena för import och körordning är testkörda med Deno (V8, samma formulering som Chrome). Kontrollera i en riktig webbläsare: CORS-felet för `file://` i Chrome, att Live Server visar adressen `http://127.0.0.1:5500/`, och felet för ett `<script>` utan `type="module"` som innehåller `import`.
-2. **Skapa och ta bort element** (`kap-skapa-element.qmd`, vecka 2).
-   - Ett kort avsnitt om DOM-trädet (förälder, barn, syskon) flyttar hit från `kap-dom-traversering.qmd`, eftersom `append`, `before` och `after` behöver orden.
-   - Regeln för data (CLAUDE.md, *Data in the DOM*): data sätts aldrig in i en HTML-sträng. En struktur kan byggas med `createElement` eller med `innerHTML` och en HTML-sträng som står i koden, och datan läggs sedan in med `textContent` i elementen i den. `innerHTML = ""` tömmer ett element. Bygger på säkerhetsvarningen i kap. 6. Båda sätten att bygga tas upp, och kapitlet visar när det ena är enklare än det andra.
-   - Huvudlinjen: `createElement` (elementet finns men syns inte förrän det läggs till), `append`, `prepend`, `before`, `after`, att ett element bara kan finnas på ett ställe (att lägga till det igen flyttar det), `remove`, en funktion som bygger och returnerar ett element, att rita ut en array av objekt med `for...of` och tömma först. Laboration 2c och uppgift 1 bygger på de två sista.
-   - Stryk eller flytta till *Bra att veta*: `innerHTML +=` (tar bort lyssnarna; blir en felet-övning i stället), `cloneNode`, `replaceWith`, `appendChild`/`removeChild`, `Array.from` med sortering. Rutan om `submit` och `preventDefault` flyttar till formulärkapitlet. Övningen *Produktfilter* kräver `filter` (vecka 6) och stryks.
-   - `insertAdjacentHTML` får stå kvar om det behövs för att lägga en egen HTML-struktur på en viss plats, med samma regel för data.
-   - Laboration 2a säger att `innerHTML` bara används för HTML som du själv skrivit i koden. Det stämmer med regeln, men laborationen visar bara `createElement`. Kontrollera att boken och laborationen inte verkar säga emot varandra.
-   - Felet-övningar: ett element som skapas utanför loopen (bara ett element flyttas runt), ett glömt `append`, `innerHTML +=` som tar bort lyssnare.
-3. **DOM-trädet** (`kap-dom-traversering.qmd`, vecka 2).
-   - `parentElement`, `children`, första och sista barnet, syskon och `null` vid ändarna; varianterna utan *Element* i en mening; `querySelector` på ett element.
-   - `closest` (börjar med elementet självt, letar bara uppåt, ger `null`), `dataset` (alltid strängar, camelCase, att skriva skapar attributet, attributselektorer i CSS).
-   - Delegering med `e.target.closest(…)` som bygger på kap. 17, och delegering för element som skapats med kod.
-   - Stryk eller korta: rutan om HTMLCollection och NodeList, *Navigera en hel syskonlista*, *Välja rätt verktyg*, ett av de två praktiska exemplen.
-4. **Efteråt:** peka läsanvisningarna för vecka 1–2 i kurssidans `schedule.json` på bokens kapitel i stället för MDN och javascript.info (Pro Git står kvar), och kontrollera att laborationerna och boken använder samma ord (förälder, barn, syskon) och samma regel för `innerHTML`.
+2. **Skapa och ta bort element** och **Hitta rätt element: `closest` och `dataset`** (vecka 2) är omskrivna, med lösningar. Koden och lösningarna är testkörda i Chromium. Författaren läser igenom dem.
 
 ## Del II: senare veckor och Del III
 

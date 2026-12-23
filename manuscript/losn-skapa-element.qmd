@@ -1,0 +1,227 @@
+---
+losningar-till: kap-skapa-element.qmd
+---
+
+# Kapitel 20: Skapa och ta bort element {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-skapa-element].
+
+## Stanna upp-frågorna
+
+**Ett element finns bara på ett ställe**
+
+1. *Bo, Cleo, Dina, Ada*. Ada finns redan i listan, så `append` flyttar henne sist. Sedan läggs Dina till direkt före henne.
+2. Bara i `<footer>`. Det finns ett enda `<p>`-element. Den sista raden flyttar det från `<header>`.
+
+**Bygga en struktur**
+
+1. B följer regeln. HTML-strängen är skriven i koden, och namnet läggs in med `textContent`, så sidan visar tecknen `<h1>Kim</h1>`. I A tolkas namnet som HTML, och *Kim* blir en stor rubrik mitt i hälsningen.
+2. `createElement` räcker för `<li>`-elementet: tre rader, tillsammans med `textContent` och `append`. Kortet har sju delar, och där är strukturen lättare att läsa som en HTML-sträng med tomma element. Datan läggs in efteråt.
+
+**Rita ut en array**
+
+1. Fem: två i det första anropet och tre i det andra. I listan finns tre, eftersom de två första togs bort när listan tömdes.
+2. Bara de två första böckerna. `push` ändrar arrayen men inte sidan.
+
+## Övning – Vad syns på sidan?
+
+1. I `drinks` står *Saft*. I `snacks` står *Chips* och sedan *Popcorn med smör*. Popcornen låg först i `drinks`, men flyttades. Texten ändras efter flytten, men `popcorn` pekar på samma element, så ändringen syns ändå. `nuts` tas bort, får en ny text och läggs till igen.
+2. `water`. Det skapas och får en text, men läggs aldrig till på sidan.
+3. Det finns bara ett element. Det andra anropet till `append` lägger det där det redan är, sist i listan.
+
+## Övning – Spåra kön
+
+| Steg | Listan på sidan |
+|---|---|
+| före | Eva, Finn, Gun |
+| 1 | Eva, Finn, Gun |
+| 2 | Eva, Finn, Gun |
+| 3 | Eva, Finn, Hugo, Gun |
+| 4 | Finn, Hugo, Gun, Eva |
+| 5 | Finn, Hugo, Eva |
+| 6 | Gun, Finn, Hugo, Eva |
+| 7 | Gun, Finn, Eva, Hugo |
+
+Steg 1 och 2 ändrar inte sidan. Då finns Hugos element bara i programmet.
+
+## Övning – Från symtom till orsak
+
+- **A.** `createElement` står före loopen och anropas en enda gång. Varje varv byter text på samma element och lägger till det igen, så bara den sista gästen syns. Flytta in raden i loopen, så anropas den tre gånger:
+
+    ```javascript
+    for (const guest of guestNames) {
+        const guestItem = document.createElement("li");
+        guestItem.textContent = guest;
+        document.querySelector("#guests").append(guestItem);
+    }
+    ```
+
+- **B.** Elementen skapas men läggs aldrig till. Lägg till en rad sist i loopen: `document.querySelector("#cities").append(cityItem);`.
+- **C.** `append` lägger in en sträng som ren text. Skapa elementet i stället:
+
+    ```javascript
+    const colorItem = document.createElement("li");
+    colorItem.textContent = "Grön";
+    document.querySelector("#colors").append(colorItem);
+    ```
+
+- **D.** `innerHTML +=` skapar om allt i `lamp`. Knappen på sidan är ett nytt element, utan lyssnare. Lägg till stycket med `append`:
+
+    ```javascript
+    const lampText = document.createElement("p");
+    lampText.textContent = "Lampan är släckt.";
+    lamp.append(lampText);
+    ```
+
+## Övning – Förklara koden
+
+1. Koden ger de tre första sökande plats på kursen och sätter resten på väntelistan.
+2. Alla namn visas två gånger, eftersom nya element läggs till efter dem som redan finns. Listorna behöver tömmas först i funktionen, före loopen:
+
+    ```javascript
+    confirmed.innerHTML = "";
+    waiting.innerHTML = "";
+    ```
+
+    Inuti loopen hade raderna tömt listorna i varje varv, och bara den sista sökande hade synts.
+
+## Övning – Ordna raderna
+
+```javascript
+function createFilmItem(film) {
+    const item = document.createElement("li");
+    const year = document.createElement("em");
+    year.textContent = film.year;
+    item.append(`${film.title} (`, year, ")");
+    return item;
+}
+
+const filmList = document.querySelector("#film-list");
+const fanny = { title: "Fanny och Alexander", year: 1982 };
+filmList.append(createFilmItem(fanny));
+```
+
+1. De tre raderna:
+    - `const item = document.createElement("<li>");` ger ett felmeddelande, `InvalidCharacterError`. Argumentet är elementets namn, utan `<` och `>`.
+    - `` item.innerHTML = `${film.title} (<em>${film.year}</em>)`; `` ger rätt resultat för den här filmen, men sätter in data i en HTML-sträng. En titel med tecknet `<` i kan bli fel, och kommer titeln från en användare är det en säkerhetsrisk.
+    - `filmList.append(fanny);` lägger till objektet, inte ett element. `append` gör om det till text, och listan visar `[object Object]`.
+2. De två raderna med `createElement` kan byta plats. `year.textContent = film.year;` kan stå var som helst mellan raden som skapar `year` och `return`, också efter `append`, eftersom `year` pekar på samma element. Utanför funktionen kan `filmList` och `fanny` byta plats.
+
+## Övning – Bygg vidare på låtönskningarna
+
+1. Byt `append` mot `prepend` i loopen. Varje låt läggs då före den förra, så den sista i arrayen hamnar överst. Den får siffran 1, eftersom `<ol>` numrerar elementen efter deras plats på sidan.
+
+    ```javascript
+    for (const song of songs) {
+        songList.prepend(createSongItem(song));
+    }
+    ```
+
+2. Funktionen:
+
+    ```javascript
+    function isRequested(title, artist) {
+        for (const song of songs) {
+            if (song.title === title && song.artist === artist) {
+                return true;
+            }
+        }
+        return false;
+    }
+    ```
+
+    `return false` står efter loopen. Först när alla låtar är genomgångna är det säkert att låten inte finns. Vill du att *dancing queen* och *Dancing Queen* ska räknas som samma låt jämför du texterna med `toLowerCase()`.
+
+3. Ett förslag är en egen plats för meddelandet, under knappen: `<div id="wish-notice"></div>`. Töm den vid varje klick, så att gamla meddelanden inte blir kvar:
+
+    ```javascript
+    const wishNotice = document.querySelector("#wish-notice");
+    ```
+
+    ```javascript
+    // I callbacken, efter att fälten har lästs
+    wishNotice.innerHTML = "";
+    if (isRequested(title, artist)) {
+        wishNotice.append(createNotice(`${title} är redan önskad.`));
+        return;
+    }
+    ```
+
+    Titeln kommer från användaren. Den är säker här, eftersom `createNotice` lägger in texten med `append`.
+
+## Övning – Laguttagningen
+
+HTML-koden i `<body>`:
+
+```html
+<h1>Laguttagningen</h1>
+<h2>Bänken</h2>
+<ul id="bench"></ul>
+<h2>På plan</h2>
+<ul id="on-field"></ul>
+<p id="field-count"></p>
+
+<script type="module" src="main.js"></script>
+```
+
+```javascript
+// players.js
+export const players = [
+    { name: "Alva", number: 4 },
+    { name: "Bilal", number: 7 },
+    { name: "Clara", number: 9 },
+    { name: "David", number: 10 },
+    { name: "Elsa", number: 12 },
+    { name: "Farid", number: 15 }
+];
+```
+
+```javascript
+// main.js
+import { players } from "./players.js";
+
+const maxOnField = 5;
+const bench = document.querySelector("#bench");
+const onField = document.querySelector("#on-field");
+const fieldCount = document.querySelector("#field-count");
+
+function createPlayerItem(player) {
+    const item = document.createElement("li");
+    item.textContent = `${player.number}. ${player.name}`;
+    return item;
+}
+
+function countOnField() {
+    return document.querySelectorAll("#on-field li").length;
+}
+
+function showCount() {
+    fieldCount.textContent = `${countOnField()} av ${maxOnField} spelare på plan`;
+}
+
+for (const player of players) {
+    bench.append(createPlayerItem(player));
+}
+showCount();
+
+bench.addEventListener("click", (e) => {
+    if (e.target.tagName !== "LI") {
+        return;
+    }
+    if (countOnField() === maxOnField) {
+        fieldCount.textContent = "Planen är full. Byt ut någon först.";
+        return;
+    }
+    onField.append(e.target);
+    showCount();
+});
+
+onField.addEventListener("click", (e) => {
+    if (e.target.tagName === "LI") {
+        bench.append(e.target);
+        showCount();
+    }
+});
+```
+
+Inga nya element behövs när en spelare flyttas. `append` flyttar elementet från den ena listan till den andra. Antalet räknas genom att hämta alla `<li>` i listan och läsa `length`. En variabel som ökar och minskar vid varje flytt fungerar också, men då måste du komma ihåg att ändra den på båda ställena.

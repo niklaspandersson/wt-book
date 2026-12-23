@@ -1,0 +1,287 @@
+---
+losningar-till: kap-dom-traversering.qmd
+---
+
+# Kapitel 21: Hitta rätt element: `closest` och `dataset` {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-dom-traversering].
+
+## Stanna upp-frågorna
+
+**Föräldrar, barn och syskon**
+
+1. `"days"`.
+2. `null`. Det första steget ger *Onsdag*, som är sist, så det andra ger `null`.
+3. `1`, `<strong>`-elementet. Texten *Tisdag* är inget element.
+4. `3`. Uttrycket går upp till listan och räknar dess barn.
+
+**`closest`**
+
+1. `<div>`-elementet med klassen `concert`, två nivåer upp.
+2. `<span>`-elementet självt. Sökningen börjar där.
+3. `null`. `<h2>` ligger inte ovanför `time` i trädet, utan är ett syskon till `<div>`-elementet.
+4. `"Fredag"`. Uttrycket går upp till `<section>` och söker därifrån nedåt.
+
+**Egna uppgifter på element med `dataset`**
+
+1. `seat.dataset.seatNumber`, som ger strängen `"12"`.
+2. `"41"`. Värdet är strängen `"4"`, så `+` sätter ihop två texter.
+3. `<li id="seat" data-row="4" data-seat-number="12" data-booked="true">`. `seat.dataset.booked` är en sträng, `"true"`, trots att koden tilldelade ett booleskt värde.
+
+**Delegering med `closest`**
+
+1. `e.target` är `<strong>`-elementet. `saveButton` blir knappen, eftersom `closest` går uppåt från `<strong>`.
+2. Ingenting ändras. Klicket når lyssnaren på `#episodes`, men varken stycket eller något ovanför det har klassen `save`. `saveButton` blir `null`, och callbacken avbryts.
+3. Bara när man klickar på *Spara* eller på knappens kant. Då är knappen `e.target`. Ett klick på plustecknet ignoreras, eftersom `<strong>` inte har klassen.
+
+## Övning – Hitta i huset
+
+1. Trädet, med ett indrag för varje nivå:
+
+    ```
+    section#house
+        h2
+        div#upstairs
+            p#bedroom
+            p#bathroom
+        div#downstairs
+            p#kitchen
+            p#hall
+                em#closet
+    ```
+
+2. Uttrycken:
+
+    a. `"bedroom"`
+    b. `null`. Badrummet är det sista barnet i sin `<div>`.
+    c. `"downstairs"`
+    d. `2`. Två steg upp från `closet` ligger `downstairs`, som har två barn.
+    e. `"hall"`
+    f. `null`. Köket är ett syskon till hallen och ligger inte ovanför `closet`.
+    g. `"Huset"`
+
+3. Till exempel `bathroom.parentElement.nextElementSibling.firstElementChild`. Ett annat sätt är `bathroom.closest("#house").querySelector("#kitchen")`.
+
+## Övning – Spåra klicket
+
+1. Tabellen:
+
+    | Klick på | `e.target` | `pickButton` | `ticket` | `ticketSum` | Utskrift |
+    |---|---|---|---|---|---|
+    | *Välj* (barn) | `<strong>` | barnbiljettens knapp | barnbiljettens `<li>` | 80 | `biljett: child, summa 80` |
+    | *Vuxen* | vuxenbiljettens `<li>` | `null` | – | 80 | `biljett: ingen knapp` |
+    | *biljett* (vuxen) | vuxenbiljettens knapp | vuxenbiljettens knapp | vuxenbiljettens `<li>` | 220 | `biljett: adult, summa 220` |
+
+2. `biljett: child, summa 080`, `biljett: ingen knapp` och `biljett: adult, summa 080140`. `dataset.price` är en sträng, så `+=` sätter ihop texter i stället för att räkna.
+
+## Övning – Vad gick snett?
+
+- **A.** Felmeddelande: `Cannot read properties of null (reading 'textContent')`. Björken är det första rummet, så `previousElementSibling` är `null`. Kontrollera det först:
+
+    ```javascript
+    const roomBefore = birch.previousElementSibling;
+    if (roomBefore !== null) {
+        console.log(`rum före: ${roomBefore.textContent}`);
+    }
+    ```
+
+- **B.** Inget felmeddelande, men utskriften blir `våningen ovanför: 21`. `dataset.floor` är strängen `"2"`. Skriv `Number(oak.dataset.floor) + 1`.
+- **C.** Inget felmeddelande, men utskriften blir `rum: undefined`. Attributet `data-room-name` heter `roomName` i `dataset`, med stort N.
+- **D.** Inget felmeddelande, men bara raden med knappen blir gul. Knappens förälder är `<div class="tools">`, inte lappen. Skriv `markButton.closest(".note")`.
+- **E.** Felmeddelande: `Cannot read properties of null (reading 'querySelector')`. Argumentet till `closest` är en CSS-selektor, och `"note"` betyder ett element som heter `<note>`. Med punkt, `closest(".note")`, söker den efter klassen.
+
+## Övning – Förklara koden
+
+1. Ett klick på en fråga visar svaret, och ett klick till döljer det.
+2. Bilden är nu frågans nästa syskon. Klicket döljer och visar bilden, och svaret syns aldrig.
+3. Lägg varje fråga och svar i ett gemensamt element, och ge svaret en klass:
+
+    ```html
+    <div class="faq-item">
+        <button class="question">När kommer nya avsnitt?</button>
+        <p class="answer" hidden>Varje torsdag.</p>
+    </div>
+    ```
+
+    I lyssnaren byts raden som hämtar svaret:
+
+    ```javascript
+    const answer = question.closest(".faq-item").querySelector(".answer");
+    ```
+
+## Övning – Ordna raderna
+
+```javascript
+const removedNote = document.querySelector("#removed-note");
+document.querySelector("#flyers").addEventListener("click", (e) => {
+    const tearButton = e.target.closest(".tear");
+    if (tearButton !== null) {
+        const flyer = tearButton.closest(".flyer");
+        flyer.remove();
+        removedNote.textContent = `${flyer.dataset.owner}s lapp är borta`;
+    }
+});
+```
+
+1. De tre raderna:
+    - `const flyer = tearButton.parentElement;` ger `<div>`-elementet runt knappen. Bara knappen hade försvunnit, och texten hade blivit `undefineds lapp är borta`, eftersom den `<div>`:en inte har något `data-owner`.
+    - `const tearButton = e.target.querySelector(".tear");` söker nedåt från det som klickades. Ett klick på knappen hade gett `null`, eftersom knappen inte ligger inuti sig själv. Ett klick på lappens kant hade däremot hittat knappen och rivit ned lappen.
+    - Raden med `flyer.dataOwner` ger `undefineds lapp är borta`. Attributet nås genom `dataset`.
+2. Ja. `remove` tar bort lappen från sidan, men `flyer` pekar fortfarande på elementet, och dess `dataset` går att läsa.
+
+## Övning – Bygg vidare på omröstningen
+
+1. Lägg till `<button class="undo">Ångra</button>` i HTML-strängen i `createTopicItem`. Lyssnaren kontrollerar vilken av knapparna det gäller:
+
+    ```javascript
+    topicList.addEventListener("click", (e) => {
+        const button = e.target.closest("button");
+        if (button === null) {
+            return;
+        }
+
+        const item = button.closest("li");
+        const topic = findTopic(item.dataset.id);
+
+        if (button.classList.contains("vote")) {
+            topic.votes++;
+        } else if (topic.votes > 0) {
+            topic.votes--;
+        }
+
+        item.querySelector(".votes").textContent = topic.votes;
+        markLeader();
+    });
+    ```
+
+    Anropet till `markLeader` hör till fråga 2.
+
+2. Ett förslag, där alla som delar ledningen markeras och ingen markeras innan någon har röstat:
+
+    ```javascript
+    function markLeader() {
+        let most = 0;
+        for (const topic of topics) {
+            if (topic.votes > most) {
+                most = topic.votes;
+            }
+        }
+
+        for (const item of topicList.children) {
+            const topic = findTopic(item.dataset.id);
+            const isLeader = most > 0 && topic.votes === most;
+            item.classList.toggle("active", isLeader);
+        }
+    }
+    ```
+
+3. HTML-koden, i avsnittet med omröstningen:
+
+    ```html
+    <label for="new-topic">Eget ämne:</label>
+    <input type="text" id="new-topic">
+    <button id="add-topic">Föreslå</button>
+    ```
+
+    ```javascript
+    const newTopic = document.querySelector("#new-topic");
+
+    document.querySelector("#add-topic").addEventListener("click", () => {
+        const title = newTopic.value.trim();
+        if (title === "") {
+            return;
+        }
+
+        const topic = { id: `own-${topics.length}`, title: title, votes: 0 };
+        topics.push(topic);
+        topicList.append(createTopicItem(topic));
+        newTopic.value = "";
+    });
+    ```
+
+    Antalet ämnen ökar med varje förslag och minskar aldrig, så varje id blir unikt. Titeln duger inte som id, eftersom två lyssnare kan föreslå samma ämne. Ingen ny lyssnare behövs för att rösta: klicket på den nya knappen bubblar upp till `topicList`.
+
+## Övning – Receptet steg för steg
+
+HTML-koden i `<body>`:
+
+```html
+<h1>Pannkakor</h1>
+<ol id="steps"></ol>
+<button id="previous-step">Föregående</button>
+<button id="next-step">Nästa</button>
+<p id="time-left"></p>
+
+<script type="module" src="main.js"></script>
+```
+
+```javascript
+// recipe.js
+export const steps = [
+    { text: "Vispa ihop mjöl och mjölk.", minutes: 3 },
+    { text: "Rör ned ägg och salt.", minutes: 2 },
+    { text: "Låt smeten vila.", minutes: 15 },
+    { text: "Stek pannkakorna.", minutes: 20 },
+    { text: "Duka fram sylt.", minutes: 2 }
+];
+```
+
+```javascript
+// main.js
+import { steps } from "./recipe.js";
+
+const stepList = document.querySelector("#steps");
+const timeLeft = document.querySelector("#time-left");
+
+function createStepItem(step) {
+    const item = document.createElement("li");
+    item.textContent = step.text;
+    item.dataset.minutes = step.minutes;
+    return item;
+}
+
+function getActiveStep() {
+    return stepList.querySelector(".active");
+}
+
+function showTimeLeft() {
+    let minutes = 0;
+    let current = getActiveStep();
+    while (current !== null) {
+        minutes += Number(current.dataset.minutes);
+        current = current.nextElementSibling;
+    }
+    timeLeft.textContent = `${minutes} minuter kvar`;
+}
+
+function activate(item) {
+    if (item === null) {
+        return;
+    }
+    getActiveStep().classList.remove("active");
+    item.classList.add("active");
+    showTimeLeft();
+}
+
+for (const step of steps) {
+    stepList.append(createStepItem(step));
+}
+stepList.firstElementChild.classList.add("active");
+showTimeLeft();
+
+document.querySelector("#next-step").addEventListener("click", () => {
+    activate(getActiveStep().nextElementSibling);
+});
+
+document.querySelector("#previous-step").addEventListener("click", () => {
+    activate(getActiveStep().previousElementSibling);
+});
+
+stepList.addEventListener("click", (e) => {
+    activate(e.target.closest("li"));
+});
+```
+
+På det sista steget är `nextElementSibling` `null`, och då avbryts `activate` utan att något ändras. Samma kontroll tar hand om ett klick i listan som inte träffar något steg. Loopen i `showTimeLeft` slutar också vid `null`, när det inte finns fler steg.
+
+Klassen `active` på sidan talar om vilket steg som är aktivt, så ingen variabel behövs. En variabel som pekar på det aktiva elementet fungerar lika bra.

@@ -1,715 +1,793 @@
-# Skapa och ändra element {#sec-skapa-element}
+# Skapa och ta bort element {#sec-skapa-element}
 
-## En lista som inte finns ännu
+I det här kapitlet lär du dig att skapa element med JavaScript, placera dem på sidan och ta bort dem igen. Många webbsidor visar innehåll som ingen kunde skriva in i HTML-koden i förväg: sökresultat, kommentarer från läsare eller varorna i en kundvagn.
 
-Hittills har all din DOM-manipulation handlat om att *ändra* element som redan finns i HTML:en. Du har ändrat text, bytt klasser, dolt och visat element. Men elementen har alltid funnits där från början — skrivna i HTML-filen, redo att hittas med `querySelector`.
+## Boklistan som inte är skriven än
 
-Tänk dig nu att du hämtar data från en server: en lista med tio nyhetsartiklar. HTML-sidan har en tom `<div>`. Det finns inga `<article>`-element, inga rubriker, inga stycken — allt ska skapas av JavaScript utifrån datan. Eller tänk dig en att-göra-lista: användaren skriver in en uppgift, trycker Enter, och ett nytt `<li>`-element dyker upp i listan. Det elementet fanns inte i HTML:en. Det skapades av din kod.
+Ett bibliotek visar månadens nya böcker på sin webbplats. Med HTML skriver någon ett `<li>`-element för varje bok, och gör om det nästa månad. Finns böckerna i stället i en array kan ett program gå igenom arrayen och skapa ett element för varje bok. Samma kod fungerar för tre böcker och för trehundra, och listan stämmer alltid med arrayen.
 
-Att *skapa nya element* och lägga till dem i DOM:en är det som gör JavaScript till ett verktyg för dynamiska webbsidor. Det är steget från att dekorera en befintlig sida till att *bygga* sidan.
-
----
-
-## Skapa element med `createElement`
-
-Metoden `document.createElement` skapar ett nytt HTML-element:
-
-```javascript
-const stycke = document.createElement("p");
-```
-
-Argumentet är en sträng med elementets taggnamn — `"p"`, `"div"`, `"li"`, `"button"` och så vidare. Resultatet är ett fullvärdigt DOM-element med alla egenskaper du redan känner: `textContent`, `classList`, `style`, `dataset`.
-
-Men — och det här är viktigt — elementet *syns inte på sidan*. Det existerar i minnet, som ett objekt i JavaScript, men det är inte kopplat till DOM-trädet ännu. Det är som att köpa en tavla utan att hänga upp den.
-
-Innan du lägger till elementet på sidan kan du förbereda det:
-
-```javascript
-const stycke = document.createElement("p");
-stycke.textContent = "Hej, jag är ny!";
-stycke.classList.add("meddelande");
-stycke.dataset.typ = "hälsning";
-```
-
-Nu har vi ett `<p>`-element med text, en CSS-klass och ett data-attribut. Det återstår att placera det på sidan.
+Hittills har du hämtat element som redan fanns på sidan och ändrat dem. Ett element som skapas med JavaScript blir till i två steg: först **skapas** det, och sedan **läggs det till** på en bestämd plats i DOM:en. Först då syns det på sidan.
 
 ---
 
-## Lägga till element med `append`
+## En sida att öva på
 
-Metoden `append` lägger till ett eller flera element *sist* inuti ett annat element:
+Övningssidan börjar nästan tom. Skapa en ny mapp, `kap20`, och spara den här koden som `index.html`:
 
-```javascript
-const container = document.querySelector("#meddelanden");
-const stycke = document.createElement("p");
-stycke.textContent = "Hej, jag är ny!";
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Skapa och ta bort element</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 40rem;
+            margin: 2rem auto;
+        }
+        .notice {
+            background-color: lightyellow;
+            padding: 0.5rem;
+        }
+        .book-card {
+            border: 1px solid #ccc;
+            padding: 0 1rem 1rem;
+        }
+    </style>
+</head>
+<body>
+    <h1>Skapa och ta bort element</h1>
 
-container.append(stycke);
+    <script type="module" src="main.js"></script>
+</body>
+</html>
 ```
 
-Nu syns stycket på sidan, som sista barn inuti `#meddelanden`. Grundflödet är alltid detsamma:
-
-1. **Skapa** elementet med `createElement`.
-2. **Konfigurera** det — text, klasser, attribut, stilar.
-3. **Placera** det i DOM:en med `append` (eller en annan metod).
-
-### `append` kan ta flera argument
-
-Du kan lägga till flera element på en gång:
+Spara den här raden som `main.js` i samma mapp, och öppna sidan med Live Server:
 
 ```javascript
-const lista = document.querySelector("ul");
-
-const punkt1 = document.createElement("li");
-punkt1.textContent = "Första";
-
-const punkt2 = document.createElement("li");
-punkt2.textContent = "Andra";
-
-lista.append(punkt1, punkt2);
-```
-
-Båda läggs till sist i listan, i den ordning de anges.
-
-`append` kan också ta rena textsträngar:
-
-```javascript
-const stycke = document.createElement("p");
-stycke.append("Pris: ", "299 kr");
-// Resulterar i: <p>Pris: 299 kr</p>
-```
-
-### `prepend` — lägg till först
-
-Om du vill lägga till ett element *först* istället för sist, använd `prepend`:
-
-```javascript
-const lista = document.querySelector("ul");
-const nyPunkt = document.createElement("li");
-nyPunkt.textContent = "Jag hamnar först!";
-
-lista.prepend(nyPunkt);
+console.log("main.js körs!");
 ```
 
 ::: {.callout-note}
-## `append` vs. `appendChild`
+## Så provar du koden i det här kapitlet
 
-I äldre kod ser du ofta `appendChild` istället för `append`. Skillnaden:
-
-- **`append`** kan ta flera argument och kan ta textsträngar. Det är den moderna metoden.
-- **`appendChild`** tar bara *ett* element och returnerar det tillagda elementet.
-
-```javascript
-container.append(el1, el2, "text");        // fungerar
-container.appendChild(el1);                 // fungerar
-container.appendChild(el1, el2);            // fungerar inte — bara ett argument
-container.appendChild("text");              // fungerar inte — bara element
-```
-
-Använd `append` i ny kod. Du kommer att stöta på `appendChild` i dokumentation och äldre exempel, men `append` är flexiblare.
+- Avsnitten och övningarna visar den HTML som deras kod behöver. Lägg in den i `<body>`, ovanför `<script>`-elementet.
+- Skriv koden efter varandra i `main.js`, så har du kvar allt du har provat.
+- Titta på resultatet i fliken *Elements* i utvecklarverktygen. Där syns de element som koden har skapat. I HTML-filen syns de inte.
 :::
 
 ---
 
-## Infoga på specifik plats
+## DOM-trädet: förälder, barn och syskon
 
-`append` och `prepend` lägger till sist respektive först *inuti* ett element. Men vad om du vill placera ett element *före* eller *efter* ett specifikt befintligt element?
+DOM:en är ett träd av element (kapitel [-@sec-dom-intro]). För att säga var i trädet ett nytt element ska hamna används ord från släktträdet. Här är en lista med tågstationer:
+
+```html
+<section id="route">
+    <h2>Resan</h2>
+    <ol id="stops">
+        <li id="malmo">Malmö</li>
+        <li id="nassjo">Nässjö</li>
+        <li id="stockholm">Stockholm</li>
+    </ol>
+</section>
+```
+
+```{mermaid}
+%%| fig-alt: "Ett träd med section överst. Under section finns h2 och ol. Under ol finns tre li-element: Malmö, Nässjö och Stockholm."
+flowchart TD
+    section --> h2["h2<br>Resan"]
+    section --> ol["ol"]
+    ol --> m["li<br>Malmö"]
+    ol --> n["li<br>Nässjö"]
+    ol --> s["li<br>Stockholm"]
+```
+
+- `<ol>` är **förälder** (*parent*) till de tre `<li>`-elementen.
+- `<li>`-elementen är **barn** (*children*) till `<ol>`.
+- `<li>`-elementen är **syskon** (*siblings*) till varandra, eftersom de har samma förälder. Också `<h2>` och `<ol>` är syskon.
+
+---
+
+## `createElement`
+
+Metoden [`document.createElement`](https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement) skapar ett element och returnerar det. Argumentet är elementets namn, utan `<` och `>`:
+
+```javascript
+const stopList = document.querySelector("#stops");
+
+const uppsalaStop = document.createElement("li");
+uppsalaStop.textContent = "Uppsala";
+```
+
+`uppsalaStop` pekar på ett riktigt `<li>`-element, med `textContent`, `classList` och allt annat som ett element har. Men det har ingen förälder. Det finns i programmet, inte på sidan:
+
+```{mermaid}
+%%| fig-alt: "Namnet stopList pekar på ol-elementet i DOM:en, som har barnen Malmö, Nässjö och Stockholm. Namnet uppsalaStop pekar på ett li-element med texten Uppsala, som ligger utanför DOM:en."
+flowchart LR
+    SL[stopList] --> OL
+    US[uppsalaStop] --> U["li<br>Uppsala"]
+    subgraph DOM["DOM:en"]
+        direction TB
+        OL["ol"] --> M["li<br>Malmö"]
+        OL --> N["li<br>Nässjö"]
+        OL --> S["li<br>Stockholm"]
+    end
+```
+
+Attribut som `id`, `href`, `src` och `alt` sätter du som egenskaper på elementet:
+
+```javascript
+const timetableLink = document.createElement("a");
+timetableLink.textContent = "Tidtabell";
+timetableLink.href = "https://example.com";
+```
+
+---
+
+## Lägga till element
+
+### `append` och `prepend`
+
+[`append`](https://developer.mozilla.org/en-US/docs/Web/API/Element/append) anropas på föräldern och lägger till ett element som dess *sista* barn. `prepend` lägger till det som *första* barn:
+
+```javascript
+stopList.append(uppsalaStop);
+
+const copenhagenStop = document.createElement("li");
+copenhagenStop.textContent = "Köpenhamn";
+stopList.prepend(copenhagenStop);
+```
+
+Nu syns båda på sidan: *Köpenhamn, Malmö, Nässjö, Stockholm, Uppsala*.
+
+`append` kan ta flera argument, och de läggs till i den ordning de står. Ett argument kan också vara en sträng. Den läggs in som ren text, precis som med `textContent`:
+
+```javascript
+document.querySelector("#route").append("Se även: ", timetableLink);
+```
 
 ### `before` och `after`
 
-Metoderna `before` och `after` anropas på det element du vill placera *relativt till*:
+`before` och `after` anropas inte på föräldern utan på ett *syskon*, och lägger till det nya elementet direkt före eller efter det:
 
 ```javascript
-const steg2 = document.querySelectorAll("li")[1];
-const nyttSteg = document.createElement("li");
-nyttSteg.textContent = "Steg 1.5: Skissa";
+const lundStop = document.createElement("li");
+lundStop.textContent = "Lund";
+document.querySelector("#malmo").after(lundStop);
 
-steg2.before(nyttSteg);   // infogas direkt före steg 2
+const linkopingStop = document.createElement("li");
+linkopingStop.textContent = "Linköping";
+document.querySelector("#stockholm").before(linkopingStop);
 ```
 
-Om du istället vill infoga *efter*:
+Listan är nu *Köpenhamn, Malmö, Lund, Nässjö, Linköping, Stockholm, Uppsala*.
+
+| Metod | Anropas på | Det nya elementet hamnar |
+|---|---|---|
+| [`append`](https://developer.mozilla.org/en-US/docs/Web/API/Element/append) | föräldern | sist bland barnen |
+| [`prepend`](https://developer.mozilla.org/en-US/docs/Web/API/Element/prepend) | föräldern | först bland barnen |
+| [`before`](https://developer.mozilla.org/en-US/docs/Web/API/Element/before) | ett syskon | direkt före syskonet |
+| [`after`](https://developer.mozilla.org/en-US/docs/Web/API/Element/after) | ett syskon | direkt efter syskonet |
+
+### Ett element finns bara på ett ställe
+
+Ett element har högst en förälder. Lägger du till ett element som redan finns på sidan *flyttas* det. Det blir ingen kopia:
+
+```html
+<section id="packing">
+    <h2>Packning</h2>
+    <h3>Kvar att packa</h3>
+    <ul id="to-pack">
+        <li id="passport">Pass</li>
+        <li>Laddare</li>
+    </ul>
+    <h3>I väskan</h3>
+    <ul id="packed">
+        <li>Tandborste</li>
+    </ul>
+</section>
+```
 
 ```javascript
-steg2.after(nyttSteg);    // infogas direkt efter steg 2
+const passport = document.querySelector("#passport");
+document.querySelector("#packed").append(passport);
 ```
 
-Dessa metoder gör det enkelt att placera element exakt där du vill i listan, utan att behöva tänka på index eller förälderelement.
+*Pass* försvinner från den första listan och hamnar sist i den andra. `passport` pekar på samma element hela tiden. Vill du ha två likadana element måste du anropa `createElement` två gånger.
 
-### En sammanfattning av placeringsmetoder
+::: {.callout-note appearance="simple"}
+## Stanna upp
 
-| Metod             | Placering                              |
-|-------------------|----------------------------------------|
-| `parent.append`   | Sist inuti föräldern                   |
-| `parent.prepend`  | Först inuti föräldern                  |
-| `element.before`  | Direkt före elementet (som syskon)     |
-| `element.after`   | Direkt efter elementet (som syskon)    |
+1. En kölista, `queue`, har barnen *Ada*, *Bo* och *Cleo*. `ada` pekar på det första av dem. I vilken ordning står namnen när raderna har körts?
 
-Alla fyra kan ta flera argument och blanda element med textsträngar.
+    ```javascript
+    const dina = document.createElement("li");
+    dina.textContent = "Dina";
 
----
+    queue.append(ada);
+    ada.before(dina);
+    ```
 
-## Infoga HTML-strängar med `insertAdjacentHTML`
+2. En sida har ett `<header>`- och ett `<footer>`-element, som `pageHeader` och `pageFooter` pekar på. Var på sidan syns texten?
 
-Ibland är det mer praktiskt att skapa element från en HTML-sträng istället för att bygga dem steg för steg med `createElement`. Metoden `insertAdjacentHTML` gör det möjligt:
-
-```javascript
-const lista = document.querySelector("ul");
-lista.insertAdjacentHTML("beforeend", "<li>Ny punkt</li>");
-```
-
-Det första argumentet anger *var* HTML:en ska infogas. Det finns fyra positioner:
-
-```
-<!-- beforebegin -->
-<ul>
-    <!-- afterbegin -->
-    <li>Befintlig punkt</li>
-    <!-- beforeend -->
-</ul>
-<!-- afterend -->
-```
-
-| Position          | Beskrivning                           |
-|-------------------|---------------------------------------|
-| `"beforebegin"`   | Före elementet (som syskon)           |
-| `"afterbegin"`    | Först inuti elementet                 |
-| `"beforeend"`     | Sist inuti elementet                  |
-| `"afterend"`      | Efter elementet (som syskon)          |
-
-### `insertAdjacentHTML` vs. `innerHTML`
-
-Du kanske tänker: "Jag kan redan infoga HTML med `innerHTML`." Det stämmer, men det finns en avgörande skillnad:
-
-```javascript
-// innerHTML — ersätter ALLT innehåll
-container.innerHTML += "<p>Ny rad</p>";
-```
-
-Att använda `innerHTML +=` ser oskyldigt ut, men det är problematiskt. Webbläsaren konverterar hela innehållet till en sträng, lägger till den nya HTML:en, och *bygger om hela trädet från grunden*. Det betyder att alla befintliga element förstörs och återskapas. Eventuella händelselyssnare som var registrerade på de gamla elementen försvinner. Formulärfält tappar sitt innehåll. Det är dyrt och destruktivt.
-
-`insertAdjacentHTML` däremot lägger bara till det nya innehållet — befintliga element och lyssnare lämnas orörda:
-
-```javascript
-// insertAdjacentHTML — lägger till utan att röra befintligt innehåll
-container.insertAdjacentHTML("beforeend", "<p>Ny rad</p>");
-```
-
-::: {.callout-warning}
-## `innerHTML +=` förstör händelselyssnare
-
-Det här är en av de vanligaste fallgroparna i DOM-programmering. Betrakta:
-
-```javascript
-const knapp = document.querySelector("button");
-knapp.addEventListener("click", () => console.log("Klick!"));
-
-// Senare i koden:
-document.querySelector("#wrapper").innerHTML += "<p>Nytt stycke</p>";
-```
-
-Efter `innerHTML +=` fungerar inte längre klicklyssnaren på knappen — den finns fortfarande på sidan, men det är en *ny* knapp (en återuppbyggd kopia), inte den ursprungliga som lyssnaren registrerades på.
-
-Använd `insertAdjacentHTML`, `append` eller `createElement` istället.
+    ```javascript
+    const contact = document.createElement("p");
+    contact.textContent = "Ring 0480-12 34 56";
+    pageHeader.append(contact);
+    pageFooter.append(contact);
+    ```
 :::
-
-### Säkerhet
-
-Precis som med `innerHTML` gäller samma säkerhetsvarning: infoga aldrig ofiltrerad användardata med `insertAdjacentHTML`. Det kan leda till XSS-attacker (cross-site scripting), som vi berörde i kapitel [-@sec-dom-intro]. Använd `createElement` och `textContent` om datan kommer från användaren.
-
----
-
-## `createElement` eller HTML-strängar?
-
-Du har nu två sätt att skapa element: `createElement` med manuell konfiguration, och HTML-strängar med `insertAdjacentHTML`. Båda har sin plats:
-
-**Använd `createElement` när:**
-
-- Elementet behöver händelselyssnare direkt.
-- Innehållet baseras på användardata (säkrare — `textContent` escaped automatiskt).
-- Du behöver en referens till elementet för att arbeta med det vidare.
-
-```javascript
-const knapp = document.createElement("button");
-knapp.textContent = användarensText;  // säkert — text escaped
-knapp.addEventListener("click", hanteraKlick);
-container.append(knapp);
-```
-
-**Använd `insertAdjacentHTML` när:**
-
-- Du skapar flera element med komplex HTML-struktur.
-- Datan kommer från din egen kod (inte användaren).
-- Du inte behöver referera till de nya elementen direkt.
-
-```javascript
-container.insertAdjacentHTML("beforeend", `
-    <div class="kort">
-        <h3>${produkt.namn}</h3>
-        <p>${produkt.pris} kr</p>
-    </div>
-`);
-```
-
-I praktiken blandas ofta båda teknikerna i samma projekt.
 
 ---
 
 ## Ta bort element med `remove`
 
-Metoden `remove` tar bort ett element från DOM:en:
-
-```javascript
-const meddelande = document.querySelector("#meddelande");
-meddelande.remove();
-```
-
-Elementet försvinner från sidan omedelbart. Det tas bort ur DOM-trädet, och eventuella barn försvinner med det.
-
-### Ta bort vid klick
-
-Ett vanligt mönster är att ta bort ett element när användaren klickar på en knapp. Här kombinerar vi `remove` med traversering:
+[`remove`](https://developer.mozilla.org/en-US/docs/Web/API/Element/remove) anropas på elementet som ska bort. Allt inuti elementet försvinner också:
 
 ```html
-<ul id="uppgifter">
-    <li>
-        <span>Handla mjölk</span>
-        <button class="ta-bort">✕</button>
-    </li>
-    <li>
-        <span>Plugga JavaScript</span>
-        <button class="ta-bort">✕</button>
-    </li>
-</ul>
+<section id="traffic">
+    <h2>Trafikläget</h2>
+    <p id="delay" class="notice">Tåget är 10 minuter försenat.</p>
+    <button id="clear-delay">Ta bort meddelandet</button>
+</section>
 ```
 
 ```javascript
-const knappar = document.querySelectorAll(".ta-bort");
+const delay = document.querySelector("#delay");
 
-for (const knapp of knappar) {
-    knapp.addEventListener("click", (e) => {
-        const uppgift = e.target.closest("li");
-        uppgift.remove();
-    });
-}
-```
-
-`closest("li")` hittar den omgivande listpunkten, och `remove` tar bort den. Hela punkten — text och knapp — försvinner.
-
-::: {.callout-note}
-## `remove` vs. `removeChild`
-
-I äldre kod ser du ofta `parent.removeChild(element)` istället för `element.remove()`. `removeChild` kräver att du har en referens till föräldern:
-
-```javascript
-// Modernt
-element.remove();
-
-// Äldre mönster
-element.parentElement.removeChild(element);
-```
-
-`remove` är enklare och tydligare. Använd det i ny kod.
-:::
-
----
-
-## Flytta element
-
-En intressant egenskap hos DOM:en är att ett element bara kan finnas på *en* plats i trädet. Om du lägger till ett element som redan finns i DOM:en *flyttas* det automatiskt — det kopieras inte:
-
-```html
-<ul id="lista">
-    <li>Alfa</li>
-    <li>Beta</li>
-    <li>Gamma</li>
-</ul>
-```
-
-```javascript
-const lista = document.querySelector("#lista");
-const gamma = lista.children[2];
-
-// Flytta Gamma till första positionen
-lista.prepend(gamma);
-// Resultat: Gamma, Alfa, Beta
-```
-
-`gamma` togs automatiskt bort från sin gamla position (sist) och placerades först. Det här gäller alla infogningsmetoder: `append`, `prepend`, `before`, `after`.
-
-### Sortera en lista
-
-Flytta-beteendet gör det möjligt att sortera om en lista i DOM:en:
-
-```javascript
-const lista = document.querySelector("#lista");
-const objekt = Array.from(lista.children);
-
-objekt.sort((a, b) => a.textContent.localeCompare(b.textContent));
-
-for (const li of objekt) {
-    lista.append(li);
-}
-```
-
-Steg för steg:
-
-1. `Array.from(lista.children)` konverterar HTMLCollection till en riktig array (annars kan vi inte använda `sort`).
-2. `sort` med `localeCompare` sorterar elementen alfabetiskt efter textinnehåll.
-3. `append` i loopen placerar varje element sist — eftersom de redan finns i DOM:en *flyttas* de till sin nya position.
-
-::: {.callout-note}
-## `Array.from` och samlingar
-
-`Array.from()` konverterar arrayliknande strukturer — som HTMLCollection och NodeList — till riktiga arrayer. Det ger dig tillgång till alla arraymetoder: `sort`, `filter`, `map` och andra. I kapitel [-@sec-arrayer] såg du att `querySelectorAll` ger en NodeList, som liknar en array men saknar en del arraymetoder. `Array.from()` löser det, och det är lika användbart här:
-
-```javascript
-const allaBarn = Array.from(element.children);
-```
-:::
-
----
-
-## Praktiskt exempel: att-göra-lista
-
-Låt oss bygga en komplett att-göra-lista som knyter ihop allt vi lärt oss: `createElement`, `append`, `remove`, traversering, händelser och `dataset`.
-
-```html
-<h1>Att göra</h1>
-<form id="ny-uppgift-form">
-    <input type="text" id="ny-uppgift" placeholder="Skriv en uppgift...">
-    <button type="submit">Lägg till</button>
-</form>
-<ul id="uppgiftslista"></ul>
-<p id="status"></p>
-```
-
-```javascript
-const form = document.querySelector("#ny-uppgift-form");
-const input = document.querySelector("#ny-uppgift");
-const lista = document.querySelector("#uppgiftslista");
-const status = document.querySelector("#status");
-
-let uppgiftsNummer = 0;
-
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-
-    const text = input.value.trim();
-    if (text === "") return;
-
-    uppgiftsNummer++;
-
-    // Skapa elementet
-    const li = document.createElement("li");
-    li.dataset.nummer = uppgiftsNummer;
-
-    const span = document.createElement("span");
-    span.textContent = text;
-
-    const knapp = document.createElement("button");
-    knapp.textContent = "✕";
-    knapp.classList.add("ta-bort");
-
-    // Registrera lyssnare direkt på det nya elementet
-    knapp.addEventListener("click", () => {
-        li.remove();
-        uppdateraStatus();
-    });
-
-    // Sätt ihop och lägg till
-    li.append(span, knapp);
-    lista.append(li);
-
-    input.value = "";
-    input.focus();
-    uppdateraStatus();
+document.querySelector("#clear-delay").addEventListener("click", () => {
+    delay.remove();
 });
-
-function uppdateraStatus() {
-    const antal = lista.children.length;
-    status.textContent = antal === 0
-        ? "Inga uppgifter."
-        : `${antal} uppgift${antal > 1 ? "er" : ""} kvar.`;
-}
-
-uppdateraStatus();
 ```
 
-Det händer mycket i det här exemplet. Låt oss gå igenom de viktigaste delarna:
+Med `hidden` finns elementet kvar i DOM:en utan att synas. Efter `remove` är det borta därifrån, och `document.querySelector("#delay")` ger `null`. Namnet `delay` pekar fortfarande på elementet, så det går att lägga till igen med till exempel `append`.
 
-- **`e.preventDefault()`** förhindrar att formuläret skickas och sidan laddas om. Vi har inte behandlat formulär i detalj ännu (det kommer i ett eget kapitel), men den här raden är nödvändig för att sidan inte ska laddas om.
-- **`input.value.trim()`** hämtar textfältets innehåll och tar bort eventuella mellanslag i början och slutet. `trim` är en strängmetod som returnerar en ny sträng utan omgivande blanksteg.
-- **Tidigt avbrott med `return`**: om texten är tom avbryter vi funktionen direkt. Inga element skapas, inget läggs till.
-- **Tre `createElement`-anrop** bygger upp ett `<li>` med en `<span>` och en `<button>`.
-- **Händelselyssnaren registreras direkt** på den nyskapade knappen — innan den ens lagts till i DOM:en. Det fungerar eftersom elementet redan existerar som objekt.
-- **`li.append(span, knapp)`** sätter ihop strukturen, och **`lista.append(li)`** placerar den på sidan.
-- **`input.value = ""`** rensar fältet och **`input.focus()`** sätter tillbaka markören i fältet, redo för nästa inmatning.
-- **`uppdateraStatus`** räknar barn i listan med `children.length` och visar ett meddelande.
+---
 
-Det här är ett mönster som du kommer att använda i många variationer: formulär → skapa element → registrera lyssnare → lägg till i DOM:en.
+## Bygga en struktur
+
+Ett element på sidan består ofta av flera element inuti varandra. En sådan struktur kan du bygga på två sätt.
+
+### Med `createElement`
+
+Skapa varje del för sig, och lägg till barnen i föräldern:
+
+```html
+<section id="library">
+    <h2>Biblioteket</h2>
+    <ul id="tips"></ul>
+</section>
+```
+
+```javascript
+const kallocain = { title: "Kallocain", author: "Karin Boye", year: 1940 };
+
+const tipTitle = document.createElement("strong");
+tipTitle.textContent = kallocain.title;
+
+const tipItem = document.createElement("li");
+tipItem.append(tipTitle, ` av ${kallocain.author}`);
+
+document.querySelector("#tips").append(tipItem);
+```
+
+På sidan blir det `<li><strong>Kallocain</strong> av Karin Boye</li>`.
+
+### Med `innerHTML` och `querySelector`
+
+Varje element tar två eller tre rader med `createElement`, så med många delar blir koden lång och strukturen svår att se. Då är det enklare att skriva strukturen som HTML i en sträng, med tomma element där datan ska stå, och fylla i dem efteråt:
+
+```javascript
+const bookCard = document.createElement("article");
+bookCard.classList.add("book-card");
+bookCard.innerHTML = `
+    <h3></h3>
+    <dl>
+        <dt>Författare</dt>
+        <dd class="author"></dd>
+        <dt>Utgiven</dt>
+        <dd class="year"></dd>
+    </dl>
+`;
+
+bookCard.querySelector("h3").textContent = kallocain.title;
+bookCard.querySelector(".author").textContent = kallocain.author;
+bookCard.querySelector(".year").textContent = kallocain.year;
+
+document.querySelector("#library").append(bookCard);
+```
+
+`querySelector` anropas här på `bookCard` i stället för på `document`. Då söker den bara *inuti* det elementet, så `"h3"` ger kortets egen rubrik även om sidan har många andra. Det fungerar också innan kortet har lagts till på sidan.
+
+### Data hör inte hemma i HTML-strängen
+
+Det hade varit kortare att skriva `<h3>${kallocain.title}</h3>` i strängen. Men då tolkas titeln som HTML, och innehåller den taggar blir de en del av sidan. Kommer den från en användare kan den till och med innehålla skadlig kod (kapitel [-@sec-dom-intro]). Därför gäller en regel i resten av boken:
+
+- **Data** – det som kommer från en array, en användare, en fil eller en annan webbplats – läggs in med `textContent`, som en sträng i `append` eller som ett attribut. Den sätts aldrig in i en HTML-sträng.
+- **`innerHTML`** används bara för HTML som du själv har skrivit i koden.
+
+### `innerHTML` byter ut allt innehåll
+
+När du tilldelar `innerHTML` tas alla element som fanns inuti elementet bort, och nya skapas från strängen. Lyssnarna på de gamla elementen försvinner med dem. Det gäller också `+=`: `box.innerHTML += "<p>Mer</p>"` skapar om *allt* i `box`, inte bara det nya stycket. Använd `append` för att lägga till något i ett element som redan har innehåll.
 
 ::: {.callout-note}
-## `submit`-händelsen och `preventDefault`
+## Bra att veta: `insertAdjacentHTML`
 
-Formulär har en inbyggd funktion: de skickar data till en server och laddar om sidan. Med `e.preventDefault()` stoppar du det beteendet och tar kontroll i JavaScript istället. Vi återkommer till formulärhantering i detalj i ett senare kapitel.
+[`insertAdjacentHTML`](https://developer.mozilla.org/en-US/docs/Web/API/Element/insertAdjacentHTML) lägger till HTML från en sträng utan att röra det som redan finns: `box.insertAdjacentHTML("beforeend", "<p>Mer</p>");`. Samma regel gäller för data där. I äldre kod ser du också `parent.appendChild(element)` och `parent.removeChild(element)`, som gör ungefär samma sak som `append` och `remove`.
+:::
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. En besökare skriver sitt namn i ett fält, och namnet ska visas i fetstil. Vilken av varianterna följer regeln för data? Vad händer i den andra om namnet är `<h1>Kim</h1>`?
+
+    ```javascript
+    // A
+    greetingBox.innerHTML = `Hej <strong>${nameField.value}</strong>!`;
+
+    // B
+    greetingBox.innerHTML = "Hej <strong></strong>!";
+    greetingBox.querySelector("strong").textContent = nameField.value;
+    ```
+
+2. Vilket sätt väljer du för ett `<li>`-element med bara en text i? Och för ett kort med bild, rubrik, tre stycken och två knappar?
 :::
 
 ---
 
-## Ersätta element med `replaceWith`
+## En funktion som skapar ett element
 
-Ibland vill du inte bara lägga till eller ta bort, utan byta ut ett element mot ett annat. Metoden `replaceWith` gör det i ett steg:
-
-```javascript
-const gammalRubrik = document.querySelector("h2");
-const nyRubrik = document.createElement("h2");
-nyRubrik.textContent = "Uppdaterad rubrik";
-nyRubrik.classList.add("ny");
-
-gammalRubrik.replaceWith(nyRubrik);
-```
-
-Det gamla elementet försvinner ur DOM:en och det nya tar dess plats. Alla barn, klasser och attribut på det gamla elementet försvinner — det nya elementet är helt fristående.
-
-`replaceWith` kan också ta en sträng:
+När flera element ska ha samma struktur skriver du en funktion som skapar *ett* element och returnerar det:
 
 ```javascript
-element.replaceWith("Bara text, inget element.");
+function createBookItem(book) {
+    const title = document.createElement("strong");
+    title.textContent = book.title;
+
+    const item = document.createElement("li");
+    item.append(title, ` av ${book.author}`);
+    return item;
+}
 ```
 
----
-
-## Klona element med `cloneNode`
-
-Om du vill skapa en kopia av ett befintligt element använder du `cloneNode`:
+Funktionen lägger inte till något på sidan. Det gör den som anropar, och kan då själv välja platsen:
 
 ```javascript
-const original = document.querySelector(".kort");
-const kopia = original.cloneNode(true);
+const doktorGlas = { title: "Doktor Glas", author: "Hjalmar Söderberg", year: 1905 };
+document.querySelector("#tips").prepend(createBookItem(doktorGlas));
 ```
 
-Argumentet `true` betyder **djup kopia** — alla barn kopieras med. Med `false` (eller utan argument) kopieras bara elementet självt, utan dess innehåll:
+Varje anrop kör `createElement` på nytt och ger ett nytt element.
 
-```javascript
-const ytligKopia = original.cloneNode(false);   // bara elementet, inga barn
-const djupKopia = original.cloneNode(true);      // elementet och allt inuti
-```
+### Lyssnare på det nya elementet
 
-En viktig detalj: `cloneNode` kopierar *inte* händelselyssnare som registrerats med `addEventListener`. Om originalet har en klicklyssnare har kopian det inte. Du behöver registrera nya lyssnare på kopian.
-
-```javascript
-const kopia = original.cloneNode(true);
-const knapp = kopia.querySelector("button");
-knapp.addEventListener("click", hanteraKlick);  // ny lyssnare behövs
-container.append(kopia);
-```
-
----
-
-## Praktiskt exempel: dynamiska produktkort
-
-Här är ett mer realistiskt exempel som kombinerar allt: vi har produktdata i en array och bygger hela gränssnittet med JavaScript.
+En lyssnare kan registreras direkt när elementet skapas, innan det finns på sidan:
 
 ```html
-<h1>Produkter</h1>
-<div id="filter">
-    <button class="filter-knapp aktiv" data-kategori="alla">Alla</button>
-    <button class="filter-knapp" data-kategori="elektronik">Elektronik</button>
-    <button class="filter-knapp" data-kategori="tillbehör">Tillbehör</button>
-</div>
-<div id="produkter"></div>
+<section id="notices">
+    <h2>Meddelanden</h2>
+</section>
 ```
 
 ```javascript
-const produkter = [
-    { id: 1, namn: "Trådlös mus", pris: 299, kategori: "elektronik" },
-    { id: 2, namn: "Mekaniskt tangentbord", pris: 1299, kategori: "elektronik" },
-    { id: 3, namn: "Musmatta", pris: 49, kategori: "tillbehör" },
-    { id: 4, namn: "USB-hubb", pris: 349, kategori: "elektronik" },
-    { id: 5, namn: "Skärmrengöring", pris: 79, kategori: "tillbehör" }
+function createNotice(text) {
+    const notice = document.createElement("p");
+    notice.classList.add("notice");
+
+    const closeButton = document.createElement("button");
+    closeButton.textContent = "Stäng";
+    closeButton.addEventListener("click", () => {
+        notice.remove();
+    });
+
+    notice.append(text, " ", closeButton);
+    return notice;
+}
+
+const noticeSection = document.querySelector("#notices");
+noticeSection.append(createNotice("Biblioteket stänger kl. 15 på fredag."));
+noticeSection.append(createNotice("Du har en bok att hämta."));
+```
+
+De två anropen skapar två meddelanden med var sin knapp. I callbacken är `notice` det stycke som skapades i samma anrop som knappen, så varje knapp tar bort sitt eget meddelande.
+
+---
+
+## Rita ut en array
+
+Med en funktion som skapar ett element räcker det med en `for...of`-loop för att visa en hel array:
+
+```html
+<section id="new-books">
+    <h2>Månadens böcker</h2>
+    <ul id="book-list"></ul>
+</section>
+```
+
+```javascript
+const newBooks = [
+    { title: "Gösta Berlings saga", author: "Selma Lagerlöf", year: 1891 },
+    { title: "Pippi Långstrump", author: "Astrid Lindgren", year: 1945 }
 ];
 
-const container = document.querySelector("#produkter");
+const bookList = document.querySelector("#book-list");
 
-function skapaProduktkort(produkt) {
-    const kort = document.createElement("div");
-    kort.classList.add("produktkort");
-    kort.dataset.kategori = produkt.kategori;
+function renderBooks(books) {
+    bookList.innerHTML = "";
 
-    const namn = document.createElement("h3");
-    namn.textContent = produkt.namn;
-
-    const pris = document.createElement("p");
-    pris.textContent = `${produkt.pris} kr`;
-    pris.classList.add("pris");
-
-    const knapp = document.createElement("button");
-    knapp.textContent = "Köp";
-    knapp.addEventListener("click", () => {
-        knapp.textContent = "Tillagd!";
-        knapp.disabled = true;
-    });
-
-    kort.append(namn, pris, knapp);
-    return kort;
-}
-
-function visaProdukter(kategori) {
-    container.textContent = "";  // rensa containern
-
-    for (const produkt of produkter) {
-        if (kategori === "alla" || produkt.kategori === kategori) {
-            container.append(skapaProduktkort(produkt));
-        }
+    for (const book of books) {
+        bookList.append(createBookItem(book));
     }
 }
 
-// Filterknappar
-const filterKnappar = document.querySelectorAll(".filter-knapp");
-
-for (const knapp of filterKnappar) {
-    knapp.addEventListener("click", (e) => {
-        for (const k of filterKnappar) {
-            k.classList.remove("aktiv");
-        }
-        e.target.classList.add("aktiv");
-        visaProdukter(e.target.dataset.kategori);
-    });
-}
-
-// Visa alla produkter vid start
-visaProdukter("alla");
+renderBooks(newBooks);
 ```
 
-Notera några mönster:
+Att skapa element utifrån data kallas att **rendera** (*render*), eller rita ut, datan. Första raden i funktionen tömmer listan, eftersom en tom sträng inte ger några element. Den behövs när arrayen ändras och listan ska ritas ut igen:
 
-- **En funktion som skapar element**: `skapaProduktkort` returnerar ett komplett DOM-element. Att kapsla in elementskapandet i en funktion gör koden återanvändbar och tydlig.
-- **`container.textContent = ""`** rensar containern innan nya kort visas. Det är ett säkert sätt att tömma ett element — alternativet `innerHTML = ""` fungerar också, men `textContent` är snabbare och tydligare i sin avsikt.
-- **Filtrering med `dataset`**: filterknapparna lagrar sin kategori i `data-kategori`, och vi jämför det med produktens kategori.
+```javascript
+newBooks.push(kallocain);
+renderBooks(newBooks);
+```
+
+Arrayen och sidan är två olika saker. `push` ändrar bara arrayen, och sidan ändras först när `renderBooks` anropas. Utan raden som tömmer listan hade de två första böckerna stått där två gånger.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+1. Hur många `<li>`-element skapas sammanlagt av de två anropen till `renderBooks`? Hur många finns i listan efteråt?
+2. Vad visar sidan om du byter plats på de två sista raderna, så att `renderBooks(newBooks)` körs före `push`?
+:::
+
+---
+
+## Låtönskningarna
+
+Gästerna på en fest får önska låtar. Önskningarna ligger i en array, i en egen modul, och sidan visar dem i en lista. När en gäst lägger till en låt hamnar den i arrayen, och hela listan ritas ut igen.
+
+```html
+<section id="wishes">
+    <h2>Låtönskningar</h2>
+    <label for="song-title">Låt:</label>
+    <input type="text" id="song-title">
+    <label for="song-artist">Artist:</label>
+    <input type="text" id="song-artist">
+    <button id="add-song">Önska</button>
+    <p id="song-count"></p>
+    <ol id="song-list"></ol>
+</section>
+```
+
+```javascript
+// songs.js
+export const songs = [
+    { title: "Dancing Queen", artist: "ABBA" },
+    { title: "The Look", artist: "Roxette" }
+];
+```
+
+Importraden står överst i `main.js`, och resten sist:
+
+```javascript
+import { songs } from "./songs.js";
+```
+
+```javascript
+// 1. Hämta
+const songTitle = document.querySelector("#song-title");
+const songArtist = document.querySelector("#song-artist");
+const songCount = document.querySelector("#song-count");
+const songList = document.querySelector("#song-list");
+
+function createSongItem(song) {
+    const title = document.createElement("strong");
+    title.textContent = song.title;
+
+    const item = document.createElement("li");
+    item.append(title, ` – ${song.artist}`);
+    return item;
+}
+
+function renderSongs() {
+    songList.innerHTML = "";
+    for (const song of songs) {
+        songList.append(createSongItem(song));
+    }
+    songCount.textContent = `Antal önskningar: ${songs.length}`;
+}
+
+renderSongs();
+
+// 2. Lyssna
+document.querySelector("#add-song").addEventListener("click", () => {
+    // 3. Läs
+    const title = songTitle.value.trim();
+    const artist = songArtist.value.trim();
+    if (title === "" || artist === "") {
+        return;
+    }
+
+    // 4. Bearbeta: ändra datan
+    songs.push({ title: title, artist: artist });
+
+    // 5. Visa: rita ut datan
+    renderSongs();
+    songTitle.value = "";
+    songArtist.value = "";
+});
+```
+
+Callbacken rör aldrig listan på sidan. Den ändrar arrayen, och `renderSongs` ser till att både listan och antalet stämmer med den. Låten kommer från användaren, så den läggs in som text: önskar någon `<h1>` visas just de tecknen.
 
 ---
 
 ## Sammanfattning
 
-Att kunna skapa, infoga, flytta och ta bort element ger dig full kontroll över sidans innehåll. Gränssnittet behöver inte längre vara statiskt — det kan byggas helt av JavaScript utifrån data.
-
-- **`document.createElement(tagg)`** skapar ett nytt element som inte syns förrän det läggs till i DOM:en.
-- **`parent.append(element)`** lägger till sist inuti föräldern. **`prepend`** lägger till först.
-- **`element.before(nytt)`** och **`element.after(nytt)`** placerar relativt till ett befintligt element.
-- **`insertAdjacentHTML(position, html)`** infogar en HTML-sträng på en specifik plats.
-- **Undvik `innerHTML +=`** — det förstör befintliga element och händelselyssnare. Använd `append`, `insertAdjacentHTML` eller `createElement` istället.
-- **`element.remove()`** tar bort elementet från DOM:en.
-- **`element.replaceWith(nytt)`** byter ut ett element mot ett annat.
-- **`element.cloneNode(true)`** skapar en djup kopia (utan händelselyssnare).
-- Att **lägga till ett element som redan finns** i DOM:en *flyttar* det — det kopieras inte.
-- **`container.textContent = ""`** är ett säkert sätt att tömma ett elements innehåll.
-- Mönstret **skapa → konfigurera → registrera lyssnare → placera** är grundläggande för dynamiska gränssnitt.
-
-Med traversering (förra kapitlet) och elementgenerering har du nu de verktyg som behövs för att bygga helt dynamiska webbapplikationer. Sidan behöver inte längre vara en passiv mottagare av stiländringar — den kan byggas om från grunden efter data, användarinteraktion och serverrespons.
+- I DOM-trädet har ett element högst en **förälder**, och kan ha **barn** och **syskon**.
+- **`document.createElement("li")`** skapar ett element. Det syns inte förrän det läggs till på sidan.
+- **`append`** och **`prepend`** anropas på föräldern och lägger till sist eller först. **`before`** och **`after`** anropas på ett syskon.
+- Ett element finns bara på ett ställe. Läggs det till igen **flyttas** det.
+- **`remove`** tar bort ett element från sidan.
+- En större struktur kan byggas med **`innerHTML`** på ett nytt element. Datan läggs in efteråt med `querySelector` på elementet och `textContent`, **aldrig i HTML-strängen**.
+- En tilldelning till `innerHTML` byter ut allt innehåll, och lyssnarna på de gamla elementen försvinner. `innerHTML = ""` tömmer ett element.
+- En funktion som **skapar och returnerar** ett element kan användas för varje objekt i en array. Ändras arrayen måste den **ritas ut** igen.
 
 ::: {.callout-tip}
 ## AI som studieverktyg
 
-När du skapar element med kod är två frågor extra viktiga: blir strukturen rätt, och är den säker? AI:n kan hjälpa dig granska båda – men låt den granska, inte skriva.
+**Läs koden som HTML.** Träna på att se vilken struktur koden bygger:
 
-**Säkerhetsgranskning:**
+> *"Skriv en funktion på 8–12 rader som skapar en struktur med `createElement`, `classList`, `textContent` och `append`. Visa ingen HTML. Jag skriver vilken HTML den ger. Rätta mitt svar och ge mig en ny funktion, gärna där raderna står i en ordning som är lite svårare att följa."*
 
-> *"Här är min kod som visar kommentarer från användare på en sida: [klistra in koden]. Granska den med fokus på XSS. Peka ut varje ställe där användardata kan tolkas som HTML, men skriv inte om koden – jag rättar själv."*
+**Var hamnar elementet?**
 
-Låt AI:n granska igen när du har rättat. Efter några rundor börjar du själv se mönstret: `innerHTML` och `insertAdjacentHTML` tillsammans med data utifrån.
+> *"Ge mig en lista med fyra `<li>`-element och fem rader JavaScript som använder `append`, `prepend`, `before`, `after` och `remove`. Några av raderna ska flytta element som redan finns i listan. Jag skriver hur listan ser ut efter varje rad. Säg vilken rad jag först får fel på, men låt mig rätta själv."*
 
-**Översätt HTML till kod:**
+**Granska min kod:**
 
-> *"Ge mig en bit HTML – till exempel ett produktkort med bild, rubrik, pris och knapp. Jag skriver JavaScript som bygger exakt samma struktur med `createElement`, `textContent` och `append`. Jämför sedan min kod med HTML-koden och säg om något skiljer sig."*
-
-**Förstå vad som händer:**
-
-> *"Vad händer med ett element som jag skapar med `createElement` men aldrig lägger in på sidan? Och vad händer med händelselyssnarna på ett element om jag skriver om förälderns `innerHTML`?"*
+> *"Här är min kod som visar data på en sida: [klistra in koden]. Peka ut varje ställe där data hamnar i en HTML-sträng och fråga mig vad som kan hända där. Skriv inte om koden."*
 :::
 
 ---
 
 ## Övningar
 
-::: {.callout-note}
-## Övning – Skapa element
+Gör läsövningarna utan att köra koden först, och kontrollera sedan på övningssidan.
 
-Skapa en HTML-sida med en tom `<div id="output">`. Skriv JavaScript som skapar följande struktur med enbart `createElement`, `textContent`, `classList.add` och `append` — utan att skriva någon HTML i filen:
+::: {.callout-note}
+## Övning – Vad syns på sidan?
 
 ```html
-<div id="output">
-    <h2>Kontakt</h2>
-    <p class="namn">Anna Andersson</p>
-    <p class="epost">anna@example.com</p>
-</div>
+<section id="predict">
+    <h2>Förutsäg</h2>
+    <ul id="drinks"></ul>
+    <ul id="snacks"></ul>
+</section>
 ```
 
-Kontrollera resultatet i webbläsarens Elements-panel.
+```javascript
+const drinks = document.querySelector("#drinks");
+const snacks = document.querySelector("#snacks");
+
+const water = document.createElement("li");
+water.textContent = "Vatten";
+
+const juice = document.createElement("li");
+juice.textContent = "Saft";
+drinks.append(juice);
+drinks.append(juice);
+
+const popcorn = document.createElement("li");
+popcorn.textContent = "Popcorn";
+drinks.append(popcorn);
+snacks.append(popcorn);
+popcorn.textContent = "Popcorn med smör";
+
+const nuts = document.createElement("li");
+nuts.textContent = "Nötter";
+snacks.prepend(nuts);
+nuts.remove();
+nuts.textContent = "Chips";
+snacks.prepend(nuts);
+```
+
+1. Vad står i vardera listan när koden har körts?
+2. Ett av de fyra elementen syns inte på sidan. Vilket, och varför?
+3. Varför står *Saft* bara en gång?
 :::
 
 ::: {.callout-note}
-## Övning – Dynamisk lista
+## Övning – Spåra kön
 
-Skapa en HTML-sida med ett textfält, en knapp "Lägg till" och en tom `<ul>`. Skriv JavaScript som:
+```html
+<section id="trace">
+    <h2>Telefonkön</h2>
+    <ol id="callers">
+        <li id="eva">Eva</li>
+        <li id="finn">Finn</li>
+        <li id="gun">Gun</li>
+    </ol>
+</section>
+```
 
-1. Lyssnar på klick på knappen.
-2. Läser textfältets värde.
-3. Skapar ett `<li>`-element med texten.
-4. Lägger till det i listan med `append`.
-5. Rensar textfältet.
+```javascript
+const callers = document.querySelector("#callers");
+const eva = document.querySelector("#eva");
+const finn = document.querySelector("#finn");
+const gun = document.querySelector("#gun");
 
-Utöka sedan: lägg till en "✕"-knapp i varje `<li>` som tar bort punkten vid klick.
+const hugo = document.createElement("li");   // steg 1
+hugo.textContent = "Hugo";                   // steg 2
+finn.after(hugo);                            // steg 3
+callers.append(eva);                         // steg 4
+gun.remove();                                // steg 5
+callers.prepend(gun);                        // steg 6
+hugo.before(eva);                            // steg 7
+```
+
+Gör en tabell med kolumnerna *Steg* och *Listan på sidan*, med en rad för varje steg. Så här börjar den:
+
+| Steg | Listan på sidan |
+|---|---|
+| före | Eva, Finn, Gun |
+| 1 | |
+
+Vilka steg ändrar inte det som syns på sidan?
 :::
 
 ::: {.callout-note}
-## Övning – `insertAdjacentHTML`
+## Övning – Från symtom till orsak
 
-Skapa en HTML-sida med en `<table>` med en rubrikrad (`<thead>`) och en tom `<tbody>`. Skapa i JavaScript en array med minst fem objekt som representerar studenter (med `namn` och `poäng`).
+Fyra program gör fel, men inget av dem ger något felmeddelande. Läs symtomet, hitta raden som orsakar det och rätta den.
 
-Använd `insertAdjacentHTML` i en loop för att fylla tabellkroppen med en `<tr>` för varje student. Ge rader med poäng under 50 klassen `underkänd`.
+```html
+<section id="debug">
+    <h2>Felsök</h2>
+    <ul id="guests"></ul>
+    <ul id="cities"></ul>
+    <ul id="colors"></ul>
+    <div id="lamp">
+        <button id="lamp-button">Tänd eller släck</button>
+    </div>
+</section>
+```
 
-Jämför med att göra samma sak med `createElement` och `append` — vilken variant föredrar du för den här uppgiften?
+**A.** Listan ska visa tre gäster, men visar bara *Mio*.
+
+```javascript
+const guestNames = ["Ines", "Leo", "Mio"];
+const guestItem = document.createElement("li");
+for (const guest of guestNames) {
+    guestItem.textContent = guest;
+    document.querySelector("#guests").append(guestItem);
+}
+```
+
+**B.** Listan med städer är tom.
+
+```javascript
+const cityNames = ["Kalmar", "Växjö"];
+for (const city of cityNames) {
+    const cityItem = document.createElement("li");
+    cityItem.textContent = city;
+}
+```
+
+**C.** Listan visar `<li>Grön</li>`, med taggarna.
+
+```javascript
+document.querySelector("#colors").append("<li>Grön</li>");
+```
+
+**D.** Ingenting skrivs ut när man klickar på knappen.
+
+```javascript
+const lamp = document.querySelector("#lamp");
+document.querySelector("#lamp-button").addEventListener("click", () => {
+    console.log("lampa: klick");
+});
+lamp.innerHTML += "<p>Lampan är släckt.</p>";
+```
+
+Ändra i A så att `createElement` anropas en gång för varje gäst. Hur många gånger anropas den i den felaktiga versionen?
 :::
 
 ::: {.callout-note}
-## Övning – Flytta element
+## Övning – Förklara koden
 
-Skapa en HTML-sida med två listor: `<ul id="tillgängliga">` och `<ul id="valda">`. Den första listan innehåller minst sex `<li>`-element med namn.
+```html
+<section id="course">
+    <h2>Keramikkursen</h2>
+    <h3>Har plats</h3>
+    <ul id="confirmed"></ul>
+    <h3>Väntar</h3>
+    <ul id="waiting"></ul>
+</section>
+```
 
-Skriv JavaScript som:
+```javascript
+const applicants = ["Samir", "Tove", "Ulla", "Viktor"];
+const maxSeats = 3;
+const confirmed = document.querySelector("#confirmed");
+const waiting = document.querySelector("#waiting");
 
-1. Registrerar klicklyssnare på alla `<li>` i den första listan.
-2. Vid klick: flyttar det klickade `<li>`-elementet till den andra listan.
+function showApplicants() {
+    for (let i = 0; i < applicants.length; i++) {
+        const person = document.createElement("li");
+        person.textContent = applicants[i];
+        if (i < maxSeats) {
+            confirmed.append(person);
+        } else {
+            waiting.append(person);
+        }
+    }
+}
 
-Utöka sedan: gör så att klick i den andra listan flyttar tillbaka elementet till den första. Utnyttja att `append` automatiskt flyttar element.
+showApplicants();
+```
+
+1. Beskriv med en mening vad koden gör. Beskriv helheten, inte varje rad.
+2. Vad visar sidan om `showApplicants` anropas en gång till? Vad behöver läggas till i funktionen, och var?
 :::
 
 ::: {.callout-note}
-## Övning – Att-göra-lista
+## Övning – Ordna raderna
 
-Bygg en komplett att-göra-lista med följande funktioner:
+Funktionen `createFilmItem` ska skapa ett `<li>`-element för en film, till exempel `<li>Fanny och Alexander (<em>1982</em>)</li>`. Sedan ska filmen visas i listan.
 
-1. Ett textfält och en knapp för att lägga till uppgifter.
-2. Varje uppgift visas som ett `<li>`-element med texten och en ta-bort-knapp.
-3. Klick på ta-bort-knappen tar bort uppgiften.
-4. En statustext visar hur många uppgifter som finns kvar.
+```html
+<section id="cinema">
+    <h2>Filmkväll</h2>
+    <ul id="film-list"></ul>
+</section>
+```
 
-Utöka med valfria funktioner:
+Ordna raderna. Tre rader ska inte användas.
 
-- En checkbox bredvid varje uppgift som togglar klassen `klar` (genomstruken text).
-- En "Rensa klara"-knapp som tar bort alla uppgifter med klassen `klar`.
-- Möjlighet att redigera en uppgift genom att dubbelklicka på texten (händelsen `dblclick`).
+```javascript
+    item.append(`${film.title} (`, year, ")");
+const filmList = document.querySelector("#film-list");
+    const item = document.createElement("<li>");
+    return item;
+function createFilmItem(film) {
+filmList.append(createFilmItem(fanny));
+    year.textContent = film.year;
+    item.innerHTML = `${film.title} (<em>${film.year}</em>)`;
+}
+const fanny = { title: "Fanny och Alexander", year: 1982 };
+    const item = document.createElement("li");
+filmList.append(fanny);
+    const year = document.createElement("em");
+```
+
+1. Beskriv för var och en av de tre raderna varför den inte ska användas.
+2. Vilka av raderna i funktionen kan byta plats utan att resultatet ändras?
 :::
 
 ::: {.callout-note}
-## Övning – Produktfilter
+## Övning – Bygg vidare på låtönskningarna
 
-Skapa en sida med produktdata i en JavaScript-array (minst sex produkter med `namn`, `pris` och `kategori`). Bygg hela gränssnittet dynamiskt:
+Utgå från koden i avsnittet *Låtönskningarna* och ändra i den.
 
-1. Skapa filterknappar baserat på de unika kategorierna i datan (plus "Alla").
-2. Skapa produktkort med `createElement` för varje produkt.
-3. Klick på en filterknapp visar bara produkter i den kategorin.
-4. Markera den aktiva filterknappen med en CSS-klass.
+1. Den senaste önskningen ska stå överst. Ändra bara i `renderSongs`, inte i arrayen. Listans nummer kommer från `<ol>`, så vilken siffra får den nyaste låten?
+2. Ingen ska kunna önska en låt som redan finns i listan. Skriv en funktion `isRequested(title, artist)` som går igenom `songs` och returnerar `true` om låten finns, annars `false`. Använd den i callbacken.
+3. När en önskning stoppas ska besökaren få veta varför. Visa ett meddelande med `createNotice` från avsnittet *Lyssnare på det nya elementet*. Var på sidan passar det?
+:::
 
-*Tips:* Använd en funktion som tar en kategori som argument, rensar containern och bygger nya kort för matchande produkter.
+### Egna sidor
+
+::: {.callout-note}
+## Övning – Laguttagningen
+
+En tränare tar ut lag till en match. Gör en ny sida med två listor, *Bänken* och *På plan*. Spelarna ligger i en array i en egen modul, `players.js`, med minst sex objekt som har ett namn och ett tröjnummer.
+
+1. Skriv en funktion som skapar ett `<li>`-element för en spelare, och rita ut alla spelare på bänken när sidan öppnas.
+2. Ett klick på en spelare på bänken flyttar spelaren till planen. Ett klick på en spelare på planen flyttar tillbaka. Använd delegering, med en lyssnare på varje lista.
+3. Visa hur många spelare som är på plan. Hur räknar du dem?
+4. Det får vara högst fem spelare på plan. Vad ska hända när tränaren klickar på en sjätte?
+
+Planera först: behöver du skapa några nya element när en spelare flyttas?
 :::

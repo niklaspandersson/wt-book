@@ -15,14 +15,6 @@ Alla kvarvarande hänvisningar står i kapitel i Del II–III. De flesta gäller
 - **Rad 671.** "Jämför med övningen *Live-sökning* i kapitel [-@sec-arrayer]." Övningen finns inte längre i Del I (se ATT-GORA.md, *Formulär och validering*). Stryk jämförelsen.
 - **En övning:** "Skriv de fem stegen som kommentarer först." Kap. 9 presenterar inte längre "de fem stegen" som en metod, bara kommentarerna *hämta, lyssna, läs, bearbeta, visa* i det lösta exemplet *Lagvalet* (se CLAUDE.md, *A worked example*).
 
-## `kap-dom-traversering.qmd`
-
-- **Rad 250 och 373.** "övningen *Färgväljare med knappar* i kapitel [-@sec-arrayer]". Övningen finns i kap. 17. Byt till `sec-manga-element`.
-
-## `kap-skapa-element.qmd`
-
-- **Rad 363.** "I kapitel [-@sec-arrayer] såg du att `querySelectorAll` ger en NodeList". Det står i kap. 17. Byt till `sec-manga-element`.
-
 ## `kap-media.qmd`
 
 - **Rad 646–659, 763 och 778.** Använder `setTimeout`, `setInterval` och `clearInterval` utan hänvisning. Stämmer, eftersom kap. 18 kommer före. En hänvisning till `sec-timers` kan läggas till när kapitlet ses över.
