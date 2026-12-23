@@ -26,7 +26,8 @@
 * [X] Moduler *(skriptfiler, `type="module"`, Live Server, `export`/`import`, eget scope, default-export, `as` och `* as`, körordning, felmeddelanden, evenemangstipset som löst exempel; engelska namn från och med detta kapitel)*
 * [X] Skapa och ta bort element *(förälder, barn och syskon, `createElement`, `append`/`prepend`/`before`/`after`, flytta element, `remove`, strukturer med `createElement` eller `innerHTML`, regeln för data, `querySelector` på ett element, funktioner som returnerar element, rita ut en array, låtönskningarna som löst exempel)*
 * [X] Hitta rätt element: `closest` och `dataset` *(`parentElement`, `children`, syskon, `closest`, `dataset`, delegering med `closest` och för skapade element, omröstningen som löst exempel)*
-* Kap. 22–35 och en sammanfattning återstår, se *Kapitlen i Del II* nedan.
+* [X] Objekt som data *(nästlade objekt och arrayer, felet `Cannot read properties of undefined`, hakparentesnotation, `for...in`, referenser, objekt som argument, `===` för objekt, museets öppettider som löst exempel)*
+* Kap. 23–35 och en sammanfattning återstår, se *Kapitlen i Del II* nedan.
 
 **Del III – Fördjupning**
 *(fristående kapitel utanför kurserna, och kapitel som väntar på att gå upp i Del II)*
@@ -141,7 +142,7 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 ## Kapitlen i Del II
 
-> **Beslutad plan, december 2026.** Kap. 19–21 är skrivna. Kapitelnamnen är arbetsnamn.
+> **Beslutad plan, december 2026.** Kap. 19–22 är skrivna. Kapitelnamnen är arbetsnamn.
 
 Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (kursiv stil) för enstaka verktyg. De tidigare planerade kapitlen om objekt, klasser, formulär och API:er rymde för många nya idéer för budgeten på 2 500 ord och är därför delade. Ordningen inom varje vecka följer laborationerna i `schedule.json`.
 
@@ -150,7 +151,7 @@ Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (
 | 19 | Moduler | 1 | lab 1a | Klart |
 | 20 | Skapa och ta bort element | 2 | lab 2a, 2c | Klart |
 | 21 | Hitta rätt element: `closest` och `dataset` | 2 | lab 2b, 2c | Klart |
-| 22 | Objekt som data | 3 | lab 3a | Dataavsnitten i `kap-objekt.qmd` |
+| 22 | Objekt som data | 3 | lab 3a | Klart |
 | 23 | *Saknade värden* | 3 | lab 3b | Nytt |
 | 24 | Spara data: `localStorage` och JSON | 3 | lab 3c–3e, uppgift 2 | Nytt |
 | 25 | Hämta data med `fetch` | 4 | lab 4a | Nytt |
@@ -168,7 +169,7 @@ Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (
 
 ### Innehåll
 
-- **22 Objekt som data.** Nästlade objekt och arrayer, hakparentesnotation med namnet i en variabel, `for...in`, två namn för samma objekt (pilmodellen), objekt som argument, *Cannot read properties of undefined*. Löst exempel: visa ett nästlat objekt på sidan.
+- **22 Objekt som data.** Nästlade objekt och arrayer, hakparentesnotation med namnet i en variabel, `for...in`, två namn för samma objekt (pilmodellen), objekt som argument, *Cannot read properties of undefined*. Löst exempel: öppettiderna för ett museum.
 - **23 *Saknade värden*.** `null` och `undefined` i data, `??`, `?.`. Egen fallgrop: `??` och `||` behandlar `0` och `""` olika.
 - **24 Spara data: `localStorage` och JSON.** `setItem`, `getItem`, `removeItem`, att allt sparas som text, JSON-formatet, `JSON.stringify` och `JSON.parse` (som ger ett nytt objekt, jämför kap. 22), första besöket då `getItem` ger `null`, att utforma en datastruktur. XML som kort avsnitt. Löst exempel: en lista som överlever en omladdning (inte en kundvagn, det är uppgift 2).
 - **25 Hämta data med `fetch`.** I vilken ordning koden körs (utgår från `setTimeout`, kap. 18), löften, `await`, `async`-funktioner som alltid ger ett löfte, `response.json()`, `response.ok` och 404. `.then()` som ett kort avsnitt för att kunna läsa andras kod. Löst exempel: hämta en JSON-fil och rita ut den. Kursens svåraste kapitel: bara en ny idé per avsnitt, med spårtabell över körordningen.
@@ -199,7 +200,7 @@ Slutuppgiften kräver två saker som varken laborationerna eller de tidigare pla
 
 ### Arbetsbelastning
 
-Timmar för kapitlen och laborationerna, utan föreläsningar, inlämningsuppgifter och laborationernas utmaningar (cirka 5 timmar till). Siffrorna är uppskattningar utifrån längd, antal övningar och mängden kod som ska skrivas, inte uppmätta tider. Kap. 22–35 är inte skrivna och räknas efter kap. 19–21. Laborationerna i vecka 3, 4 och 6 räknas som om de vore omarbetade enligt kurssidans `ATT-GORA.md`. Som de ser ut nu tar vecka 3 cirka 16,5 timmar och vecka 6 cirka 17,5.
+Timmar för kapitlen och laborationerna, utan föreläsningar, inlämningsuppgifter och laborationernas utmaningar (cirka 5 timmar till). Siffrorna är uppskattningar utifrån längd, antal övningar och mängden kod som ska skrivas, inte uppmätta tider. Kap. 22–35 räknas efter kap. 19–21. Laborationerna i vecka 3, 4 och 6 räknas som om de vore omarbetade enligt kurssidans `ATT-GORA.md`. Som de ser ut nu tar vecka 3 cirka 16,5 timmar och vecka 6 cirka 17,5.
 
 | Vecka | Kapitel och läsning | h | Laborationer | h | Summa |
 |---|---|---|---|---|---|

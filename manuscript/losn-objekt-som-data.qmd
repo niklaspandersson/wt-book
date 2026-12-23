@@ -1,0 +1,210 @@
+---
+losningar-till: kap-objekt-som-data.qmd
+---
+
+# Kapitel 22: Objekt som data {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-objekt-data].
+
+## Stanna upp-frågorna
+
+**Objekt i flera nivåer**
+
+1. `order.customer.address.city` och `order.items[1].product`.
+2. Hela objektet `{ product: "Kudde", amount: 2 }`.
+3. `order.delivery` ger `undefined`. `order.delivery.date` stannar programmet med `Cannot read properties of undefined (reading 'date')`.
+4. `undefined`. `order.items` är en array, och det är objekten inuti den som har egenskapen `product`. Det behövs ett index först.
+
+**Hakparentesnotation**
+
+1. `90`, `undefined` och `undefined`. Bara det första uttrycket läser variabeln `vehicle`. De andra två letar efter en egenskap som heter *vehicle*.
+2. `0`. Uttrycket inom hakparenteserna räknas ut först, och ger strängen `"bike"`.
+3. Efter den första raden är `bus` ändrad: `{ car: 30, bus: 100, bike: 0 }`. Den andra raden lägger till en ny egenskap som heter `vehicle`: `{ car: 30, bus: 100, bike: 0, vehicle: 100 }`.
+
+**Två namn, samma objekt**
+
+1. `monthly.price` är `990`, eftersom `monthly` och `yearly` pekar på samma objekt. `guests` är fortfarande `4`. Raden `chairs = 6;` flyttar pilen från `chairs` till ett annat tal, och pilen från `guests` ligger kvar.
+2. Med en egen objektliteral: `const yearly = { price: 990, active: true };`.
+
+## Övning – Vad ger uttrycken?
+
+1. Uttrycken:
+
+    a. `11`
+    b. `"Vera"`
+    c. `"Alvesta"`
+    d. `"Göteborg"`. `trip[end]` läser variabeln och blir `trip.to`.
+    e. `undefined`. `trip` har ingen egenskap som heter `end`.
+    f. `41`
+    g. `undefined`. Arrayen har bara ett element.
+    h. *Fel.* `trip.changes[1]` är `undefined`.
+    i. `6`, längden på strängen `"Kalmar"`.
+
+2. `(reading 'minutes')`. Hela meddelandet är `Cannot read properties of undefined (reading 'minutes')`.
+3. `avgång: station` och `avgång: track`. Loopen ger egenskapernas namn, inte deras värden.
+
+## Övning – Spåra pilarna
+
+1. Två. Till det ena går pilar från `morning`, `workout` och `playlists[0]`. Till det andra går pilar från `evening` och `playlists[1]`.
+2. Utskrifterna:
+
+    ```
+    listor: 55
+    listor: 55
+    listor: Kväll 40
+    true
+    false
+    ```
+
+    `extend(workout)` ändrar objektet som också `morning` och `playlists[0]` pekar på. De två objekten hade från början samma innehåll, men det är olika objekt.
+3. Pilen från plats 0 i arrayen flyttas till samma objekt som `evening`. `morning` ändras inte. Det är pilen i arrayen som flyttas, inte objektet som ändras.
+
+## Övning – Från symtom till orsak
+
+- **A.** `ticketPrices.category` letar efter en egenskap som heter *category*. Namnet ligger i parametern, så det behövs hakparenteser: `ticketPrices[category]`.
+- **B.** `for...of` fungerar på arrayer, inte på vanliga objekt. Skriv `for (const dish in lunchPrices)`.
+- **C.** `tureCoffee` och `standardCoffee` pekar på samma objekt. Skapa ett nytt objekt åt Ture:
+
+    ```javascript
+    const tureCoffee = { size: "mellan", milk: "havremjölk" };
+    ```
+
+- **D.** Bo har ingen adress, så `contact.address` är `undefined`. Kontrollera det innan staden läses:
+
+    ```javascript
+    for (const contact of contacts) {
+        if (contact.address !== undefined) {
+            console.log(`kontakt: ${contact.address.city}`);
+        }
+    }
+    ```
+
+## Övning – Förklara koden
+
+1. Spårtabellen:
+
+    | Varv | `answer` | `result` efter varvet |
+    |---|---|---|
+    | 1 | `"te"` | `{ te: 1 }` |
+    | 2 | `"kaffe"` | `{ te: 1, kaffe: 1 }` |
+    | 3 | `"te"` | `{ te: 2, kaffe: 1 }` |
+    | 4 | `"saft"` | `{ te: 2, kaffe: 1, saft: 1 }` |
+    | 5 | `"te"` | `{ te: 3, kaffe: 1, saft: 1 }` |
+
+2. Den räknar hur många gånger varje svar förekommer. Ett bättre namn är `countAnswers`.
+3. Första gången ett svar kommer finns ingen egenskap för det, och `undefined` plus ett blir `NaN`. Alla tre egenskaperna hade fått värdet `NaN`.
+4. Då hade alla svar räknats i en enda egenskap som heter `answer`.
+
+## Övning – Ordna raderna
+
+```javascript
+function findCheapestShop(prices) {
+    let cheapest = null;
+    for (const shop in prices) {
+        if (cheapest === null || prices[shop] < prices[cheapest]) {
+            cheapest = shop;
+        }
+    }
+    return cheapest;
+}
+```
+
+1. De tre raderna:
+    - `for (const shop of prices) {` ger felet `prices is not iterable`, eftersom `prices` är ett objekt.
+    - Villkoret med `prices.shop < prices.cheapest` läser två egenskaper som inte finns. I första varvet är `cheapest === null` sant, men sedan jämförs `undefined` med `undefined`, vilket är falskt. Funktionen returnerar alltid den första butiken, `"Torget"`.
+    - `cheapest = prices[shop];` sparar priset i stället för namnet. I nästa varv letar `prices[cheapest]` efter en egenskap som heter `32` och får `undefined`. Jämförelsen blir falsk, och funktionen returnerar `32`.
+2. I första varvet finns ingen butik att jämföra med. `prices[null]` ger `undefined`, och `32 < undefined` är falskt. Utan den delen hade `cheapest` förblivit `null`.
+
+## Övning – Bygg vidare på öppettiderna
+
+1. Ta bort klassen från alla knappar och ge den till den som klickades. Lägg till sist i lyssnaren:
+
+    ```javascript
+    for (const dayButton of dayButtons.children) {
+        dayButton.classList.remove("active");
+    }
+    button.classList.add("active");
+    ```
+
+2. Lägg till `<ul id="exhibitions"></ul>` sist i `<section id="visit">`, och koden sist i `main.js`:
+
+    ```javascript
+    function createExhibitionItem(exhibition) {
+        const item = document.createElement("li");
+        const room = exhibition.room;
+        let text = `${exhibition.title}, ${room.name} (våning ${room.floor})`;
+
+        if (exhibition.guide !== undefined) {
+            text += `. Guide: ${exhibition.guide.name}, ${exhibition.guide.language}`;
+        }
+        item.textContent = text;
+        return item;
+    }
+
+    const exhibitionList = document.querySelector("#exhibitions");
+    for (const exhibition of museum.exhibitions) {
+        exhibitionList.append(createExhibitionItem(exhibition));
+    }
+    ```
+
+3. Lägg till `<button id="extra-open">Extraöppet på måndag</button>` i samma `<section>`, utanför `<div id="days">`:
+
+    ```javascript
+    document.querySelector("#extra-open").addEventListener("click", () => {
+        museum.openingHours.monday = "12–16";
+    });
+    ```
+
+    `describeDay` behöver inte ändras. Den läser ur `openingHours` varje gång den anropas, så den hittar den nya egenskapen. Är måndag redan vald uppdateras texten först vid nästa klick på *Måndag*.
+
+## Övning – Sidan på två språk
+
+Ett exempel. HTML i `<body>`:
+
+```html
+<nav id="languages"></nav>
+<h1 data-text="title"></h1>
+<p data-text="intro"></p>
+<button data-text="join"></button>
+<script type="module" src="main.js"></script>
+```
+
+`main.js`:
+
+```javascript
+import { texts } from "./texts.js";
+
+function showLanguage(language) {
+    for (const element of document.querySelectorAll("[data-text]")) {
+        const textName = element.dataset.text;
+        const text = texts[language][textName];
+
+        if (text === undefined) {
+            element.textContent = texts.sv[textName];
+        } else {
+            element.textContent = text;
+        }
+    }
+}
+
+const languageButtons = document.querySelector("#languages");
+for (const language in texts) {
+    const button = document.createElement("button");
+    button.dataset.language = language;
+    button.textContent = language;
+    languageButtons.append(button);
+}
+
+languageButtons.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (button !== null) {
+        showLanguage(button.dataset.language);
+    }
+});
+
+showLanguage("sv");
+```
+
+Både språket och textens namn ligger i variabler, så det behövs två par hakparenteser efter varandra: `texts[language][textName]`. Det första ger objektet för språket, det andra texten i det. I `texts.sv[textName]` är språket känt när koden skrivs, och där fungerar punktnotation. Utan `if`-satsen blir elementet tomt när en text saknas.
+
+Ett tredje språk får en egen knapp av sig självt, eftersom loopen går igenom egenskaperna i `texts`.

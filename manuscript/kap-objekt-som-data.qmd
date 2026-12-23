@@ -1,0 +1,638 @@
+# Objekt som data {#sec-objekt-data}
+
+I det här kapitlet lär du dig att arbeta med objekt som innehåller andra objekt och arrayer. Så ser data ut i de flesta program: en beställning har en kund, kunden har en adress och beställningen har en lista med varor. För att visa eller ändra något måste koden hitta vägen dit.
+
+## Ett museum i en variabel
+
+Ett museum vill visa sina uppgifter på en webbsida: namn, adress, öppettider och utställningar. Med en variabel för varje uppgift blir det snabbt många namn att hålla reda på, som `museumStreet`, `museumCity` och `openingHoursTuesday`. Samlas allt i ett objekt räcker ett namn. Gatan och staden hör dessutom ihop, och kan ligga i ett eget objekt inuti det stora.
+
+Ett värde som ligger inuti ett annat objekt eller en array kallas **nästlat** (*nested*). Ett objekt som bara beskriver något, utan att göra något själv, kallas ofta **data**.
+
+---
+
+## En sida att öva på
+
+Skapa en ny mapp, `kap22`, och spara den här koden som `index.html`:
+
+```html
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Objekt som data</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            max-width: 40rem;
+            margin: 2rem auto;
+        }
+        .active {
+            background-color: lightyellow;
+        }
+    </style>
+</head>
+<body>
+    <h1>Objekt som data</h1>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
+```
+
+Museets uppgifter ligger i en egen modul, `museum.js`, i samma mapp:
+
+```javascript
+// museum.js
+export const museum = {
+    name: "Sjöfartsmuseet",
+    address: {
+        street: "Hamngatan 4",
+        city: "Strömvik"
+    },
+    openingHours: {
+        tuesday: "11–17",
+        wednesday: "11–20",
+        thursday: "11–17",
+        friday: "11–17",
+        saturday: "10–16",
+        sunday: "10–16"
+    },
+    exhibitions: [
+        {
+            title: "Livet ombord",
+            room: { name: "Stora salen", floor: 1 }
+        },
+        {
+            title: "Fyrar i dimma",
+            room: { name: "Tornrummet", floor: 3 },
+            guide: { name: "Mira", language: "engelska" }
+        },
+        {
+            title: "Sjökort och stjärnor",
+            room: { name: "Biblioteket", floor: 2 }
+        }
+    ]
+};
+```
+
+Spara sedan den här koden som `main.js`, och öppna sidan med Live Server:
+
+```javascript
+import { museum } from "./museum.js";
+```
+
+```javascript
+console.log(museum);
+```
+
+Konsolen visar objektet med en liten pil framför. Klicka på den för att fälla ut egenskaperna.
+
+::: {.callout-note}
+## Så provar du koden i det här kapitlet
+
+- Skriv koden efter varandra i `main.js`, så har du kvar allt du har provat. Importrader ska stå överst.
+- Raderna i exemplen skriver till konsolen. Försök säga vad de skriver ut innan du sparar.
+- Det lösta exemplet och några av övningarna visar den HTML som de behöver. Lägg in den i `<body>`, ovanför `<script>`-elementet.
+:::
+
+---
+
+## Objekt i flera nivåer
+
+Du når ett nästlat värde genom att fortsätta med en punkt till, eller med ett index när värdet är en array:
+
+```javascript
+console.log(museum.address.city);              // "Strömvik"
+console.log(museum.exhibitions.length);        // 3
+console.log(museum.exhibitions[1].title);      // "Fyrar i dimma"
+console.log(museum.exhibitions[1].room.floor); // 3
+```
+
+Uttrycket läses från vänster, och varje steg ger ett värde som nästa steg utgår från. Så här räknas den sista raden ut:
+
+| Steg | Ger |
+|---|---|
+| `museum.exhibitions` | arrayen med tre utställningar |
+| `[1]` | den andra utställningen, ett objekt |
+| `.room` | objektet `{ name: "Tornrummet", floor: 3 }` |
+| `.floor` | `3` |
+
+Ett steg på vägen kan sparas i en variabel. Det gör koden lättare att läsa när flera uppgifter ska hämtas från samma ställe:
+
+```javascript
+const lighthouseRoom = museum.exhibitions[1].room;
+console.log(`${lighthouseRoom.name}, våning ${lighthouseRoom.floor}`);   // "Tornrummet, våning 3"
+```
+
+Nästlade värden ändras och läggs till på samma sätt som andra egenskaper:
+
+```javascript
+museum.address.street = "Hamngatan 6";
+museum.address.postalCode = "123 45";
+```
+
+I en loop pekar loopvariabeln på ett objekt i taget, och därifrån går du vidare nedåt:
+
+```javascript
+for (const exhibition of museum.exhibitions) {
+    console.log(`${exhibition.title}: ${exhibition.room.name}`);
+}
+```
+
+### När något saknas på vägen
+
+Bara en av utställningarna har en guide. För de andra ger `guide` värdet `undefined`. Det är inget fel i sig, men nästa steg blir det:
+
+```javascript
+console.log(museum.exhibitions[0].guide);        // undefined
+// console.log(museum.exhibitions[0].guide.name);   // ger ett felmeddelande
+```
+
+Ta bort snedstrecken framför den andra raden, så stannar programmet med ett `TypeError`:
+
+```
+Cannot read properties of undefined (reading 'name')
+```
+
+`undefined` har inga egenskaper att läsa. Namnet inom parentesen är det som *skulle* läsas, så felet sitter steget före: det var `guide` som saknades. Lägg tillbaka snedstrecken, och kontrollera värdet innan du går vidare nedåt:
+
+```javascript
+for (const exhibition of museum.exhibitions) {
+    if (exhibition.guide !== undefined) {
+        console.log(`${exhibition.title} visas av ${exhibition.guide.name}`);
+    }
+}
+```
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+```javascript
+const order = {
+    number: 1207,
+    customer: { name: "Leila", address: { city: "Umeå" } },
+    items: [
+        { product: "Kudde", amount: 2 },
+        { product: "Filt", amount: 1 }
+    ]
+};
+```
+
+1. Vilket uttryck ger `"Umeå"`? Vilket ger `"Filt"`?
+2. Vad ger `order.items[0]`?
+3. Vad ger `order.delivery`, och vad händer med `order.delivery.date`?
+4. Vad ger `order.items.product`? Varför?
+:::
+
+---
+
+## Hakparentesnotation
+
+En egenskap kan också läsas med hakparenteser och egenskapens namn som en sträng:
+
+```javascript
+console.log(museum["name"]);                    // "Sjöfartsmuseet"
+console.log(museum.openingHours["wednesday"]);  // "11–20"
+```
+
+Det är samma sak som `museum.name` och `museum.openingHours.wednesday`. Skillnaden är att det inom hakparenteserna får stå vilket uttryck som helst. Namnet på egenskapen kan därför ligga i en variabel, och bestämmas medan programmet körs:
+
+```javascript
+const chosenDay = "saturday";
+
+console.log(museum.openingHours[chosenDay]);   // "10–16"
+console.log(museum.openingHours.chosenDay);    // undefined
+```
+
+Den första raden läser variabeln `chosenDay`, får strängen `"saturday"` och hämtar egenskapen med det namnet. Den andra raden letar efter en egenskap som heter just `chosenDay`. Någon sådan finns inte, och felet ger inget felmeddelande.
+
+Använd punktnotation när du vet namnet när du skriver koden, och hakparenteser när namnet finns i en variabel. Hakparenteser behövs också för namn som inte går att skriva efter en punkt, till exempel namn med bindestreck eller mellanslag: `headers["content-type"]`.
+
+Du kan även ändra och lägga till egenskaper med hakparenteser:
+
+```javascript
+const extraDay = "monday";
+museum.openingHours[extraDay] = "12–15";
+console.log(museum.openingHours.monday);   // "12–15"
+```
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+```javascript
+const parking = { car: 30, bus: 90, bike: 0 };
+const vehicle = "bus";
+```
+
+1. Vad ger `parking[vehicle]`, `parking.vehicle` och `parking["vehicle"]`?
+2. Vad ger `parking["bi" + "ke"]`?
+3. Vad innehåller `parking` efter `parking[vehicle] = 100;`? Och efter `parking.vehicle = 100;`?
+:::
+
+---
+
+## `for...in`
+
+Loopen [`for...in`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for...in) går igenom egenskaperna i ett objekt. I varje varv pekar loopvariabeln på *namnet* på en egenskap, som en sträng. Värdet hämtar du med hakparenteser:
+
+```javascript
+for (const day in museum.openingHours) {
+    console.log(`${day}: ${museum.openingHours[day]}`);
+}
+```
+
+De första varven ser ut så här:
+
+| Varv | `day` | `museum.openingHours[day]` |
+|---|---|---|
+| 1 | `"tuesday"` | `"11–17"` |
+| 2 | `"wednesday"` | `"11–20"` |
+| 3 | `"thursday"` | `"11–17"` |
+
+Egenskaperna kommer i den ordning de lades till. `monday`, som koden lade till ovan, kommer därför sist.
+
+De två looparna används till olika saker:
+
+- `for...of` går igenom **värdena** i en array.
+- `for...in` går igenom **namnen** på egenskaperna i ett objekt.
+
+`for...of` fungerar inte på ett vanligt objekt. `for (const day of museum.openingHours)` ger felet `museum.openingHours is not iterable`.
+
+::: {.callout-note}
+## Bra att veta: `Object.keys` och `Object.values`
+
+[`Object.keys(objekt)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/keys) ger en array med namnen på egenskaperna, och [`Object.values(objekt)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/values) en array med värdena. Med `Object.keys(objekt).length` får du veta hur många egenskaper objektet har.
+:::
+
+---
+
+## Två namn, samma objekt
+
+Vad händer när ett objekt tilldelas till ett nytt namn?
+
+```javascript
+const firstExhibition = museum.exhibitions[0];
+firstExhibition.title = "Livet till sjöss";
+
+console.log(museum.exhibitions[0].title);   // "Livet till sjöss"
+```
+
+Titeln ändrades även i arrayen. Tilldelningen kopierar inte objektet, utan ger det ett namn till. Pilarna pekar på samma objekt:
+
+```{mermaid}
+%%| fig-alt: "Två pilar pekar på samma objekt, som har titeln Livet till sjöss. Den ena kommer från namnet firstExhibition, den andra från plats 0 i arrayen museum.exhibitions."
+flowchart LR
+    F[firstExhibition] --> O(["{ title: 'Livet till sjöss', room: … }"])
+    A["museum.exhibitions[0]"] --> O
+```
+
+En pil till ett objekt kallas en **referens** (*reference*). Tal och strängar har också pilar, men de kan inte ändras inuti. `count = count + 1` flyttar pilen till ett nytt tal, och andra namn som pekade på det gamla talet påverkas inte. Ett objekt *kan* ändras inuti, och då syns ändringen genom alla namn som pekar på det. Detsamma gäller arrayer.
+
+### Objekt som argument
+
+När ett objekt skickas till en funktion pekar parametern på samma objekt. Funktionen kan därför ändra det:
+
+```javascript
+function moveUpstairs(exhibition) {
+    exhibition.room.floor++;
+}
+
+moveUpstairs(firstExhibition);
+console.log(museum.exhibitions[0].room.floor);   // 2
+```
+
+Funktionen returnerar inget, men objektet är ändrat efter anropet. Ge en sådan funktion ett namn som säger att den ändrar något. En funktion som heter `getTitle` ska inte göra det.
+
+### `===` och objekt
+
+Varje gång koden når en objektliteral, `{ … }`, skapas ett nytt objekt. Två objekt med samma innehåll är därför två olika objekt:
+
+```javascript
+const roomA = { name: "Biblioteket", floor: 2 };
+const roomB = { name: "Biblioteket", floor: 2 };
+const roomC = roomA;
+
+console.log(roomA === roomB);             // false
+console.log(roomA === roomC);             // true
+console.log(roomA.name === roomB.name);   // true
+```
+
+För objekt svarar `===` på om pilarna pekar på *samma* objekt. Vill du veta om innehållet är lika jämför du egenskaperna.
+
+::: {.callout-note appearance="simple"}
+## Stanna upp
+
+```javascript
+const monthly = { price: 99, active: true };
+const yearly = monthly;
+yearly.price = 990;
+
+let guests = 4;
+let chairs = guests;
+chairs = 6;
+```
+
+1. Vad är `monthly.price`? Vad är `guests`? Rita pilarna och förklara skillnaden.
+2. Hur borde `yearly` ha skapats, om de två skulle ha var sitt pris?
+:::
+
+---
+
+## Öppettiderna
+
+Besökaren klickar på en veckodag och får se om museet är öppet. Dagarna heter `monday` och så vidare i datan, men på sidan ska det stå *Måndag*. Därför finns ett objekt till, `dayNames`, där varje egenskap är en dag och värdet är dagens namn på svenska.
+
+```html
+<section id="visit">
+    <h2 id="museum-name"></h2>
+    <p id="museum-address"></p>
+    <div id="days"></div>
+    <p id="hours">Välj en dag.</p>
+</section>
+```
+
+```javascript
+const dayNames = {
+    monday: "Måndag",
+    tuesday: "Tisdag",
+    wednesday: "Onsdag",
+    thursday: "Torsdag",
+    friday: "Fredag",
+    saturday: "Lördag",
+    sunday: "Söndag"
+};
+
+function describeDay(day) {
+    const hours = museum.openingHours[day];
+    if (hours === undefined) {
+        return `${dayNames[day]}: stängt`;
+    }
+    return `${dayNames[day]}: öppet ${hours}`;
+}
+
+// 1. Hämta
+const dayButtons = document.querySelector("#days");
+const hoursText = document.querySelector("#hours");
+
+document.querySelector("#museum-name").textContent = museum.name;
+document.querySelector("#museum-address").textContent =
+    `${museum.address.street}, ${museum.address.city}`;
+
+for (const day in dayNames) {
+    const button = document.createElement("button");
+    button.dataset.day = day;
+    button.textContent = dayNames[day];
+    dayButtons.append(button);
+}
+
+// 2. Lyssna
+dayButtons.addEventListener("click", (e) => {
+    const button = e.target.closest("button");
+    if (button === null) {
+        return;
+    }
+
+    // 3. Läs vilken dag det gäller
+    const day = button.dataset.day;
+
+    // 4–5. Bearbeta och visa
+    hoursText.textContent = describeDay(day);
+});
+```
+
+Samma sträng, till exempel `"tuesday"`, leder till rätt plats i båda objekten: till namnet i `dayNames` och till tiden i `openingHours`. Koden behöver ingen `if`-sats för varje dag. Ta bort raderna som lade till `monday` tidigare, och klicka på *Måndag*. Då saknas egenskapen, och sidan visar att museet är stängt.
+
+---
+
+## Sammanfattning
+
+- En egenskap kan ha ett annat objekt eller en array som värde. **Nästlade** värden nås steg för steg från vänster: `museum.exhibitions[1].room.floor`.
+- Att läsa en egenskap som saknas ger `undefined`. Att gå ett steg till ger **`Cannot read properties of undefined`**. Namnet inom parentesen är det som skulle läsas, och felet sitter steget före.
+- Med **hakparentesnotation**, `objekt[namn]`, kan egenskapens namn ligga i en variabel. `objekt.namn` letar efter en egenskap som heter just `namn`.
+- **`for...in`** går igenom namnen på egenskaperna i ett objekt, och **`for...of`** värdena i en array.
+- Tilldelning och argument kopierar inte ett objekt. Flera namn kan ha en **referens** till samma objekt, och en ändring syns genom alla.
+- **`===`** är sant för två objekt bara om det är samma objekt.
+
+::: {.callout-tip}
+## AI som studieverktyg
+
+**Hitta vägen.** Öva på att läsa nästlad data:
+
+> *"Skriv ett JavaScript-objekt i tre nivåer som beskriver ett bibliotek, med både objekt och arrayer. Ställ sedan åtta frågor, en i taget, som 'på vilken våning står barnböckerna?'. Jag svarar med uttrycket som ger värdet. Två av frågorna ska gälla något som saknas i datan, och då ska jag säga om uttrycket ger `undefined` eller ett felmeddelande."*
+
+**Punkt eller hakparentes?**
+
+> *"Ge mig tio korta situationer där en egenskap ska läsas ur ett objekt. Jag säger om punktnotation fungerar eller om det behövs hakparenteser, och skriver uttrycket. Rätta mig, och förklara bara när jag svarar fel."*
+
+**Ett eller två objekt?**
+
+> *"Ge mig fem kodexempel, ett i taget, där objekt tilldelas till nya namn, läggs i arrayer eller skickas till funktioner som ändrar dem. Jag säger hur många objekt som finns och vad de innehåller efteråt. Fråga hur jag tänkte innan du rättar mig."*
+:::
+
+---
+
+## Övningar
+
+Gör läsövningarna utan att köra koden först, och kontrollera sedan på övningssidan.
+
+::: {.callout-note}
+## Övning – Vad ger uttrycken?
+
+```javascript
+const trip = {
+    from: { station: "Kalmar", track: 2 },
+    to: { station: "Göteborg", track: 11 },
+    changes: [
+        { station: "Alvesta", minutes: 14 }
+    ],
+    passengers: ["Noor", "Elis", "Vera"],
+    "seat-numbers": [41, 42, 43]
+};
+const end = "to";
+```
+
+1. Vad ger uttrycken? Skriv *fel* om programmet stannar.
+
+    a. `trip.to.track`
+    b. `trip.passengers[trip.passengers.length - 1]`
+    c. `trip.changes[0].station`
+    d. `trip[end].station`
+    e. `trip.end`
+    f. `trip["seat-numbers"][0]`
+    g. `trip.changes[1]`
+    h. `trip.changes[1].minutes`
+    i. `trip.from.station.length`
+2. Vad står inom parentesen i felmeddelandet för det uttryck som stannar programmet?
+3. Vad skriver loopen ut?
+
+    ```javascript
+    for (const part in trip.from) {
+        console.log(`avgång: ${part}`);
+    }
+    ```
+:::
+
+::: {.callout-note}
+## Övning – Spåra pilarna
+
+```javascript
+const morning = { name: "Morgon", minutes: 40 };
+const workout = morning;
+const evening = { name: "Morgon", minutes: 40 };
+const playlists = [morning, evening];
+
+function extend(playlist) {
+    playlist.minutes += 15;
+}
+
+extend(workout);
+playlists[1].name = "Kväll";
+
+console.log(`listor: ${morning.minutes}`);
+console.log(`listor: ${playlists[0].minutes}`);
+console.log(`listor: ${evening.name} ${evening.minutes}`);
+console.log(playlists[0] === workout);
+console.log(playlists[0] === playlists[1]);
+```
+
+1. Hur många objekt med ett `name` finns det? Rita dem, med en pil från varje namn och från varje plats i arrayen.
+2. Vad skriver de fem raderna ut?
+3. Nu körs `playlists[0] = evening;`. Vilken pil flyttas? Ändras `morning`?
+:::
+
+::: {.callout-note}
+## Övning – Från symtom till orsak
+
+Varje snutt gör något annat än den ska. Förklara varför och rätta den. Prova en i taget, och rätta den innan du lägger in nästa.
+
+**A.** Ska skriva ut `pris: 45`, men skriver ut `pris: undefined`.
+
+```javascript
+const ticketPrices = { adult: 90, child: 45 };
+function showPrice(category) {
+    console.log(`pris: ${ticketPrices.category}`);
+}
+showPrice("child");
+```
+
+**B.** Ska skriva ut varje rätts namn och pris, men stannar med `lunchPrices is not iterable`.
+
+```javascript
+const lunchPrices = { soppa: 85, sallad: 95 };
+for (const dish of lunchPrices) {
+    console.log(`lunch: ${dish} ${lunchPrices[dish]} kr`);
+}
+```
+
+**C.** Bara Tures beställning ska få havremjölk. Men också standardkaffet har fått det.
+
+```javascript
+const standardCoffee = { size: "mellan", milk: "mjölk" };
+const tureCoffee = standardCoffee;
+tureCoffee.milk = "havremjölk";
+console.log(`standard: ${standardCoffee.milk}`);
+```
+
+**D.** Ska skriva ut staden för varje kontakt, men stannar efter den första med `Cannot read properties of undefined (reading 'city')`. Kontakter utan adress ska hoppas över.
+
+```javascript
+const contacts = [
+    { name: "Aisha", address: { city: "Lund" } },
+    { name: "Bo" },
+    { name: "Carin", address: { city: "Kiruna" } }
+];
+for (const contact of contacts) {
+    console.log(`kontakt: ${contact.address.city}`);
+}
+```
+:::
+
+::: {.callout-note}
+## Övning – Förklara koden
+
+```javascript
+function summarize(answers) {
+    const result = {};
+    for (const answer of answers) {
+        if (result[answer] === undefined) {
+            result[answer] = 1;
+        } else {
+            result[answer]++;
+        }
+    }
+    return result;
+}
+
+const drinkSummary = summarize(["te", "kaffe", "te", "saft", "te"]);
+```
+
+1. Gör en spårtabell med en rad för varje varv och kolumnerna `answer` och `result`.
+2. Beskriv med en mening vad funktionen gör. Ge den ett bättre namn.
+3. Varför behövs villkoret? Vad hade `result` innehållit om loopen bara hade gjort `result[answer]++`?
+4. Varför går det inte att skriva `result.answer`?
+:::
+
+::: {.callout-note}
+## Övning – Ordna raderna
+
+Funktionen `findCheapestShop` får ett objekt med butiker och priser, och ska returnera *namnet* på den billigaste butiken. Anropet nedan ska ge `"Hörnet"`.
+
+```javascript
+findCheapestShop({ Torget: 32, Hörnet: 27, Stationen: 35 });
+```
+
+Ordna raderna. Tre rader ska inte användas.
+
+```javascript
+return cheapest;
+for (const shop in prices) {
+}
+let cheapest = null;
+if (cheapest === null || prices.shop < prices.cheapest) {
+}
+function findCheapestShop(prices) {
+cheapest = shop;
+for (const shop of prices) {
+}
+if (cheapest === null || prices[shop] < prices[cheapest]) {
+cheapest = prices[shop];
+```
+
+(Indragen är borttagna, så att de inte avslöjar ordningen.)
+
+1. Beskriv för var och en av de tre raderna vad som hade hänt om du använt den.
+2. Varför behövs `cheapest === null` i villkoret?
+:::
+
+::: {.callout-note}
+## Övning – Bygg vidare på öppettiderna
+
+Utgå från koden i avsnittet *Öppettiderna* och ändra i den.
+
+1. Knappen för den valda dagen ska ha klassen `active`, och ingen annan knapp.
+2. Visa utställningarna i en lista under öppettiderna, med titel, rum och våning. Har utställningen en guide ska guidens namn och språk också visas.
+3. Museet håller extraöppet en måndag. Lägg till en knapp *Extraöppet på måndag* som ändrar i datan. Klickar besökaren sedan på *Måndag* ska den nya tiden visas. Behöver `describeDay` ändras?
+:::
+
+### Egna sidor
+
+::: {.callout-note}
+## Övning – Sidan på två språk
+
+Gör en ny sida om något du kan berätta om, till exempel en förening eller ett resmål. Sidan har en rubrik, ett stycke och en knapp, och finns på två språk. Texterna ligger i ett objekt i en egen modul, `texts.js`, med ett nästlat objekt för varje språk:
+
+```javascript
+// texts.js
+export const texts = {
+    sv: { title: "Välkommen", intro: "Vi ses på tisdagar.", join: "Bli medlem" },
+    en: { title: "Welcome", intro: "We meet on Tuesdays.", join: "Join us" }
+};
+```
+
+1. Ge varje element som ska översättas ett attribut `data-text`, vars värde är namnet på texten: `<h1 data-text="title"></h1>`. Skriv en funktion `showLanguage(language)` som går igenom alla element med attributet och fyller i rätt text.
+2. Skapa en knapp för varje språk i `texts` med en loop. Ett klick byter språk.
+3. Lägg till ett tredje språk. Du ska bara behöva ändra i `texts.js`.
+4. Vad visas om en text saknas i ett av språken? Visa den svenska texten i stället.
+
+Planera först: vilka namn ligger i variabler, och var behövs därför hakparenteser?
+:::
