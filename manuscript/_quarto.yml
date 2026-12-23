@@ -37,6 +37,7 @@ book:
         - kap-skapa-element.qmd
         - kap-dom-traversering.qmd
         - kap-objekt-som-data.qmd
+        - kap-saknade-varden.qmd
     - part: "Del III - Fördjupning"
       chapters:
         - kap-objekt.qmd
@@ -71,6 +72,7 @@ book:
         - losn-skapa-element.qmd
         - losn-dom-traversering.qmd
         - losn-objekt-som-data.qmd
+        - losn-saknade-varden.qmd
     - references.qmd
 
 bibliography: references.bib

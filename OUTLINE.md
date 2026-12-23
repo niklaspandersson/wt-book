@@ -27,7 +27,8 @@
 * [X] Skapa och ta bort element *(förälder, barn och syskon, `createElement`, `append`/`prepend`/`before`/`after`, flytta element, `remove`, strukturer med `createElement` eller `innerHTML`, regeln för data, `querySelector` på ett element, funktioner som returnerar element, rita ut en array, låtönskningarna som löst exempel)*
 * [X] Hitta rätt element: `closest` och `dataset` *(`parentElement`, `children`, syskon, `closest`, `dataset`, delegering med `closest` och för skapade element, omröstningen som löst exempel)*
 * [X] Objekt som data *(nästlade objekt och arrayer, felet `Cannot read properties of undefined`, hakparentesnotation, `for...in`, referenser, objekt som argument, `===` för objekt, museets öppettider som löst exempel)*
-* Kap. 23–35 och en sammanfattning återstår, se *Kapitlen i Del II* nedan.
+* [X] *Saknade värden* (minikapitel) *(`null` och `undefined` i data, `??` och skillnaden mot eller-operatorn, `?.`)*
+* Kap. 24–35 och en sammanfattning återstår, se *Kapitlen i Del II* nedan.
 
 **Del III – Fördjupning**
 *(fristående kapitel utanför kurserna, och kapitel som väntar på att gå upp i Del II)*
@@ -142,7 +143,7 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 ## Kapitlen i Del II
 
-> **Beslutad plan, december 2026.** Kap. 19–22 är skrivna. Kapitelnamnen är arbetsnamn.
+> **Beslutad plan, december 2026.** Kap. 19–23 är skrivna. Kapitelnamnen är arbetsnamn.
 
 Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (kursiv stil) för enstaka verktyg. De tidigare planerade kapitlen om objekt, klasser, formulär och API:er rymde för många nya idéer för budgeten på 2 500 ord och är därför delade. Ordningen inom varje vecka följer laborationerna i `schedule.json`.
 
@@ -152,7 +153,7 @@ Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (
 | 20 | Skapa och ta bort element | 2 | lab 2a, 2c | Klart |
 | 21 | Hitta rätt element: `closest` och `dataset` | 2 | lab 2b, 2c | Klart |
 | 22 | Objekt som data | 3 | lab 3a | Klart |
-| 23 | *Saknade värden* | 3 | lab 3b | Nytt |
+| 23 | *Saknade värden* | 3 | lab 3b | Klart |
 | 24 | Spara data: `localStorage` och JSON | 3 | lab 3c–3e, uppgift 2 | Nytt |
 | 25 | Hämta data med `fetch` | 4 | lab 4a | Nytt |
 | 26 | Felhantering | 4 | lab 4b, avsnitt 1–4 | Nytt |

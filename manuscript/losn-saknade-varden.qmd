@@ -1,0 +1,84 @@
+---
+losningar-till: kap-saknade-varden.qmd
+---
+
+# Kapitel 23: Saknade värden {.unnumbered}
+
+Lösningar till övningarna i kapitel [-@sec-saknade-varden].
+
+## Övning – Förutsäg resultaten
+
+1. `0`. Noll är ett riktigt värde.
+2. `"Inte spelad"`. `0` är falsy, så `||` byter ut det. Hemmalaget har spelat, men inte gjort mål.
+3. `"Domare saknas"`
+4. `""`. Den tomma strängen är inte ett saknat värde.
+5. `undefined`. `match.referee` är `null`, och `?.` stannar där.
+6. *Fel:* `Cannot read properties of null (reading 'name')`. `??` hjälper inte, eftersom programmet stannar innan den vänstra sidan är uträknad.
+7. `"Inga målskyttar"`. Egenskapen `scorers` finns inte.
+8. `0`. `match.goals` finns, men har ingen egenskap `penalties`.
+
+## Övning – Hitta felen
+
+- **A.** Ger `"Färg: undefined"`. Templatesträngen är alltid ett värde, så `??` byter aldrig ut den. Sätt reserven inuti: `` `Färg: ${ad.color ?? "okänd"}` ``.
+- **B.** Ger `NaN`. `+` räknas ut först, `undefined + 1` blir `NaN`, och `NaN` är inte ett saknat värde. Skriv `(ad.views ?? 0) + 1`.
+- **C.** Ger ett felmeddelande: `Cannot read properties of undefined (reading 'city')`. `?.` skyddar `ad.seller`, som finns. Det är `address` som saknas, så frågetecknet ska stå efter den: `ad.seller.address?.city ?? "Ingen adress"`. Kan också säljaren saknas behövs båda: `ad.seller?.address?.city`.
+- **D.** Ger `"? kr"`, eftersom `0` är falsy. Skriv `` `${ad.price ?? "?"} kr` ``.
+
+## Övning – Förklara koden
+
+1. Den ger radnumret för en bokad plats, eller texten *Fri placering* om bokningen inte har någon rad.
+2. `0`, `"Fri placering"` och `"Fri placering"`.
+3. `??` och `?.` ersätter båda `if`-satserna:
+
+    ```javascript
+    function describeSeat(booking) {
+        return booking.seat?.row ?? "Fri placering";
+    }
+    ```
+
+4. Båda stannar med `Cannot read properties of undefined (reading 'seat')`. Det är bra om funktionen alltid ska få en bokning. Då har något gått fel där den anropas, och felmeddelandet visar det. Med `booking?.seat?.row` hade svaret blivit *Fri placering* för en bokning som inte finns.
+
+## Övning – Annonserna
+
+1. Två annonser visas: `Cykel, 900 kr, Hanna i Växjö` och `Krukväxt, 0 kr, Olle i undefined`. Vid tältet stannar programmet med `Cannot read properties of null (reading 'name')`, eftersom `seller` är `null`. Skridskorna visas därför inte heller.
+2. Säljaren kan saknas helt, och ortens egenskap kan saknas hos en säljare som finns:
+
+    ```javascript
+    function describeAd(ad) {
+        const name = ad.seller?.name ?? "okänd säljare";
+        const city = ad.seller?.city ?? "okänd ort";
+        return `${ad.title}, ${ad.price} kr, ${name} i ${city}`;
+    }
+    ```
+
+3. `??` räcker inte, eftersom det finns tre fall och noll är ett riktigt värde. En egen funktion håller isär dem:
+
+    ```javascript
+    function describePrice(price) {
+        if (price === 0) {
+            return "Skänkes";
+        }
+        if (price === null || price === undefined) {
+            return "Pris ej angivet";
+        }
+        return `${price} kr`;
+    }
+    ```
+
+    Anropa den i `describeAd` med `${describePrice(ad.price)}` i stället för `${ad.price} kr`.
+
+4. Storleken ska bara nämnas när den finns, så här passar en `if`-sats bättre än `??`. Hela funktionen blir:
+
+    ```javascript
+    function describeAd(ad) {
+        const name = ad.seller?.name ?? "okänd säljare";
+        const city = ad.seller?.city ?? "okänd ort";
+        let text = `${ad.title}, ${describePrice(ad.price)}, ${name} i ${city}`;
+
+        const firstSize = ad.sizes?.[0];
+        if (firstSize !== undefined) {
+            text += `, storlek ${firstSize}`;
+        }
+        return text;
+    }
+    ```

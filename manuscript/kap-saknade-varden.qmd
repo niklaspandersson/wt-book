@@ -1,0 +1,194 @@
+# Saknade värden {#sec-saknade-varden}
+
+Här lär du dig två operatorer för data som inte är komplett: `??` och `?.`. I nästan all data saknas något någonstans. En annons har ingen beskrivning, en kund har inte uppgett sitt telefonnummer.
+
+Ett värde räknas som **saknat** när det är `null` eller `undefined`. `undefined` får du när en egenskap inte finns. `null` har någon skrivit in med avsikt, för att visa att det inte finns något värde. Prova exemplen i konsolen. De använder en annons från en köp- och säljsida:
+
+```javascript
+const ad = {
+    title: "Soffbord",
+    price: 0,
+    description: "",
+    size: null,
+    seller: { name: "Hanna", phone: null }
+};
+
+ad.size;    // null – säljaren har lämnat fältet tomt
+ad.color;   // undefined – egenskapen finns inte
+```
+
+## `??` – ett värde i reserv
+
+Operatorn [`??`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) ger värdet till vänster, om det finns. Är det `null` eller `undefined` ger den värdet till höger:
+
+```javascript
+ad.title ?? "Utan titel";      // "Soffbord"
+ad.size ?? "Okänd storlek";    // "Okänd storlek"
+ad.color ?? "Okänd färg";      // "Okänd färg"
+```
+
+Det är samma sak som en `if`-sats som jämför med både `null` och `undefined`. `ad` ändras inte, så `ad.size` är fortfarande `null` efteråt.
+
+Noll, den tomma strängen och `false` är riktiga värden, och `??` behåller dem:
+
+```javascript
+ad.price ?? "Pris saknas";           // 0 – bordet skänks bort
+ad.description ?? "Ingen beskrivning";   // "" – en tom text är också en text
+```
+
+### Skillnaden mot `||`
+
+I äldre kod används ofta `||` på samma sätt. Den ger värdet till höger när det vänstra är *falsy* (kapitel [-@sec-booleska]), och dit hör även `0`, `""` och `false`:
+
+```javascript
+ad.price || "Pris saknas";   // "Pris saknas" – fel, priset är 0
+ad.price ?? "Pris saknas";   // 0
+```
+
+Använd `??` när bara saknade värden ska bytas ut.
+
+## `?.` – stanna när något saknas
+
+Att läsa en egenskap på `null` eller `undefined` stoppar programmet (kapitel [-@sec-objekt-data]). Operatorn [`?.`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining) kontrollerar värdet till vänster först. Saknas det blir hela uttrycket `undefined`, utan felmeddelande:
+
+```javascript
+ad.seller?.name;      // "Hanna"
+ad.delivery?.price;   // undefined
+ad.delivery.price;    // TypeError: Cannot read properties of undefined (reading 'price')
+```
+
+`?.` skyddar det som står *före* frågetecknet. Skriv den där värdet kan saknas, inte på varje punkt. Ska det alltid finnas en annons räcker `ad.delivery?.price`. Med `ad?.delivery?.price` får du bara `undefined` om annonsen saknas av misstag, i stället för ett felmeddelande som visar var det gick fel.
+
+För ett index eller ett namn i en variabel skrivs `?.` före hakparentesen:
+
+```javascript
+ad.images?.[0];   // undefined – annonsen har inga bilder
+```
+
+## Tillsammans
+
+`?.` ger `undefined` när något saknas på vägen, och `??` byter ut `undefined`. Därför används de ofta ihop:
+
+```javascript
+ad.delivery?.price ?? "Hämtas av köparen";   // "Hämtas av köparen"
+ad.seller?.phone ?? "Inget nummer";          // "Inget nummer"
+```
+
+::: {.callout-important}
+## Två fällor
+
+**Templatesträngen är aldrig tom.** `` `${ad.size} cm` ?? "Okänd storlek" `` ger `"null cm"`. Strängen är ett värde, även när det som sattes in i den saknades. Kontrollera det enskilda värdet i stället: `` `Storlek: ${ad.size ?? "okänd"}` ``.
+
+**Räkneordningen.** `+` räknas ut före `??`, så `ad.views ?? 0 + 1` betyder `ad.views ?? (0 + 1)`. Sätt parenteser runt värdet med reserv: `(ad.views ?? 0) + 1`.
+:::
+
+## På MDN
+
+| Sida | Innehåll |
+|---|---|
+| [Nullish coalescing operator (`??`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing) | `??`, och jämförelsen med eller-operatorn |
+| [Optional chaining (`?.`)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining) | `?.` med egenskaper, hakparenteser och metoder |
+| [`null`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null) | `null`, och skillnaden mot `undefined` |
+
+---
+
+## Övningar
+
+Gör de tre första övningarna i konsolen. Förutsäg först, och kontrollera sedan.
+
+::: {.callout-note}
+## Övning – Förutsäg resultaten
+
+```javascript
+const match = {
+    home: "Myran",
+    away: "Humlan",
+    goals: { home: 0, away: 2 },
+    referee: null,
+    notes: ""
+};
+```
+
+Vad ger uttrycken? Skriv *fel* om det blir ett felmeddelande.
+
+1. `match.goals.home ?? "Inte spelad"`
+2. `match.goals.home || "Inte spelad"`
+3. `match.referee ?? "Domare saknas"`
+4. `match.notes ?? "Inga anteckningar"`
+5. `match.referee?.name`
+6. `match.referee.name ?? "Domare saknas"`
+7. `match.scorers?.[0] ?? "Inga målskyttar"`
+8. `match.goals?.penalties ?? 0`
+:::
+
+::: {.callout-note}
+## Övning – Hitta felen
+
+Använd objektet `ad` från kapitlets början. Varje rad ger fel resultat eller ett felmeddelande. Förklara varför och rätta den.
+
+```javascript
+// A – ska ge "Färg: okänd"
+`Färg: ${ad.color}` ?? "Färg: okänd";
+
+// B – ska ge 1, för den första visningen
+ad.views + 1 ?? 1;
+
+// C – ska ge "Ingen adress"
+ad.seller?.address.city ?? "Ingen adress";
+
+// D – ska ge "0 kr"
+`${ad.price || "?"} kr`;
+```
+:::
+
+::: {.callout-note}
+## Övning – Förklara koden
+
+```javascript
+function describeSeat(booking) {
+    if (booking.seat === null || booking.seat === undefined) {
+        return "Fri placering";
+    }
+    if (booking.seat.row === null || booking.seat.row === undefined) {
+        return "Fri placering";
+    }
+    return booking.seat.row;
+}
+```
+
+1. Beskriv med en mening vad funktionen gör.
+2. Vad returnerar den för `{ seat: { row: 0 } }`, `{ seat: {} }` och `{}`?
+3. Skriv om funktionen så att kroppen bara är en rad.
+4. Vad händer i båda versionerna om `booking` är `undefined`? Är det bra eller dåligt?
+:::
+
+::: {.callout-note}
+## Övning – Annonserna
+
+Gör en ny mapp, `kap23`, med en `index.html` som laddar `main.js` som modul och har en tom lista, `<ul id="ads"></ul>`. Lägg den här koden i `main.js`:
+
+```javascript
+const ads = [
+    { title: "Cykel", price: 900, seller: { name: "Hanna", city: "Växjö" } },
+    { title: "Krukväxt", price: 0, seller: { name: "Olle" } },
+    { title: "Tält", price: null, seller: null },
+    { title: "Skridskor", seller: { name: "Yasmin", city: "Alvesta" }, sizes: ["38", "39"] }
+];
+
+function describeAd(ad) {
+    return `${ad.title}, ${ad.price} kr, ${ad.seller.name} i ${ad.seller.city}`;
+}
+
+const adList = document.querySelector("#ads");
+for (const ad of ads) {
+    const item = document.createElement("li");
+    item.textContent = describeAd(ad);
+    adList.append(item);
+}
+```
+
+1. Vilka annonser visas, och vad står det i dem? Vid vilken annons stannar programmet, och varför?
+2. Ändra `describeAd` så att alla fyra visas, med *okänd säljare* och *okänd ort* när uppgifterna saknas.
+3. Visa priset som `900 kr`, `Skänkes` när det är noll och `Pris ej angivet` när det saknas. Räcker `??`?
+4. Visa också den första storleken, om annonsen har några.
+:::
