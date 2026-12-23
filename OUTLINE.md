@@ -160,7 +160,7 @@ Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (
 | 29 | Inkapsling | 5 | lab 5d, uppgift 3 | `kap-oop.qmd` |
 | 30 | Formulärfält | 6 | lab 6a, 6b | Nytt, med material från Del I (ATT-GORA.md) |
 | 31 | *Söka och filtrera* | 6 | lab 6c, 6d | Nytt |
-| 32 | Skicka och validera formulär | 6 | lab 4b, avsnitt 5–6, slutuppgiften | Nytt, med `preventDefault` ur `kap-handelser-djupet.qmd` |
+| 32 | Skicka och validera formulär | 6 | valideringslabben (nu lab 4b, avsnitt 5–6), slutuppgiften | Nytt, med `preventDefault` ur `kap-handelser-djupet.qmd` |
 | 33 | Webb-API:er | 7 | lab 7a, slutuppgiften | Nytt |
 | 34 | *Använda ett bibliotek* | 7 | lab 7b | Nytt |
 | 35 | Optimering, SEO och webbprestanda | 8 | lab 8a | Nytt |
@@ -176,7 +176,7 @@ Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (
 - **27 *Omvandla arrayer med `map`*.** Från loop till `map`, att funktionen anropas en gång per element, kort pilfunktion utan klamrar och `return`, från hämtad data till element.
 - **28 Objekt med metoder och klasser.** Metoder och `this` i ett objekt, `class`, `constructor`, `new`, standardvärden för parametrar, metoder som ändrar tillståndet, instanser i en array, en metod som skapar och uppdaterar objektets element, `this` i en lyssnare. Löst exempel med ett element per instans (inte en match, det är uppgift 3).
 - **29 Inkapsling.** Privata fält, getters, setters. En setter kontrollerar värdet och kastar ett fel (kap. 26) om det är ogiltigt.
-- **30 Formulärfält.** `label`, fälttyperna, `value` och `checked`, `input` mot `change`, `<select>`, radioknappar, reglage, att `value` alltid är text. Löst exempel: en förhandsvisning som ändras medan man skriver.
+- **30 Formulärfält.** Att läsa fält med JavaScript; HTML-elementen är kända från Webbteknik 1. `value` och `checked`, `input` mot `change`, `<select>`, radioknappar, reglage, att `value` alltid är text. Löst exempel: en förhandsvisning som ändras medan man skriver.
 - **31 *Söka och filtrera*.** `find` (som kan ge `undefined`), `filter` (som alltid ger en array), ett id från en `<select>` som text mot ett id som tal, flera villkor samtidigt, rita om listan.
 - **32 Skicka och validera formulär.** `submit` och `preventDefault`, valideringsattributen och `validity`, egna kontroller som kastar fel (kap. 26), felmeddelanden vid fältet, datumfält och dagens datum.
 - **33 Webb-API:er.** Förfrågan och svar, statuskoder, metoderna `GET` och `POST` och vad REST betyder, adressens delar, `URLSearchParams` för att både bygga en adress och läsa sidans egen (`location.search`), att läsa ett API:s dokumentation, API-nycklar, data utifrån, laddar-, fel- och tomt läge. Löst exempel: en sökning mot ett öppet API (inte TVMaze, det är lab 7a).
@@ -196,6 +196,22 @@ Slutuppgiften kräver två saker som varken laborationerna eller de tidigare pla
 - **`await` före `.then()`.** `.then()` blir ett kort avsnitt för att kunna läsa andras kod. Lab 4a börjar med `.then()` och behöver anpassas.
 - **`map` i vecka 4,** efter `fetch` och felhanteringen: hämta data, hantera det som går fel, omvandla datan och visa den. JSON stannar i vecka 3.
 - **Felhantering är ett eget, vanligt kapitel i vecka 4,** med `try`, `catch` och `throw` tillsammans. Klasser kommer först i vecka 5, så `throw` lärs ut i funktioner, till exempel en som kastar ett fel när `response.ok` är `false`. Setters som kastar fel kommer i kap. 29 och formulär i kap. 32.
+
+### Arbetsbelastning
+
+Timmar för kapitlen och laborationerna, utan föreläsningar, inlämningsuppgifter och laborationernas utmaningar (cirka 5 timmar till). Siffrorna är uppskattningar utifrån längd, antal övningar och mängden kod som ska skrivas, inte uppmätta tider. Kap. 22–35 är inte skrivna och räknas efter kap. 19–21. Laborationerna i vecka 3, 4 och 6 räknas som om de vore omarbetade enligt kurssidans `ATT-GORA.md`. Som de ser ut nu tar vecka 3 cirka 16,5 timmar och vecka 6 cirka 17,5.
+
+| Vecka | Kapitel och läsning | h | Laborationer | h | Summa |
+|---|---|---|---|---|---|
+| 1 | 19 (3,5), Pro Git kap. 1–2 (3) | 6,5 | 1a–1e | 8 | **14,5** |
+| 2 | 20 (3,5), 21 (3,5) | 7 | 2a–2c | 5 | **12** |
+| 3 | 22 (3,5), 23 (1,5), 24 (4) | 9 | 3a–3c, 3d och 3e ihop | 6,5 | **15,5** |
+| 4 | 25 (4,5), 26 (3,5), 27 (1,5) | 9,5 | 4a, 4b avsnitt 1–4, 3f | 5 | **14,5** |
+| 5 | 28 (4,5), 29 (2,5) | 7 | 5a–5d | 6,5 | **13,5** |
+| 6 | 30 (2,5), 31 (1,5), 32 (3,5) | 7,5 | 6a, 6b, 6c och 6d ihop, valideringslabben | 6,5 | **14** |
+| 7 | 33 (4), 34 (1) | 5 | 7a, 7b | 5 | **10** |
+| 8 | 35 (3), sammanfattning (1) | 4 | 8a, 8b | 4 | **8** |
+| | | 55,5 | | 46,5 | **102** |
 
 ### Arbetsordning
 
