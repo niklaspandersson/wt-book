@@ -46,9 +46,9 @@ Kapitlen för Webbteknik 3 och deras veckor står i OUTLINE.md (*Kapitlen i Del 
 
 - **`kap-animationer.qmd`** kommer troligen inte med i första upplagan. Kapitlet är inte granskat mot mallen. Tas det bort, ta bort det ur kapitellistan i `_quarto.yml`.
 - **`kap-handelser-djupet.qmd` upplöses.** Bubbling och delegering finns i kap. 17. `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta. Ta bort kapitlet ur `_quarto.yml` när det är gjort.
-- **`kap-objekt.qmd` delas upp.** Dataavsnitten (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, referenser) blir *Objekt som data* (vecka 3), tillsammans med `?.`, `??` och `map`. *Egna metoder* med `this` flyttar till *Klasser* (vecka 5). Vid omskrivningen gäller också de gamla anmärkningarna: rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*; i *Vad säger felet?* är snutt B (`pong`) ett stavfel och A (`lag[2]`) upprepar kap. 14; *Egna sidor* ska ge stegen på plats i kortform.
+- **`kap-objekt.qmd` delas upp.** Dataavsnitten (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, referenser) blir *Objekt som data* (vecka 3), `?.` och `??` blir ett minikapitel i samma vecka och `map` ett i vecka 4. *Egna metoder* med `this` flyttar till *Objekt med metoder och klasser* (vecka 5). Vid omskrivningen gäller också de gamla anmärkningarna: rubriken *Ett löst exempel: kiosken* ska bli bara *Kiosken*; i *Vad säger felet?* är snutt B (`pong`) ett stavfel och A (`lag[2]`) upprepar kap. 14; *Egna sidor* ska ge stegen på plats i kortform.
 - **Delarnas namn** (*Interaktiva webbsidor*, *Datadrivna webbsidor*, *Fördjupning*) är arbetsnamn. Bestäm dem innan boken publiceras för kursen.
-- **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation. Rätta när kapitlet går upp i *Klasser*.
+- **`kap-arv.qmd`, rad 692, 697, 719 och 724:** `if`-satser utan klamrar, mot bokens egen rekommendation. Rätta när kapitlet ses över.
 
 ## Kurssidan för Webbteknik 3
 
@@ -58,7 +58,7 @@ Kurssidan (repot `coursesite`, monterat i `/workspaces/coursesite`) och boken up
 
 Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen del av boken använder det i dag.
 
-- ***Formulär och validering*** (Del II, Webbteknik 3), flyttat ur Del I i november 2026:
+- ***Formulärfält*** och ***Skicka och validera formulär*** (Del II, Webbteknik 3), flyttat ur Del I i november 2026:
   - händelserna `input` och `change`, `<select>` och kryssrutor med `checked`. Avsnitten finns i `kap09-handelser.qmd` i commit `138d256`;
   - övningarna *Spegla texten* (`kap09-handelser.qmd`) och *Live-sökning* (`kap17-manga-element.qmd`), med lösningar, i samma commit;
   - att `.value` läses i `keydown` innan det nya tecknet har kommit in i fältet, om formulärkapitlet tar upp tangenter i textfält;
@@ -67,7 +67,7 @@ Det här togs bort ur Del I och ska tas upp om och när kapitlet skrivs. Ingen d
 - ***Funktioner på djupet*** (Del III):
   - funktionsuttryck (`const f = function (…) { … }`) och skillnaden i hoisting mot deklarationer;
   - standardvärden för parametrar (förklaras redan i en mening i `kap-oop.qmd`);
-  - att en metod skriven som pilfunktion saknar eget `this` (kapitlet *Objekt* säger det i en mening; flyttar med metoderna till *Klasser*).
+  - att en metod skriven som pilfunktion saknar eget `this` (kapitlet *Objekt* säger det i en mening; flyttar med metoderna till *Objekt med metoder och klasser*).
 - ***Felhantering och robusthet***, eller fetch- och API-kapitlen:
   - kortslutning, att `&&` och `||` returnerar operander, och `värde || standard` med fallgropen `0 || 10`;
   - `??` och `?.` tas upp i *Objekt som data* (Webbteknik 3, vecka 3). Kortslutningen ovan kan jämföras med `??` där;

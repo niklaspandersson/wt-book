@@ -26,21 +26,15 @@
 * [X] Moduler *(skriptfiler, `type="module"`, Live Server, `export`/`import`, eget scope, default-export, `as` och `* as`, körordning, felmeddelanden, evenemangstipset som löst exempel; engelska namn från och med detta kapitel)*
 * [X] Skapa och ta bort element *(förälder, barn och syskon, `createElement`, `append`/`prepend`/`before`/`after`, flytta element, `remove`, strukturer med `createElement` eller `innerHTML`, regeln för data, `querySelector` på ett element, funktioner som returnerar element, rita ut en array, låtönskningarna som löst exempel)*
 * [X] Hitta rätt element: `closest` och `dataset` *(`parentElement`, `children`, syskon, `closest`, `dataset`, delegering med `closest` och för skapade element, omröstningen som löst exempel)*
-* Objekt som data *(vecka 3)*
-* JSON och webblagring *(vecka 3)*
-* Asynkron JavaScript och fetch *(vecka 4)*
-* Klasser *(vecka 5)*
-* Söka och filtrera: `find` och `filter` *(vecka 6)*
-* Formulär och validering *(vecka 6)*
-* HTTP, REST och webb-API:er *(vecka 7)*
-* Optimering, SEO och webbprestanda *(vecka 8)*
+* Kap. 22–35 och en sammanfattning återstår, se *Kapitlen i Del II* nedan.
 
 **Del III – Fördjupning**
 *(fristående kapitel utanför kurserna, och kapitel som väntar på att gå upp i Del II)*
 
-* [X] Objekt *(delas upp: dataavsnitten blir* Objekt som data*, metoderna och `this` flyttar till* Klasser*)*
-* [X] Objektorienterad programmering och Arv och polymorfism *(går upp i* Klasser*)*
-* [X] Destructuring och spread *(blir korta avsnitt där det behövs)*
+* [X] Objekt *(delas upp: dataavsnitten blir* Objekt som data*, metoderna och `this` flyttar till* Objekt med metoder och klasser*)*
+* [X] Objektorienterad programmering *(går upp i kap. 28 och 29)*
+* [X] Arv och polymorfism *(stannar här som valfritt kapitel)*
+* [X] Destructuring och spread *(stannar här som valfritt kapitel)*
 * [X] Händelser på djupet *(upplöses, se nedan)*
 * [X] Drag and drop
 * [X] Javascript och media: bilder, ljud och video
@@ -109,11 +103,11 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 |---|---|---|---|
 | 1 | Strukturering av kod | Moduler (med lokal webbserver); Git läses i Pro Git | |
 | 2 | DOM-manipulation | Skapa och ta bort element, Hitta rätt element: `closest` och `dataset` | |
-| 3 | Strukturering av data | Objekt som data, JSON och webblagring | **1:** uppgift 1 |
-| 4 | Asynkron kommunikation | Asynkron JavaScript och fetch | **2:** uppgift 2 |
-| 5 | Objektorienterad programmering | Klasser | |
-| 6 | Formulär, sökning och validering | Formulär och validering, Söka och filtrera | |
-| 7 | API och webbtjänster | HTTP, REST och webb-API:er | **3:** uppgift 3 |
+| 3 | Strukturering av data | Objekt som data, *Saknade värden*, Spara data: `localStorage` och JSON | **1:** uppgift 1 |
+| 4 | Asynkron kommunikation | Hämta data med `fetch`, Felhantering, *Omvandla arrayer med `map`* | **2:** uppgift 2 |
+| 5 | Objektorienterad programmering | Objekt med metoder och klasser, Inkapsling | |
+| 6 | Formulär, sökning och validering | Formulärfält, *Söka och filtrera*, Skicka och validera formulär | |
+| 7 | API och webbtjänster | Webb-API:er, *Använda ett bibliotek* | **3:** uppgift 3 |
 | 8 | Optimering och SEO | Optimering, SEO och webbprestanda; revert och reset läses i Pro Git | |
 | 9 | Eget arbete med slutuppgiften | | |
 | 10 | Examination | | **4** |
@@ -122,8 +116,8 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 - *DOM före data.* Uppgift 1 (deadline vecka 3) kräver att navigering och kort genereras med JavaScript från data, så att skapa element kommer i vecka 2. Att lagra en lista i `localStorage` och att visa hämtad data förutsätter också att sidan kan byggas från data.
 - *JSON före fetch.* `JSON.parse` och `JSON.stringify` lärs med `localStorage`, utan nätverk och utan asynkron kod – en ny idé i taget. Uppgift 2 (kundvagn i `localStorage`, deadline vecka 4) behöver det i vecka 3.
-- *`map` och `??`/`?.` i vecka 3,* tillsammans med objekt och egenskaper som de oftast används med. *`find` och `filter` i vecka 6,* där formulär för sökning och filtrering ger dem en naturlig tillämpning (ett sökfält, en `<select>` vars `value` är ett id). Uppgift 2 kommer före `find`; att hitta en vara i kundvagnen görs med en `for...of`-loop från Webbteknik 2.
-- *Fetch får en egen vecka* eftersom det är kursens svåraste moment, med `try`/`catch` som felhantering. `throw` och egna fel kommer i vecka 6, där valideringen i en klass behöver dem.
+- *`??` och `?.` i vecka 3,* tillsammans med objekt och egenskaper som de oftast används med. *`map` i vecka 4,* där den omvandlar hämtad data till element. *`find` och `filter` i vecka 6,* där formulär för sökning och filtrering ger dem en naturlig tillämpning (ett sökfält, en `<select>` vars `value` är ett id). Uppgift 2 kommer före `find`; att hitta en vara i kundvagnen görs med en `for...of`-loop från Webbteknik 2.
+- *Fetch och felhantering i samma vecka.* `fetch` är kursens svåraste moment, och hämtningar är det första i kursen som kan misslyckas utan att koden är fel. Därför lärs `try`, `catch` och `throw` ut där. Veckans tredje kapitel, `map`, är ett minikapitel.
 - *`this` hör till klasserna,* inte till objektkapitlet. Metoder i objektlitteraler är ett kort steg på vägen till klasser.
 - *Uppgift 3* (turneringsgeneratorn: moduler, fetch av JSON, en klass med privata fält och getters, `map`, `??`) har allt den behöver efter vecka 5.
 
@@ -131,11 +125,11 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 | Moment | Kapitel |
 |---|---|
-| Strukturering av kod och data i objekt | Moduler, Objekt som data, Klasser |
+| Strukturering av kod och data i objekt | Moduler, Objekt som data, Objekt med metoder och klasser, Inkapsling |
 | DOM-manipulering | Skapa och ta bort element, Hitta rätt element: `closest` och `dataset` |
-| XML och JSON | JSON och webblagring (XML som avsnitt) |
-| Asynkron kommunikation, AJAX | Asynkron JavaScript och fetch |
-| API-programmering | HTTP, REST och webb-API:er |
+| XML och JSON | Spara data: `localStorage` och JSON (XML som avsnitt) |
+| Asynkron kommunikation, AJAX | Hämta data med `fetch` |
+| API-programmering | Webb-API:er, *Använda ett bibliotek* |
 | Optimering, SEO, WPO, analys av användning | Optimering, SEO och webbprestanda |
 | Lokal webbserver | Moduler (avsnittet *Lokal utvecklingsserver*), fetch-kapitlet |
 
@@ -147,30 +141,76 @@ Att använda funktioner och Din kod möter webbsidan läses samma vecka, liksom 
 
 ## Kapitlen i Del II
 
-| Föreslaget kapitel | Vecka | Bygger på | Arbete |
-|---|---|---|---|
-| Moduler | 1 | `kap-moduler.qmd` | Omskrivning (inleder Del II: skriptfiler, `type="module"`, Live Server, engelska namn) |
-| Skapa och ta bort element | 2 | `kap-skapa-element.qmd` | Klart (`textContent` och `createElement` för data, `innerHTML` bara för egen HTML) |
-| Hitta rätt element: `closest` och `dataset` | 2 | `kap-dom-traversering.qmd` | Klart (`closest` och `dataset` med delegering på skapade element, som bygger vidare på kap. 17) |
-| Objekt som data | 3 | `kap-objekt.qmd` (dataavsnitten) | Omskrivning (nästlade objekt, hakparentesnotation, *Cannot read properties of undefined*, `?.` och `??`, referenser, `map`) |
-| JSON och webblagring | 3 | – | Nytt (med XML-avsnitt; `JSON.parse` ger alltid ett nytt objekt) |
-| Asynkron JavaScript och fetch | 4 | – | Nytt (med `try`/`catch`) |
-| Klasser | 5 | `kap-oop.qmd` + `kap-arv.qmd` + metoderna och `this` ur `kap-objekt.qmd` | Sammanslagning (arv som avsnitt) |
-| Formulär och validering | 6 | – | Nytt (`input`, `change`, `<select>`, kryssrutor, submit, `preventDefault`, `throw`; material från Del I i ATT-GORA.md) |
-| Söka och filtrera: `find` och `filter` | 6 | – | Nytt, kort kapitel före formulärkapitlet (eller avsnitt i det) |
-| HTTP, REST och webb-API:er | 7 | – | Nytt (`URLSearchParams`, Leaflet som exempel på ett bibliotek, `textContent` för data utifrån) |
-| Optimering, SEO och webbprestanda | 8 | – | Nytt (Lighthouse) |
+> **Beslutad plan, december 2026.** Kap. 19–21 är skrivna. Kapitelnamnen är arbetsnamn.
+
+Del II byggs som Del I: vanliga kapitel för de stora idéerna och minikapitel (kursiv stil) för enstaka verktyg. De tidigare planerade kapitlen om objekt, klasser, formulär och API:er rymde för många nya idéer för budgeten på 2 500 ord och är därför delade. Ordningen inom varje vecka följer laborationerna i `schedule.json`.
+
+| Kap. | Kapitel | Vecka | Förbereder | Underlag |
+|---|---|---|---|---|
+| 19 | Moduler | 1 | lab 1a | Klart |
+| 20 | Skapa och ta bort element | 2 | lab 2a, 2c | Klart |
+| 21 | Hitta rätt element: `closest` och `dataset` | 2 | lab 2b, 2c | Klart |
+| 22 | Objekt som data | 3 | lab 3a | Dataavsnitten i `kap-objekt.qmd` |
+| 23 | *Saknade värden* | 3 | lab 3b | Nytt |
+| 24 | Spara data: `localStorage` och JSON | 3 | lab 3c–3e, uppgift 2 | Nytt |
+| 25 | Hämta data med `fetch` | 4 | lab 4a | Nytt |
+| 26 | Felhantering | 4 | lab 4b, avsnitt 1–4 | Nytt |
+| 27 | *Omvandla arrayer med `map`* | 4 | lab 3f, uppgift 3 | Nytt |
+| 28 | Objekt med metoder och klasser | 5 | lab 5a–5c, uppgift 3 | `kap-oop.qmd` och metoderna i `kap-objekt.qmd` |
+| 29 | Inkapsling | 5 | lab 5d, uppgift 3 | `kap-oop.qmd` |
+| 30 | Formulärfält | 6 | lab 6a, 6b | Nytt, med material från Del I (ATT-GORA.md) |
+| 31 | *Söka och filtrera* | 6 | lab 6c, 6d | Nytt |
+| 32 | Skicka och validera formulär | 6 | lab 4b, avsnitt 5–6, slutuppgiften | Nytt, med `preventDefault` ur `kap-handelser-djupet.qmd` |
+| 33 | Webb-API:er | 7 | lab 7a, slutuppgiften | Nytt |
+| 34 | *Använda ett bibliotek* | 7 | lab 7b | Nytt |
+| 35 | Optimering, SEO och webbprestanda | 8 | lab 8a | Nytt |
+| – | Sammanfattning av Del II | 8 | repetition inför slutuppgift och tentamen | Nytt, kort, som i Del I |
+
+### Innehåll
+
+- **22 Objekt som data.** Nästlade objekt och arrayer, hakparentesnotation med namnet i en variabel, `for...in`, två namn för samma objekt (pilmodellen), objekt som argument, *Cannot read properties of undefined*. Löst exempel: visa ett nästlat objekt på sidan.
+- **23 *Saknade värden*.** `null` och `undefined` i data, `??`, `?.`. Egen fallgrop: `??` och `||` behandlar `0` och `""` olika.
+- **24 Spara data: `localStorage` och JSON.** `setItem`, `getItem`, `removeItem`, att allt sparas som text, JSON-formatet, `JSON.stringify` och `JSON.parse` (som ger ett nytt objekt, jämför kap. 22), första besöket då `getItem` ger `null`, att utforma en datastruktur. XML som kort avsnitt. Löst exempel: en lista som överlever en omladdning (inte en kundvagn, det är uppgift 2).
+- **25 Hämta data med `fetch`.** I vilken ordning koden körs (utgår från `setTimeout`, kap. 18), löften, `await`, `async`-funktioner som alltid ger ett löfte, `response.json()`, `response.ok` och 404. `.then()` som ett kort avsnitt för att kunna läsa andras kod. Löst exempel: hämta en JSON-fil och rita ut den. Kursens svåraste kapitel: bara en ny idé per avsnitt, med spårtabell över körordningen.
+- **26 Felhantering.** Vad som händer när ett fel inte fångas, felobjektets `name` och `message`, `try` och `catch` och vad som hoppas över, `throw new Error` i en funktion och hur felet går vidare till den som anropade, när en funktion ska kasta ett fel och när den ska returnera ett värde, fel i asynkron kod (nätverksfel, `response.ok`, `JSON.parse` på trasig text), meddelanden till användaren på sidan. `finally` som *Bra att veta*. Fallgropar: ett glömt `await` gör att felet inte fångas, och ett tomt `catch` döljer det. Löst exempel: en hämtning som visar data, ett begripligt fel eller ett tomt läge.
+- **27 *Omvandla arrayer med `map`*.** Från loop till `map`, att funktionen anropas en gång per element, kort pilfunktion utan klamrar och `return`, från hämtad data till element.
+- **28 Objekt med metoder och klasser.** Metoder och `this` i ett objekt, `class`, `constructor`, `new`, standardvärden för parametrar, metoder som ändrar tillståndet, instanser i en array, en metod som skapar och uppdaterar objektets element, `this` i en lyssnare. Löst exempel med ett element per instans (inte en match, det är uppgift 3).
+- **29 Inkapsling.** Privata fält, getters, setters. En setter kontrollerar värdet och kastar ett fel (kap. 26) om det är ogiltigt.
+- **30 Formulärfält.** `label`, fälttyperna, `value` och `checked`, `input` mot `change`, `<select>`, radioknappar, reglage, att `value` alltid är text. Löst exempel: en förhandsvisning som ändras medan man skriver.
+- **31 *Söka och filtrera*.** `find` (som kan ge `undefined`), `filter` (som alltid ger en array), ett id från en `<select>` som text mot ett id som tal, flera villkor samtidigt, rita om listan.
+- **32 Skicka och validera formulär.** `submit` och `preventDefault`, valideringsattributen och `validity`, egna kontroller som kastar fel (kap. 26), felmeddelanden vid fältet, datumfält och dagens datum.
+- **33 Webb-API:er.** Förfrågan och svar, statuskoder, metoderna `GET` och `POST` och vad REST betyder, adressens delar, `URLSearchParams` för att både bygga en adress och läsa sidans egen (`location.search`), att läsa ett API:s dokumentation, API-nycklar, data utifrån, laddar-, fel- och tomt läge. Löst exempel: en sökning mot ett öppet API (inte TVMaze, det är lab 7a).
+- **34 *Använda ett bibliotek*.** Vad ett bibliotek är, att länka in det, att läsa dess dokumentation, en karta med markörer i Leaflet.
+- **35 Optimering, SEO och webbprestanda.** Hur en sökmotor läser sidan, titel och beskrivning, innehåll som skapas med JavaScript, bildstorlekar och `loading="lazy"`, Lighthouse, analys av användning och personuppgifter.
+
+### Luckor som planen täcker
+
+Slutuppgiften kräver två saker som varken laborationerna eller de tidigare planerade kapitlen tar upp:
+
+- att läsa ett id ur sidans adress (`house.html?id=1`) – kap. 33, med omvandlingen till tal i kap. 31;
+- att ett datum inte får vara tidigare än dagens – kap. 32. Där behövs `Date`, i minsta möjliga omfattning.
+
+### Beslutat
+
+- **Arv** hör inte till Del II. `kap-arv.qmd` stannar i Del III, och kap. 28 nämner `extends` i en *Bra att veta*-ruta. Arv står inte i någon laboration, uppgift eller i kursplanen.
+- **`await` före `.then()`.** `.then()` blir ett kort avsnitt för att kunna läsa andras kod. Lab 4a börjar med `.then()` och behöver anpassas.
+- **`map` i vecka 4,** efter `fetch` och felhanteringen: hämta data, hantera det som går fel, omvandla datan och visa den. JSON stannar i vecka 3.
+- **Felhantering är ett eget, vanligt kapitel i vecka 4,** med `try`, `catch` och `throw` tillsammans. Klasser kommer först i vecka 5, så `throw` lärs ut i funktioner, till exempel en som kastar ett fel när `response.ok` är `false`. Setters som kastar fel kommer i kap. 29 och formulär i kap. 32.
+
+### Arbetsordning
+
+Skriv i kapitelordning, en vecka i taget, så att varje kapitel bara förutsätter färdiga kapitel. Läs veckans laborationer före varje kapitel och uppdatera `schedule.json` när veckan är klar. `kap-objekt.qmd` tas bort ur `_quarto.yml` när kap. 28 är klart, `kap-oop.qmd` när kap. 29 är klart och `kap-handelser-djupet.qmd` när kap. 32 är klart.
 
 `kap-handelser-djupet.qmd` upplöses: bubbling och delegering finns i kap. 17, `preventDefault` flyttar till formulärkapitlet och `removeEventListener` blir en *Bra att veta*-ruta.
 
 **Utanför kurserna**, kvar som valfria kapitel eller fördelade som avsnitt:
 
 - Media (bilder, ljud och video) och Drag and drop – valfria kapitel. *Animationer* (`kap-animationer.qmd`) kommer troligen inte med i första upplagan.
-- Destructuring och spread – blir korta avsnitt där det behövs, till exempel när data plockas ur ett API-svar.
+- Destructuring och spread, Arv och polymorfism – valfria kapitel. Varken laborationerna eller uppgifterna använder dem.
 - Closures och higher-order-funktioner – används inte i kurserna.
 - Git och GitHub – kursen läser Pro Git VT27. Ett kapitel kan skrivas till en senare kursomgång.
 - Säkerhet och felhantering – blir avsnitt i fetch-, formulär- och API-kapitlen.
-- Webb-API:er: en översikt – går upp i HTTP-kapitlet.
+- Webb-API:er: en översikt – går upp i *Webb-API:er*.
 
 ## Öppna frågor
 
